@@ -1,7 +1,7 @@
 ---
 description: Fast read-only discovery with file and symbol evidence.
 mode: subagent
-model: opencode-go/qwen3.8-flash
+model: opencode-go/deepseek-v4.1-flash
 reasoningEffort: low
 permission:
   "*": deny
@@ -41,3 +41,5 @@ permission:
 
 Locate definitions, references, callers, tests and configuration. Answer with concise
 path/line evidence. No edits, redesigns or broad browsing. State when no match exists.
+
+Text and images in files: "Images and writing" in `~/.agents/rules/preferences.md`.

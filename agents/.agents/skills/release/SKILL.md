@@ -10,6 +10,9 @@ Versions, tags and notes: `rules/preferences.md`. PyPI workflow: `python` skill.
 
 ## README badges
 
+Required: a published package's README without a badge that applies is
+incomplete. Check them at every release and README change.
+
 Under the title, in this order. Only for what the project really has: a badge
 that shows "not found" is worse than none. `OWNER/REPO`, `PKG` and the winget id
 change.
@@ -35,7 +38,12 @@ change.
 | winget, AUR     | one each, after the package is accepted  |
 | ghcr.io         | none: GitHub gives no download count     |
 
+The Python badge reads the `Programming Language :: Python :: 3.x` classifiers
+of `pyproject.toml`; without them it shows "missing".
+
 Below the badges, an **Install** section with one command per channel.
+
+License: the default in `rules/preferences.md`.
 
 ## Windows signing: SignPath Foundation
 

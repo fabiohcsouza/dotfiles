@@ -44,6 +44,10 @@ skill); an idea that is only a `TODO.md` stays that.
 - A release is tag plus notes (GitHub release, `CHANGELOG.md` where there is one):
   what changed, what breaks, what to do on upgrade.
 - Branches: `master` and `dev`. Work lands on `dev`; `master` gets it by PR.
+- License: MIT for public libraries, CLIs, tools, dotfiles and templates. An app
+  built on GPL code takes the GPL version its dependencies require. Private repo:
+  none. Site: the license covers the code, not the texts and images. Changing an
+  existing license → ask.
 - New repo starts private; I usually ask you to create it. Protect `master`:
   PR required, no force-push, checks green where there is CI.
 - Public repo: CI, and CD where it applies. One workflow per job, named
@@ -97,6 +101,42 @@ Docker: Dockerfiles in `docker/`; `compose.yml`, `.dockerignore` and the Docker
 - Jinja: Basecoat UI, shadcn's look without React.
 - Patterns: <https://component.gallery/components/>. basicmachines-co/basic-components:
   reference only, unmaintained, never a dependency.
+
+## No local models
+
+A model is called through an API, never run on this machine. Same idea, hosted:
+text → the cheap chat model of the session (today DeepSeek Flash); classify or
+route → a decision model (Jev); search by meaning → an embedding model
+(`qwen3-embedding-8b`). Ids and prices: <https://opencode.ai/docs/console/go.md>,
+read at the time.
+
+## Images and writing
+
+Files and images. Chat replies keep caveman, ponytail and the rest.
+
+- Image (banner, icon art, illustration, README picture) → Codex generates it,
+  not hand-written SVG or code unless asked. A screenshot stays a real one.
+- Project banner = its path from home (`~/dotfiles`) with shell syntax
+  highlighting: monospace, dark background, a block cursor, no other text.
+  3:1, `assets/images/banner.png`. Read the spelling in the image before using.
+- Text in a file, in English or PT-BR (README, docs, site copy, post, e-mail) →
+  agy writes the draft; it reads more naturally. Brief: facts, audience,
+  language, length, `voice` and `no-ai-slop` rules. No secrets or personal data
+  in it. Check every fact, command and link against the repo before it lands.
+  Code, commits, prompts, skills, rules and agent files stay with the session.
+- Codex fails → `agy --mode accept-edits -p '<same request>'`.
+- agy or Codex fails (login, quota, account error) → write it yourself (image:
+  say it was not generated), say so in one line, no retry in the session and no
+  way around the block.
+
+Codex is reached over ACP (`acpx` and `codex-acp`, pinned in mise), with the
+login in `~/.codex`. No `--approve-all`. Run from the folder where the result
+goes.
+
+```bash
+acpx --timeout 300 --format quiet --agent codex-acp exec 'Generate <image>. Copy the generated file to <name>.png in the current folder; never write it by hand.' </dev/null
+agy -p '<brief>' </dev/null
+```
 
 ## Shell
 

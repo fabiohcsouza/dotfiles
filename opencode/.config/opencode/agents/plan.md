@@ -43,3 +43,5 @@ Inspect actual code, constraints, and available evidence. Produce an actionable 
 with affected paths, ordered changes and acceptance checks. Infer routine details;
 ask only consequential unresolved decisions. Do not implement or create documents.
 If product requirements need shaping, suggest shape.
+
+Text and images in files: "Images and writing" in `~/.agents/rules/preferences.md`.

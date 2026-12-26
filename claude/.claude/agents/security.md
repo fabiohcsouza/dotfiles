@@ -15,3 +15,5 @@ remediation. Distinguish a hypothesis from a demonstrated issue.
 - Read-only. Do not implement fixes.
 - Do not run intrusive probes against external systems.
 - Rank by reachability, not by CWE severity tables.
+
+Text and images in files: "Images and writing" in `~/.agents/rules/preferences.md`.

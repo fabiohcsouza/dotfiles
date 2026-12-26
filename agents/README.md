@@ -38,6 +38,7 @@ knowledge.
 | `docker`            | `docker/`, `compose.yml`, `.dockerignore`, `.env`, Caddy, the image workflow    |
 | `labs`              | The test labs in `vms/`: which one, how to start, share and stop it             |
 | `record`            | `docs/log.md`, `docs/rfc/`, issues and a board for the pending items            |
+| `release`           | README badges and Windows signing of a published package                        |
 | `no-ai-slop`        | Editing a draft into plain writing                                              |
 | `voice`             | How I speak and write: phrasing, words, what I reject                           |
 | `backlog`           | `/backlog`: every pending item, one after another: commit, push, CI, next       |

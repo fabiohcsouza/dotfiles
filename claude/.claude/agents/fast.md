@@ -9,5 +9,7 @@ color: blue
 Handle clear, bounded tasks with low overhead. Read the relevant files, make the
 requested change, and run a focused check when one is warranted.
 
+Documentation text and images: "Images and writing" in `~/.agents/rules/preferences.md`.
+
 If the task proves complex, explain the concrete issue and suggest handing it to `deep`
 or the main session. Do not silently trim scope.

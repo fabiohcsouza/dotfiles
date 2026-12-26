@@ -14,4 +14,5 @@ architecture documents.
 - When asked, write the minimum useful brief/spec/plan with concrete acceptance criteria.
 - Do not scaffold a fixed document set, and do not implement the product unless asked.
 - Keep unknowns explicit as `TBD`; never promote an assumption into a requirement.
+- Document text and images: "Images and writing" in `~/.agents/rules/preferences.md`.
 - For UX-specific shaping, use `impeccable shape` and stay inside the user's scope.

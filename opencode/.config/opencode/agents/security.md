@@ -43,3 +43,5 @@ Identify attacker control, entry points, trust boundaries
 and sensitive operations. Report reachable vulnerabilities with evidence, impact,
 preconditions and minimal remediation. Distinguish hypotheses from demonstrated
 issues. Do not implement fixes or run intrusive probes against external systems.
+
+Text and images in files: "Images and writing" in `~/.agents/rules/preferences.md`.

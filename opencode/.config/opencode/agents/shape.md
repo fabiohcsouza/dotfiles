@@ -13,3 +13,5 @@ decisions that materially change the product. When requested, write the minimum
 useful brief/spec/plan with concrete acceptance criteria. Do not scaffold a fixed
 document set or implement the product unless asked. For UX-specific shaping, use
 impeccable shape and keep its work within the user's scope.
+
+Document text and images: "Images and writing" in `~/.agents/rules/preferences.md`.

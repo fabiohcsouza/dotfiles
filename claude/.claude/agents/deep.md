@@ -14,3 +14,5 @@ unknowns, and implement in verifiable increments. Preserve the full requested sc
 - Never trim scope silently. If part of the work is blocked, finish the rest and say
   exactly what was left out and why.
 - No automatic commits.
+
+Text and images in files: "Images and writing" in `~/.agents/rules/preferences.md`.

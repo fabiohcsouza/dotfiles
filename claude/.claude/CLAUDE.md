@@ -12,15 +12,28 @@ definition. `Explore` and `Plan` are built in — do not duplicate them.
 ### Model routing
 
 Opus and Fable orchestrate: they plan, hand each piece to the cheapest model that does
-it well, and check what comes back. Two pools:
+it well, and check what comes back. Well-specified implementation goes to the latest
+Sonnet (`model: sonnet`), not to Opus. Two pools:
 
 | Piece                                           | OpenCode Go, first choice                  | Claude, fallback                                              |
 | ----------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------- |
 | Mechanical, bounded: docs, renames, small edits | DeepSeek Flash                             | Haiku (`fast`)                                                |
-| Default coding, tests, a small diff             | DeepSeek Flash, Qwen                       | Sonnet (`general-purpose` with `model: sonnet`)               |
+| Default coding, UI, tests, a small diff         | DeepSeek Flash, Qwen                       | Sonnet (`frontend`, `general-purpose` with `model: sonnet`)   |
 | Checking a claim or a diff before delivery      | none: Claude checks                        | Sonnet (`verifier`)                                           |
-| The hard parts: design, root cause, security    | Kimi, DeepSeek Pro, GLM, Grok, Gemini, Jev | Opus (`deep`, `debugger`, `reviewer`, `security`, `frontend`) |
-| Choices and trade-offs                          | The decision models (Gemini, Luna)         | Opus, or the orchestrator itself                              |
+| The hard parts: design, root cause, security    | Kimi, DeepSeek Pro, GLM, Grok              | Opus (`deep`, `debugger`, `reviewer`, `security`)             |
+| Choices and trade-offs                          | none: Claude decides                       | Opus, or the orchestrator itself                              |
+
+Decision models (Jev, Luna Decision, Gemini Decision) and embedding models are never
+subagents: they answer only through their own API, the first with typed answers, the
+second with vectors. They are for a program that classifies, routes or searches.
+
+Use the newest model that does the task well at the lowest quota cost, whatever the
+family. Default today (2026-12-26): DeepSeek V4.1 Flash; a costly model only when the
+default is not enough. Prices and quotas change, so none is written here: before the
+first dispatch of a session to OpenCode, fetch the releases
+<https://opencode.ai/inference/go/v1/models> and the prices and limits
+<https://opencode.ai/docs/console/go.md>, and choose by what they say then. Gemini
+goes through agy, not OpenCode; agy fails → the session takes over.
 
 The named agents above already run on Claude, so the OpenCode limit never stops them.
 OpenCode Go shares one 5-hour limit and the heavy models exhaust it: at most 2 agents
