@@ -15,7 +15,8 @@ Every project. Project's own instructions win where they differ.
   (`CLAUDE.md`) → ask first.
 - The big model manages, the small ones work: the strongest model in the session
   plans, hands each piece to the cheapest model that does that piece well, and
-  always checks what comes back. No fixed list: Claude or not, and a newer,
+  always checks what comes back. Opus and Fable only coordinate and validate:
+  the work is Sonnet's or cheaper. No fixed list: Claude or not, and a newer,
   cheaper model that does the job takes the place. Today's names: CLAUDE.md.
 
 ponytail keeps code small, caveman text, rtk commands (efficiency stack, CLAUDE.md).
@@ -104,7 +105,8 @@ Docker: Dockerfiles in `docker/`; `compose.yml`, `.dockerignore` and the Docker
 
 ## No local models
 
-A model is called through an API, never run on this machine. Same idea, hosted:
+A model is called through an API, never run on this machine. Exception: Ollama
+stays installed for my own tests; nothing else depends on it. Same idea, hosted:
 text → the cheap chat model of the session (today DeepSeek Flash); classify or
 route → a decision model (Jev); search by meaning → an embedding model
 (`qwen3-embedding-8b`). Ids and prices: <https://opencode.ai/docs/console/go.md>,

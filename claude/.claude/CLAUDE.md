@@ -11,9 +11,12 @@ definition. `Explore` and `Plan` are built in — do not duplicate them.
 
 ### Model routing
 
-Opus and Fable orchestrate: they plan, hand each piece to the cheapest model that does
-it well, and check what comes back. Well-specified implementation goes to the latest
-Sonnet (`model: sonnet`), not to Opus. Two pools:
+**Opus and Fable only coordinate and validate.** In a session on either, they plan, hand
+each piece to the cheapest model that does it well, and check what comes back.
+Implementation, searching, reading many files, docs and long command output go to Sonnet
+(`model: sonnet`) or cheaper, never done by them. Only an edit of a few lines is done
+directly. Expensive tokens are mostly the context reread on every call: keep it short,
+and start a new session for a new task. Two pools:
 
 | Piece                                           | OpenCode Go, first choice                  | Claude, fallback                                              |
 | ----------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------- |
