@@ -1,0 +1,18 @@
+# 9Router: one OpenAI-compatible address in front of several AI providers. See README.md.
+services:
+  9router:
+    image: decolua/9router:0.6.5
+    container_name: 9router
+    restart: unless-stopped
+    environment:
+      DATA_DIR: /app/data
+      # Without it the first password is a public default.
+      INITIAL_PASSWORD: ${INITIAL_PASSWORD:?}
+      REQUIRE_API_KEY: "true"
+    ports:
+      - "127.0.0.1:20128:20128"
+    volumes:
+      - data:/app/data
+
+volumes:
+  data:

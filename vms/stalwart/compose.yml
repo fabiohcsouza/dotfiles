@@ -1,0 +1,30 @@
+# Stalwart: a mail server with SMTP, IMAP, JMAP, calendar and contacts. See README.md.
+services:
+  stalwart:
+    image: stalwartlabs/stalwart:v1.3.2
+    container_name: stalwart
+    init: true
+    restart: unless-stopped
+    environment:
+      # The address of the admin page. Sign-in is refused on any other.
+      STALWART_PUBLIC_URL: ${STALWART_PUBLIC_URL:-https://mail.localhost:8444}
+    ports:
+      - "127.0.0.1:8180:8080" # setup wizard; on a server, what the proxy points at
+      - "127.0.0.1:8444:443" # admin page and JMAP, with a self-made certificate
+      - "${MAIL_IP:-127.0.0.1}:${SMTP_PORT:-1025}:25"
+      - "${MAIL_IP:-127.0.0.1}:${SUBMISSION_PORT:-1465}:465"
+      - "${MAIL_IP:-127.0.0.1}:${IMAP_PORT:-1993}:993"
+    volumes:
+      - etc:/etc/stalwart
+      - data:/var/lib/stalwart
+    networks:
+      - stalwart
+
+volumes:
+  etc:
+  data:
+
+# Named, so the Bulwark lab can join it.
+networks:
+  stalwart:
+    name: stalwart
