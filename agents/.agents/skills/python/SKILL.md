@@ -220,6 +220,7 @@ The tag must equal `version` in `pyproject.toml` (`vX.Y.Z`): bump, commit, then 
 - Version and tag: `rules/preferences.md` (from `0.0.1`, tag `vX.Y.Z`).
 - Public repo: CI as above, with the matrix and `publish.yml` from the tag.
 - `py.typed`, a README that shows the first use, a changelog entry per release.
+- README badges and signing: `release` skill.
 
 ## API
 

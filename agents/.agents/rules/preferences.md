@@ -47,13 +47,18 @@ skill); an idea that is only a `TODO.md` stays that.
 - New repo starts private; I usually ask you to create it. Protect `master`:
   PR required, no force-push, checks green where there is CI.
 - Public repo: CI, and CD where it applies. One workflow per job, named
-  `lint`, `test`, `publish`, `image` (templates: `python` and `docker` skills):
+  `lint`, `test`, `publish`, `build`, `image` (templates: `python`, `release` and
+  `docker` skills):
 
 | Kind    | Gets                                                                                       |
 | ------- | ------------------------------------------------------------------------------------------ |
 | Any     | `lint` (format, lint, types, security) and `test`, on push and PR; required on `master`    |
 | Library | `test` as a matrix: several Python versions × Linux and Windows; `publish` to PyPI on tag  |
 | App     | `image`: the Docker image to ghcr.io on tag, when it ships as one                          |
+| Desktop | `build`: installers in the GitHub release on tag                                           |
+
+- Public package: badges in the README (version, downloads, CI, license, where it is
+  published) and Windows installers signed by SignPath Foundation: `release` skill.
 
 - Private repo: usually none of the above, unless I ask.
 
