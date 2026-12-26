@@ -1,13 +1,16 @@
 # dotfiles
 
-Arch Linux, Hyprland, zsh and bash, Helix and Neovim, Zellij, Alacritty, and
-Helium as the browser (Firefox for when it fails); the same without the desktop
-on WSL. Each folder is a GNU Stow package; there is no
+![~/dotfiles in shell colors, with a block cursor](docs/assets/images/banner.png)
+
+My setup for Arch Linux: Hyprland, zsh and bash, Helix and Neovim, Zellij,
+Alacritty, and Helium as the browser (Firefox for when it fails). On WSL it is
+the same, without the desktop. Each folder is a GNU Stow package; there is no
 framework around them.
 
 ![The desktop in tokyo-night: Noctalia's bar on the wallpaper, its icons in the theme's colors, fastfetch in Alacritty](docs/assets/images/01-desktop.webp)
 
-One command, `theme <name>`, recolors all of it; each picture below is in another theme.
+One command, `theme <name>`, recolors everything. Each picture below is in a
+different theme.
 
 | The menus (`Super+R`), catppuccin | The theme picker (`Super+Ctrl+T`), gruvbox |
 | --------------------------------- | ------------------------------------------ |
@@ -25,22 +28,25 @@ cd ~/dotfiles && ./install.sh
 ```
 
 `install.sh` installs the packages, links everything into `$HOME`, makes the
-home folders, opens links in Helium, sets the first theme, makes zsh the shell
-and starts the services. Each
-step is safe to repeat, and runs alone too: `./install.sh links`. On WSL it
-leaves the desktop out by itself; a bare Arch on WSL starts with
-`setup/arch-wsl.sh` (see [WSL](docs/08-wsl.md)).
+home folders, makes Helium open links, sets the first theme, makes zsh the
+login shell and starts the services. Every step is safe to run again, and runs
+alone too: `./install.sh links`.
 
-When stow stops on a file that already exists (a `~/.bashrc` you wrote by hand),
-take the repo's version with `stow --adopt <package>` (it moves your file into the
-repo), look at the difference with `git diff`, and `git restore .` to keep the
-repo's.
+A file that is already where a link goes (a `~/.bashrc` you wrote by hand) moves
+to `~/.local/state/dotfiles/backup/<date>/`. Compare, keep what you need,
+delete the rest.
+
+On WSL, `install.sh` leaves the desktop out by itself. A bare Arch on WSL starts
+with `setup/arch-wsl.sh`: see [WSL](docs/08-wsl.md).
+
+These are my own settings: if you take them, put your name and email in
+`git/.gitconfig` first.
 
 ## Docs
 
-Every key, command and script is in [`docs/`](docs/). On the desktop the same
-pages are searchable in the menus panel (`Super+R`): `Super+F1` for the docs, `Super+/`
-for the Hyprland keys, `Super+Shift+/` for the snippets.
+Every key, command and script is in [`docs/`](docs/). On the desktop, the menus
+panel searches the same pages: `Super+F1` for the docs, `Super+/` for the
+Hyprland keys, `Super+Shift+/` for the snippets.
 
 | Page | What is in it |
 | ---- | ------------- |
@@ -48,17 +54,13 @@ for the Hyprland keys, `Super+Shift+/` for the snippets.
 | [Shell](docs/02-shell.md) | Keys, aliases, functions, snippets |
 | [Terminal](docs/03-terminal.md) | Alacritty, Zellij, the dev layout, yazi, lazygit, herdr |
 | [Editors](docs/04-editors.md) | Helix, Neovim, Vim |
-| [Themes](docs/05-themes.md) | Switch, shape, font and icons, add, how it works |
+| [Themes](docs/05-themes.md) | Switching, shape, font and icons, adding one, how it works |
 | [Scripts](docs/06-scripts.md) | `install.sh`, the scripts, `dots`, `panel`, `launcher` |
-| [AI](docs/07-ai.md) | Claude Code, opencode, shared skills |
+| [AI](docs/07-ai.md) | Claude Code, opencode, shared skills, images and text, local models |
 | [WSL](docs/08-wsl.md) | Arch on WSL from the bare image, `windows`, PowerShell |
-| [Noctalia](docs/10-noctalia.md) | The shell: bar, notifications, pop-ups, launcher; `panel`, its keys and look |
+| [Noctalia](docs/10-noctalia.md) | The desktop shell: bar, notifications, pop-ups, launcher, `panel` |
 
 What is still to do: [TODO.md](TODO.md).
-
-Helium keeps no config here: its profile (`~/.config/net.imput.helium`) holds
-the history, cookies and passwords, so it stays out of a public repo. Flags, if
-one is ever needed, go in `~/.config/helium-browser-flags.conf`, one per line.
 
 ## Layout
 
@@ -73,21 +75,28 @@ one is ever needed, go in `~/.config/helium-browser-flags.conf`, one per line.
 | `nvim` | `~/.config/nvim/init.lua` | one file: built-in LSP and completion, a few plugins |
 | `vim` | `~/.vimrc` | no plugins |
 | `zellij` | `~/.config/zellij/` | `dev` opens the dev layout |
-| `alacritty` | `~/.config/alacritty/` | |
-| `hyprland` | `~/.config/{hypr,noctalia,uwsm}/`, `~/.local/bin/` | the desktop; `screenshot`, `wallpaper`, `keyboard-layout`, `workspace`, `window-move`, `pomodoro`, `power-profile`, `nightlight`, `bar`, `panel`, `launcher` |
+| `alacritty` | `~/.config/alacritty/` | the desktop only |
+| `hyprland` | `~/.config/{hypr,noctalia,uwsm}/`, `~/.local/bin/` | the desktop only; `screenshot`, `wallpaper`, `keyboard-layout`, `workspace`, `window-move`, `pomodoro`, `power-profile`, `nightlight`, `bar`, `panel`, `launcher` |
 | `themes` | `~/.config/themes/` | palettes and templates of `theme` |
-| `bin` | `~/.local/bin/`, `~/.local/lib/dots/` | `dots`, `theme`, `update`, `docs`, `keys`, `claude-mcp`; the lib they share (one file per `dots` command, the pickers, the parts of `theme`) |
+| `bin` | `~/.local/bin/`, `~/.local/lib/dots/` | `dots`, `theme`, `update`, `docs`, `keys`, `claude-mcp`, `claude-pending`; the lib they share (one file per `dots` command, the pickers, the parts of `theme`) |
 | `wsl` | `~/.local/bin/` | only on WSL: `browser`, `windows` |
-| `claude` | `~/.claude/` | CLAUDE.md, settings, hooks, agents, skills |
+| `claude` | `~/.claude/` | CLAUDE.md, settings, hooks, agents, skills, rules, MCP servers |
 | `opencode` | `~/.config/opencode/` | |
-| `agents` | `~/.agents/skills/` | skills shared by Claude and opencode |
-| others | `atuin`, `bat`, `fastfetch`, `glow`, `herdr`, `lazygit`, `mise`, `pet`, `yazi` | |
+| `agents` | `~/.agents/` | the contract, rules and skills shared by Claude and opencode |
+| others | `atuin`, `bat`, `ccusage`, `fastfetch`, `glow`, `herdr`, `lazygit`, `mise`, `pet`, `yazi` | |
 
-Not linked: `packages/` (the pacman, AUR and desktop lists),
-`docs/`, `extensions/` (the Claude Desktop theme plugin),
-`windows/` (the Windows side of WSL, copied by `windows push`),
-[`vms/`](vms/README.md) (test labs in Docker: Windows 11 and others) and `setup/`
-(`arch-wsl.sh`, run as root before `install.sh`, and `test.sh`, the checks).
+Not linked:
+
+- `packages/`: the pacman, AUR and desktop lists
+- `docs/`
+- `extensions/`: the Claude Desktop theme plugin
+- `windows/`: the Windows side of WSL, copied by `windows push`
+- [`vms/`](vms/README.md): test labs in Docker (Windows 11, SIP servers and others)
+- `setup/`: `arch-wsl.sh`, run as root before `install.sh`, and `test.sh`, the checks
 
 `.stowrc` links file by file (`--no-folding`): the folders in `$HOME` stay real,
 so what the apps write next to their config never lands in the repo.
+
+Helium keeps no config here: its profile (`~/.config/net.imput.helium`) holds
+the history, cookies and passwords, so it stays out of a public repo. Flags, if
+one is ever needed, go in `~/.config/helium-browser-flags.conf`, one per line.

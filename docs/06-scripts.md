@@ -73,7 +73,7 @@ cd ~/dotfiles && ./install.sh          # everything, in order
 | `browser` | Links open in Helium (`xdg-settings`), on the desktop |
 | `theme` | Sets the first theme (catppuccin), when there is none yet |
 | `shell` | Makes zsh the login shell |
-| `services` | Docker, and you in its group; on the desktop also NetworkManager, Bluetooth, COSMIC's login screen (when there is no other) and the keyring opened at login (`/etc/pam.d/login`) |
+| `services` | Docker, and you in its group; on the desktop also NetworkManager, Bluetooth, power profiles, COSMIC's login screen (when there is no other) and the keyring opened at login (`/etc/pam.d/login`) |
 
 The machine is the desktop or WSL, found on its own (`$WSL_DISTRO_NAME`). Every
 step can run again. After a `git pull`, or instead of it: `dots pull`, which also applies the theme and reloads what changed.
@@ -151,8 +151,9 @@ there by itself. `Enter` copies the keys.
 
 Switches the colors of everything, and the look on top of them. Alone it is
 one menu: the colors (fzf, the palette of each theme on the right), dark or
-light, the icons of apps and files, and the interface (the corners, the font,
-the bar's labels and background), each with the one in use. `theme <name>`,
+light, the night light, the wallpaper, the icons of apps and files, and the
+interface (the corners, the font, the bar's labels and background), each with
+the one in use. `theme <name>`,
 `theme toggle`, `theme icons [name]`, `theme interface shape|font|labels|background
 [value]` go straight there. See the Themes page.
 
@@ -268,4 +269,5 @@ Windows side: see the WSL page.
 
 A Markdown file in `docs/`, named with a number for its place in the list.
 `# Title` names the page; each `## Section` becomes one item in `Super+F1`.
-Images go in `docs/img/` and are written as `![](img/name.png)`.
+Images go in `docs/assets/images/` and are written as
+`![what it shows](assets/images/name.png)`.

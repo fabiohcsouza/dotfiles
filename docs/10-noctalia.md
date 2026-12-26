@@ -142,10 +142,6 @@ Noctalia's launcher, `state.luau` the bar's state buttons. Noctalia reloads a
 The dock is on, hidden until the pointer reaches the bottom edge, and takes no
 room from the windows (`reserve_space = false`, `[dock]` of `config.toml`).
 
-Its power menu (the last block of the bar) locks with `loginctl lock-session`,
-which hypridle turns into hyprlock, and suspends with no lock of its own:
-hypridle locks before sleep. Log out goes through uwsm.
-
 ## The look
 
 `theme` writes two files for Noctalia, as for every app, and `panel` links them
@@ -259,6 +255,10 @@ where there is a sensor). It asks again every half minute, and at once when
 | Battery | the Power tab: charge, health, profiles | |
 | Bell | the notification history, with do not disturb | right: do not disturb |
 | Power | lock, suspend, log out, reboot, shut down | |
+
+The power menu locks with `loginctl lock-session`, which hypridle turns into
+hyprlock, and suspends with no lock of its own: hypridle locks before sleep.
+Log out goes through uwsm.
 
 ## The weather
 
