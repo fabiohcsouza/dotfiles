@@ -11,6 +11,7 @@ and how to start, use, check and stop it; agents get here through the `labs` ski
 | [`rtpengine`](rtpengine/)   | RTPengine 12: a media relay, driven by the ng protocol  |
 | [`sipp`](sipp/)             | SIPp: a scripted SIP peer that answers or calls         |
 | [`win11`](win11/)           | Windows 11 with SSH, on KVM                             |
+| [`macos`](macos/)           | macOS 15 on KVM, on the screen in the browser           |
 
 Services I try here before they go to a server:
 

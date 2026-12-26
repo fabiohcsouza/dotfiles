@@ -6,7 +6,7 @@ services:
     container_name: win11
     environment:
       VERSION: "11"
-      RAM_SIZE: "8G"
+      RAM_SIZE: "4G"
       CPU_CORES: "6"
       DISK_SIZE: "48G"
     devices:

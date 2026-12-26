@@ -1,8 +1,8 @@
 # Windows 11 test VM
 
-Windows 11 in Docker (`dockurr/windows`, KVM). Ports are open on 127.0.0.1 only: keep
-them there, because SSH takes the key but also the image's default password. The key and the disk (about 20 GB, grows to 48 GB) stay in
-`~/vms/win11/`, never here: `storage/` is the VM, deleting it deletes Windows.
+Windows 11 in Docker (`dockurr/windows`, KVM). Ports are open on 127.0.0.1 only.
+Keep them there: SSH accepts the key, and also the image's default password.
+The key and the disk (about 20 GB, grows to 48 GB) stay in `~/vms/win11/`, never here: `storage/` is the VM, deleting it deletes Windows.
 
 First time, make the folder and the key. The first start then installs Windows and runs
 `oem/install.bat`, which turns SSH on with that key:
