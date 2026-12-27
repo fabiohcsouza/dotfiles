@@ -42,6 +42,18 @@ check() {
 # In CI nothing is skipped: a tool missing there is a hole in the workflow's package list.
 skip() { echo "${yellow}skip${off}  $*"; [ -z "${CI:-}" ] || fails=$((fails + 1)); }
 has() { command -v "$1" >/dev/null; }
+
+# quick's temporary home; cleaned on exit. theme refreshes its menu in the
+# background, so a write can land mid-rm: retry instead of racing it.
+cleanup_tmp() {
+    local n=0
+    until rm -rf "$tmp" 2>/dev/null; do
+        sleep 0.1
+        n=$((n + 1))
+        [ "$n" -lt 50 ] || { rm -rf "$tmp"; return; }
+    done
+}
+
 is_wsl() { [ -n "${WSL_DISTRO_NAME:-}" ] || grep -qi microsoft /proc/sys/kernel/osrelease 2>/dev/null; }
 
 # --- The quick checks -----------------------------------------------------------
@@ -401,10 +413,8 @@ quick() {
     check "links in the docs" doc_links
     check "dots: every command says what it does and its group" dots_commands
 
-    local tmp
     tmp=$(mktemp -d)
-    # shellcheck disable=SC2064  # $tmp now
-    trap "rm -rf '$tmp'" EXIT
+    trap cleanup_tmp EXIT
     check "install.sh links, WSL" links wsl "$tmp/wsl"
     if is_wsl; then
         skip "the desktop links: this is WSL"
