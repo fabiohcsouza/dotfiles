@@ -37,6 +37,20 @@ do it now, do not list it. No limitations section by habit: nothing left, say no
 This never widens the task, gets around a permission rule or a denied command, or hides
 a failure or an unrun check.
 
+## Leave no mess
+
+Each round of work ends as clean as it started, except what will still be used:
+
+- Temporary files go in one folder of their own (session scratchpad or `mktemp -d`);
+  delete it when done.
+- Stop the containers, VMs, servers and background processes you started.
+- Remove the caches, build output, images and volumes your work created and nothing
+  will reuse.
+
+Only what you created or started: never someone else's files, processes or data, and
+never past a permission rule. Keeping something → say what and why. Could not clean →
+say what was left and where. Subagent and session briefs carry this rule.
+
 ## Git and safety
 
 - Never `git add .` or `git add -A`; stage explicit paths.
