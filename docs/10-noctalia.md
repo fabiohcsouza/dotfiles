@@ -92,6 +92,8 @@ what the line under the cursor is, and below it the keys and its action.
 | Dots | `Super+Alt+Space` | what the command does | runs that command of `dots` |
 | Reload | | what it starts again | starts that part again |
 
+![The Keys tab: each key binding, its keys as caps and lit on a drawn keyboard](assets/images/06-keys.webp)
+
 `↑` `↓` or a click move, typing narrows the list (apps whose name starts with
 it first), `Tab` and `Shift+Tab` go to the next or previous tab, `Esc` closes.
 `launcher lines <list>` makes each tab's lines (title, a tab, what it is; the
@@ -187,6 +189,10 @@ photo, as fastfetch. Noctalia's own launcher (`launcher search`, the emoji) is
 the search field on top, its tabs (the categories) as icons, and the list: no
 logo by the field, no buttons (`layout = "simple"`). Emoji, the calculator and
 the windows: `/emo`, `/calc`, `/win` in the field.
+
+![The control center at Home: the Arch logo, the player, the clock, the switches](assets/images/02-control-center.webp)
+
+![The control center's System tab: CPU, memory, GPU and network graphs](assets/images/05-system.webp)
 
 ## The bar
 

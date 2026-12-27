@@ -6,6 +6,8 @@ is in `hyprland/.config/hypr/`, one file per topic. `Super+/` (or
 `Super+Alt+K`) lists every key live, `Super+F1` (or `Super+Alt+H`) opens these
 docs.
 
+![The desktop in tokyo-night: Noctalia's bar on the wallpaper, its icons in the theme's colors, fastfetch in Alacritty](assets/images/01-desktop.webp)
+
 ## Log in
 
 At the login screen (cosmic-greeter) pick **Hyprland (uwsm-managed)**. COSMIC
@@ -51,6 +53,8 @@ the list is what that line is: an app's icon and command, a key on a drawn
 keyboard, a doc's section. `Tab` goes to the next tab: the theme, the keys,
 the docs, the snippets, the wallpapers, `dots` and its reloads; the keys below
 open it at theirs (see [Noctalia](10-noctalia.md#the-launcher)).
+
+![The menus panel at Apps: a tab for each menu, the list, and the app under the cursor with its icon and command](assets/images/03-launcher.webp)
 
 | Keys | Opens | In the terminal (fzf) |
 | ---- | ----- | --------------------- |
@@ -137,6 +141,8 @@ Images, animated GIFs and videos from `~/Pictures/Wallpapers` (make the folder
 and drop them in). `Super+Ctrl+W` lists them in the launcher, with the
 subfolder of each; `wallpaper` in a terminal shows a picture of each (a frame
 of the videos). `Enter` sets the one you are on.
+
+![The Wallpapers tab: the picture under the cursor and the colors found in it](assets/images/07-wallpapers.webp)
 
 - Images and GIFs: awww, with a short transition.
 - Videos (mp4, webm, mkv, mov): mpvpaper, without sound and in a loop. It

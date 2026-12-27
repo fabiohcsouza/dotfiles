@@ -1,11 +1,17 @@
 # dotfiles
 
+[![test](https://img.shields.io/github/actions/workflow/status/fabiohcsouza/dotfiles/test.yml?branch=master&label=test)](https://github.com/fabiohcsouza/dotfiles/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/fabiohcsouza/dotfiles)](https://github.com/fabiohcsouza/dotfiles/releases/latest)
+[![license](https://img.shields.io/github/license/fabiohcsouza/dotfiles)](LICENSE)
+
 ![~/dotfiles in shell colors, with a block cursor](docs/assets/images/banner.png)
 
 My setup for Arch Linux: Hyprland, zsh and bash, Helix and Neovim, Zellij,
 Alacritty, and Helium as the browser (Firefox for when it fails). On WSL it is
 the same, without the desktop. Each folder is a GNU Stow package; there is no
 framework around them.
+
+Site: [fabiohcsouza.dev/projects/dotfiles](https://fabiohcsouza.dev/projects/dotfiles).
 
 ![The desktop in tokyo-night: Noctalia's bar on the wallpaper, its icons in the theme's colors, fastfetch in Alacritty](docs/assets/images/01-desktop.webp)
 
