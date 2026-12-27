@@ -18,7 +18,7 @@ wsl --install archlinux
 In the Arch shell that opens (as root):
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/oornnery/dotfiles/dev/setup/arch-wsl.sh
+curl -fsSLO https://raw.githubusercontent.com/fabiohcsouza/dotfiles/dev/setup/arch-wsl.sh
 bash arch-wsl.sh <user>
 ```
 

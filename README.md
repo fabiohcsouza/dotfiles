@@ -23,7 +23,7 @@ different theme.
 ## New machine
 
 ```bash
-git clone https://github.com/oornnery/dotfiles ~/dotfiles
+git clone https://github.com/fabiohcsouza/dotfiles ~/dotfiles
 cd ~/dotfiles && ./install.sh
 ```
 

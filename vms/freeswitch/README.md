@@ -51,7 +51,7 @@ docker rm -f freeswitch                                                         
 ## Use
 
 Any SIP client: user `1001`, server `127.0.0.1:5080`, the password from the `.env`. With
-[sipx](https://github.com/oornnery/sipx):
+[sipx](https://github.com/fabiohcsouza/sipx):
 
 ```bash
 export SIPX_PASSWORD="$(docker exec freeswitch printenv LAB_PASSWORD_1001)"

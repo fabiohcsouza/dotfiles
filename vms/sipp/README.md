@@ -11,7 +11,7 @@ docker compose -f ~/dotfiles/vms/sipp/compose.yml up -d --build
 ```
 
 Call `sip:anything@127.0.0.1:5070`, over UDP. The audio comes back as an echo. With
-[sipx](https://github.com/oornnery/sipx):
+[sipx](https://github.com/fabiohcsouza/sipx):
 
 ```bash
 env -u SIPX_PASSWORD uvx --python 3.14 sipx call sip:uas@127.0.0.1:5070 --duration 3

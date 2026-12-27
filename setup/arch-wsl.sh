@@ -4,7 +4,7 @@
 # sudo, no git. This does what the ArchWiki page "Install Arch Linux on WSL"
 # leaves to you. Run it as root, once; running it again is safe.
 #
-#   curl -fsSLO https://raw.githubusercontent.com/oornnery/dotfiles/dev/setup/arch-wsl.sh
+#   curl -fsSLO https://raw.githubusercontent.com/fabiohcsouza/dotfiles/dev/setup/arch-wsl.sh
 #   bash arch-wsl.sh [user]
 #
 # Then, from PowerShell: wsl --terminate archlinux, open it again (as the user
@@ -20,7 +20,7 @@ user=${1:-${SUDO_USER:-}}
 uid=${USER_UID:-1000}
 locales=${LOCALES:-en_US.UTF-8 pt_BR.UTF-8}
 branch=${BRANCH:-dev}
-repo=https://github.com/oornnery/dotfiles.git
+repo=https://github.com/fabiohcsouza/dotfiles.git
 
 say() { printf '\n\033[1;34m==>\033[0m \033[1m%s\033[0m\n' "$*"; }
 die() { echo "arch-wsl: $*" >&2; exit 1; }
