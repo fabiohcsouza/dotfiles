@@ -58,7 +58,9 @@ Hyprland keys, `Super+Shift+/` for the snippets.
 | [Scripts](docs/06-scripts.md) | `install.sh`, the scripts, `dots`, `panel`, `launcher` |
 | [AI](docs/07-ai.md) | Claude Code, opencode, shared skills, images and text, local models |
 | [WSL](docs/08-wsl.md) | Arch on WSL from the bare image, `windows`, PowerShell |
+| [Infra](docs/09-infra.md) | This machine, the Contabo VPS, Cloudflare, the vault |
 | [Noctalia](docs/10-noctalia.md) | The desktop shell: bar, notifications, pop-ups, launcher, `panel` |
+| [Cloudflare](docs/11-cloudflare.md) | Domains, tunnel, Worker, R2 and how a project goes live |
 
 What is still to do: [TODO.md](TODO.md).
 
@@ -82,7 +84,8 @@ What is still to do: [TODO.md](TODO.md).
 | `wsl` | `~/.local/bin/` | only on WSL: `browser`, `windows` |
 | `claude` | `~/.claude/` | CLAUDE.md, settings, hooks, agents, skills, rules, MCP servers |
 | `opencode` | `~/.config/opencode/` | |
-| `agents` | `~/.agents/` | the contract, rules and skills shared by Claude and opencode |
+| `agents` | `~/.agents/` | the contract, rules and skills shared by Claude and opencode; `models/models.yaml` for which model does what |
+| `systemd` | `~/.config/systemd/user/` | `claude-codex.service`, the Codex proxy at `localhost:18765` |
 | others | `atuin`, `bat`, `ccusage`, `fastfetch`, `glow`, `herdr`, `lazygit`, `mise`, `pet`, `yazi` | |
 
 Not linked:
