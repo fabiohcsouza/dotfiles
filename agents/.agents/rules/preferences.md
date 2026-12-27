@@ -17,7 +17,7 @@ Every project. Project's own instructions win where they differ.
   plans, hands each piece to the cheapest model that does that piece well, and
   always checks what comes back. Opus and Fable only coordinate and validate:
   the work is Sonnet's or cheaper. No fixed list: Claude or not, and a newer,
-  cheaper model that does the job takes the place. Today's names: CLAUDE.md.
+  cheaper model that does the job takes the place. Today's names: models/models.yaml.
 
 ponytail keeps code small, caveman text, rtk commands (efficiency stack, CLAUDE.md).
 Prompts, skills, rules and agents are written the same way: terse, no filler.
@@ -126,18 +126,18 @@ Files and images. Chat replies keep caveman, ponytail and the rest.
   language, length, `voice` and `no-ai-slop` rules. No secrets or personal data
   in it. Check every fact, command and link against the repo before it lands.
   Code, commits, prompts, skills, rules and agent files stay with the session.
-- Codex fails → `agy --mode accept-edits -p '<same request>'`.
+- Codex fails → the same request to agy.
 - agy or Codex fails (login, quota, account error) → write it yourself (image:
   say it was not generated), say so in one line, no retry in the session and no
   way around the block.
 
-Codex is reached over ACP (`acpx` and `codex-acp`, pinned in mise), with the
-login in `~/.codex`. No `--approve-all`. Run from the folder where the result
+Codex and agy are reached over ACP: `acpx` and `codex-acp` pinned in mise, Codex
+login in `~/.codex`, agy serves ACP itself (`agy acp`). No `--approve-all`. Run from the folder where the result
 goes.
 
 ```bash
 acpx --timeout 300 --format quiet --agent codex-acp exec 'Generate <image>. Copy the generated file to <name>.png in the current folder; never write it by hand.' </dev/null
-agy -p '<brief>' </dev/null
+acpx --timeout 300 --format quiet --agent 'agy acp' exec '<brief>' </dev/null
 ```
 
 ## Shell

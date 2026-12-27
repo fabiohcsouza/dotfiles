@@ -48,7 +48,7 @@ is_wsl() { [ -n "${WSL_DISTRO_NAME:-}" ] || grep -qi microsoft /proc/sys/kernel/
 
 scripts() {
     local f files=()
-    for f in */.local/bin/* install.sh setup/*.sh vms/*/*; do
+    for f in */.local/bin/* install.sh setup/*.sh vms/*/* agents/.agents/models/*; do
         [ -f "$f" ] || continue
         case $(head -1 "$f") in '#!'*sh) files+=("$f") ;; esac
     done
