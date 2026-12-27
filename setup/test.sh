@@ -137,6 +137,22 @@ false	{"command":"ls","dangerouslyDisableSandbox":true}
 CASES
 }
 
+fleet_check_reports() {  # the Stop hook: speaks only on findings, never fails
+    local home out case code text want
+    home=$(mktemp -d)
+    mkdir -p "$home/.local/bin"
+    for case in "1:finding:finding" "1::" "0:clean:" "2:error:"; do
+        IFS=: read -r code text want <<< "$case"
+        printf '#!/bin/sh\nprintf %%s "%s"\nexit %s\n' "$text" "$code" > "$home/.local/bin/fleet"
+        chmod +x "$home/.local/bin/fleet"
+        out=$(echo '{"cwd":"."}' | HOME=$home claude/.claude/hooks/fleet-check.sh) || { echo "$case: failed"; return 1; }
+        [ "$(jq -r '.systemMessage' <<< "$out")" = "$want" ] || { echo "$case: got $out"; return 1; }
+    done
+    out=$(echo "{\"cwd\":\"$home\"}" | HOME=$home claude/.claude/hooks/fleet-check.sh)
+    rm -r "$home"
+    [ -z "$out" ] || { echo "outside git: got $out"; return 1; }
+}
+
 git_gate_blocks() {  # the Claude hook: what it stops and what it lets pass; %n is a line break
     local want cmd got nl=$'\n'
     while IFS=$'\t' read -r want cmd; do
@@ -401,6 +417,7 @@ quick() {
     check "TOML, JSON, YAML and Lua files parse" configs
     if has jq; then check "claude-pending offers Allow only for what it shows" claude_pending_shows_all; fi
     if has jq; then check "the git safety hook stops what it should" git_gate_blocks; fi
+    if has jq; then check "the fleet hook speaks only on findings" fleet_check_reports; fi
     check "power-profile: the cable out and back" power_profile_returns
     check "the Noctalia plugin's requires are files" plugin_requires
     if has luau-compile; then
