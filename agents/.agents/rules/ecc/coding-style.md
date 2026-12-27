@@ -34,6 +34,9 @@ The rest is ponytail and `../preferences.md`. These are the fixed limits:
   (`login-dark.png`, not `image1.png`). A framework or a package that fixes the
   place wins (Vite: `src/assets/`, `public/`; FastAPI: `static/`), with the same
   folders inside. Moving a file → update every reference to it in the same commit.
+  Docs: pictures in `docs/assets/images/` (or the root `assets/images/` when the
+  site build gathers them), scripts in `scripts/`. `docs/` holds pages only. Found
+  loose ones → move them now, no old copies left behind.
 - No abstraction before the second caller. A deliberate boundary (storage behind
   an interface) is not one.
 - Validate at system boundaries; never trust external data.
