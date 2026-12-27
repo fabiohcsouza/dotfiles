@@ -20,3 +20,5 @@ and scope. For a narrow change, missing design documents are not a reason to sto
 For audits, report findings without editing. For implementation, inspect real browser
 output at relevant viewports and report what was actually verified. Resolve global
 skill scripts from the skill's real directory, with cwd at the project.
+
+Images and page copy: "Images and writing" in `~/.agents/rules/preferences.md`.

@@ -26,3 +26,4 @@ ttf-firacode-nerd ttf-jetbrains-mono-nerd ttf-cascadia-code-nerd ttf-hack-nerd
 # Apps
 firefox helium-browser-bin cosmic-files
 claude-desktop-extra                   # Claude Desktop: the official Linux build, with Linux extras (AUR)
+obsidian                               # notes: the vault is in ~/vault

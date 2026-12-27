@@ -1,0 +1,20 @@
+# Sencho: a web panel for Docker Compose stacks. The Docker socket gives it root on this
+# machine, so it stays on localhost. See README.md.
+services:
+  sencho:
+    image: saelix/sencho:0.99.0
+    container_name: sencho
+    restart: unless-stopped
+    environment:
+      COMPOSE_DIR: ${STACKS_DIR:-$HOME/vms/sencho/stacks}
+      DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:1852:1852"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/app/data
+      # Same path on both sides: Docker resolves the stacks' paths on the host.
+      - ${STACKS_DIR:-$HOME/vms/sencho/stacks}:${STACKS_DIR:-$HOME/vms/sencho/stacks}
+
+volumes:
+  data:

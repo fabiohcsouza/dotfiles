@@ -22,7 +22,9 @@ one in use; interface opens a menu of its own:
 
 ```text
 colors     catppuccin (dark)
-toggle     light: catppuccin-latte
+toggle     dark/light: light, catppuccin-latte
+night      night light: off
+wallpaper  the wallpaper, a picture of each
 icons      auto: the icons of apps and files: Papirus, Cosmic...
 interface  shape square  font FiraCode  labels full  background transparent
 ```
@@ -72,11 +74,11 @@ Neovim builds a theme from the palette (mini.base16).
 The look on top of the colors, the same with every theme: the icons of apps
 and files, and the interface (the corners, the font, and the bar's labels and
 background). The `theme` menu has them; each also takes a value, or picks one
-with no value (fzf in a terminal, Noctalia's launcher from a key). In fzf the
-pickers, and the one of the colors, show a picture of each choice beside the
-list, drawn with chafa. `theme` makes them when a picker opens, in
-`~/.local/state/theme/previews/` (those of the icons take a few seconds the
-first time, then are kept).
+with no value (fzf in a terminal, Noctalia's launcher from a key). In fzf,
+these pickers and the one of the colors show a picture of each choice beside
+the list, drawn with chafa. `theme` makes the pictures when a picker opens, in
+`~/.local/state/theme/previews/`. Those of the icons take a few seconds the
+first time, then are kept.
 
 From a key, `Super+Ctrl+T` (or `theme` with no terminal) opens the theme
 picker, a panel of Noctalia: each choice is put on as the cursor reaches it,
@@ -183,5 +185,5 @@ which the apps read (by an import, an include or a link). Then it tells the
 running apps to reload.
 
 To theme one more app: write a template for it, point the app at the result in
-`~/.local/state/theme/`, and add the reload to `bin/.local/bin/theme` if the app
+`~/.local/state/theme/`, and add the reload to `bin/.local/lib/dots/theme/apply.sh` if the app
 does not watch its files.

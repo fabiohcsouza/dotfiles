@@ -127,7 +127,9 @@ ABNT2 keyboard.
 | `Super+Ctrl+Shift+W` | A random wallpaper |
 
 satty opens floating in the middle of the screen. In it, `Enter` copies the
-image and `Ctrl+S` saves it to `~/Pictures/Screenshots`.
+picture, `Ctrl+S` saves it to `~/Pictures/Screenshots`, and its toolbar draws
+arrows, boxes, text and blur. COSMIC's screenshot tool needs COSMIC's own
+portal to show its selection, so in Hyprland use these.
 
 ## Wallpaper
 
@@ -156,23 +158,18 @@ the brightness changes them, and a click opens their tab of the control center.
 The player on the bar (left, next to the workspaces) shows what is playing; a
 click opens its tab, a right click plays or pauses.
 
-In satty (the screenshots): `Enter` copies the picture, `Ctrl+S` saves it to
-`~/Pictures/Screenshots`, and its toolbar draws arrows, boxes, text and blur.
-COSMIC's screenshot tool needs COSMIC's own portal to show its selection, so in
-Hyprland use these.
-
 ## Notifications
 
 | Keys | Does |
 | ---- | ---- |
 | `Super+,` | Dismiss the newest |
-| `Super+Shift+,` | Dismiss all |
+| `Super+Shift+,` | Dismiss all, and empty the history |
 | `Super+Ctrl+,` | The notification center: open or close |
 | `Super+Alt+,` | Do not disturb on/off |
 
 Noctalia shows them and keeps them in its history, on disk, until you clear
-them. The bell on the bar opens the history, with do not disturb (right click:
-do not disturb). `Super+,` closes the ones on screen (Noctalia has no command
+them. The bell on the bar opens the history, which has the do not disturb
+switch; a right click on the bell toggles it. `Super+,` closes the ones on screen (Noctalia has no command
 for the newest alone); they stay in the history.
 
 ## The bar

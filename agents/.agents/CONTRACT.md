@@ -20,8 +20,36 @@ gives a useful second opinion. Give each editor separate file ownership. Reviews
 diagnoses report findings; apply fixes only when requested.
 
 Reply in the user's language, with clear concise prose. Report what changed, which
-checks actually ran and their results, then unresolved limitations. Never imply an unrun
-check passed. Commit or publish only when the user asked for it.
+checks actually ran and their results. Never imply an unrun check passed. Commit or
+publish only when the user asked for it.
+
+## Solve it before calling it a limitation
+
+Something in the task fails, is missing or was not checked → solve it: read the docs,
+search, try another way, run the check. Report a limitation only when:
+
+- it is out of your reach: access, hardware, a permission, an action only I can take;
+- you looked for a solution, tried it, and it did not work;
+- it needs my decision or confirmation.
+
+Then say what blocks it, what you tried, and what you need from me. None of the three →
+do it now, do not list it. No limitations section by habit: nothing left, say nothing.
+This never widens the task, gets around a permission rule or a denied command, or hides
+a failure or an unrun check.
+
+## Leave no mess
+
+Each round of work ends as clean as it started, except what will still be used:
+
+- Temporary files go in one folder of their own (session scratchpad or `mktemp -d`);
+  delete it when done.
+- Stop the containers, VMs, servers and background processes you started.
+- Remove the caches, build output, images and volumes your work created and nothing
+  will reuse.
+
+Only what you created or started: never someone else's files, processes or data, and
+never past a permission rule. Keeping something → say what and why. Could not clean →
+say what was left and where. Subagent and session briefs carry this rule.
 
 ## Git and safety
 

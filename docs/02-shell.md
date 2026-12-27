@@ -59,6 +59,7 @@ in `~/.config/shell/local.sh` hides it; with a text, that text shows instead.
 | `ld` | lazydocker |
 | `py` `uvr` `va` | python3, uv run, activate .venv |
 | `ports` `myip` | listening ports, public IP |
+| `cu` | ccusage, the tokens used |
 | `c` | clear |
 | `reload` | restart the shell |
 

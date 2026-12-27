@@ -1,0 +1,87 @@
+# Windmill: scripts and flows with a web editor, a queue and schedules. From the official
+# compose, without the Enterprise parts and the email trigger. See README.md.
+x-windmill: &windmill
+  image: ghcr.io/windmill-labs/windmill:1.918.0
+  restart: unless-stopped
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:18
+    shm_size: 1g
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+      POSTGRES_DB: windmill
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  windmill_server:
+    <<: *windmill
+    environment:
+      DATABASE_URL: &db_url postgres://postgres:${DB_PASSWORD:?}@db/windmill?sslmode=disable
+      MODE: server
+      TRUSTED_PROXIES: caddy
+    volumes:
+      - logs:/tmp/windmill/logs
+
+  # Runs Python, Bash, Deno, Go. Privileged: it isolates each job in its own PID namespace.
+  windmill_worker:
+    <<: *windmill
+    privileged: true
+    mem_limit: 2g
+    environment:
+      DATABASE_URL: *db_url
+      MODE: worker
+      WORKER_GROUP: default
+      FAVOR_UNSHARE_PID: "true"
+    volumes:
+      - cache:/tmp/windmill/cache
+      - logs:/tmp/windmill/logs
+
+  # Runs the light jobs: SQL, HTTP, native TypeScript.
+  windmill_worker_native:
+    <<: *windmill
+    mem_limit: 2g
+    environment:
+      DATABASE_URL: *db_url
+      MODE: worker
+      WORKER_GROUP: native
+      NATIVE_MODE: "true"
+      SLEEP_QUEUE: 200
+    volumes:
+      - logs:/tmp/windmill/logs
+
+  # Code completion in the editor. Optional: the image alone is 8.5 GB.
+  windmill_extra:
+    profiles: [editor]
+    image: ghcr.io/windmill-labs/windmill-extra:1.918.0
+    restart: unless-stopped
+    environment:
+      ENABLE_LSP: "true"
+      ENABLE_MULTIPLAYER: "false"
+      ENABLE_DEBUGGER: "false"
+      WINDMILL_BASE_URL: http://windmill_server:8000
+    volumes:
+      - lsp:/pyls/.cache
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8100:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+
+volumes:
+  db:
+  cache:
+  logs:
+  lsp:

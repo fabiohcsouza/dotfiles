@@ -1,0 +1,22 @@
+# macOS test VM (dockur/macos on KVM). Reachable only from this machine.
+# The disk stays in ~/vms/macos, outside the repo. See README.md.
+services:
+  macos:
+    image: dockurr/macos
+    container_name: macos
+    environment:
+      VERSION: "15"
+      RAM_SIZE: "4G"
+      CPU_CORES: "4"
+      DISK_SIZE: "64G"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 127.0.0.1:8007:8006  # 8006 is win11's
+      - 127.0.0.1:5900:5900
+    volumes:
+      - ${HOME}/vms/macos/storage:/storage
+    stop_grace_period: 2m

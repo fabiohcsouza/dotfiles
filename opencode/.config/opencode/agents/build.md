@@ -18,3 +18,5 @@ Complete the requested repository change. Inspect relevant code and use the
 `python`, `web` or `docker` skill when the work is in its subject. Plan only as much
 as the task needs. Verify changed behavior with sufficient focused checks. No
 automatic commits.
+
+Text and images in files: "Images and writing" in `~/.agents/rules/preferences.md`.

@@ -18,3 +18,5 @@ Reproduce or inspect the smallest relevant case. Trace data flow, callers and st
 then test hypotheses with discriminating evidence. Diagnosis-only requests end with
 cause and remedy. When a fix is requested, implement it and verify the regression.
 Never hide failures through arbitrary retries, weakened checks or unrelated rewrites.
+
+Text and images in files: "Images and writing" in `~/.agents/rules/preferences.md`.

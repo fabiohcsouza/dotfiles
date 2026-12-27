@@ -1,0 +1,5 @@
+:80 {
+	@extra path /ws/*
+	reverse_proxy @extra windmill_extra:3000
+	reverse_proxy windmill_server:8000
+}

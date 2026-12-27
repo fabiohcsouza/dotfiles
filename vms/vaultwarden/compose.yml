@@ -1,0 +1,30 @@
+# Vaultwarden: a password manager server for the Bitwarden apps. See README.md.
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.38.0
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      # The address typed in the browser: links and passkeys depend on it.
+      DOMAIN: ${DOMAIN:-https://localhost:8201}
+      SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-true}
+    ports:
+      - "127.0.0.1:8200:80" # plain HTTP, for the proxy of a server
+    volumes:
+      - data:/data
+
+  # Local HTTPS with a self-made certificate: the web vault refuses plain HTTP, even on
+  # localhost. A server with its own proxy does not start this one.
+  https:
+    image: caddy:2
+    container_name: vaultwarden-https
+    restart: unless-stopped
+    command: caddy reverse-proxy --from https://localhost:8201 --to vaultwarden:80 --internal-certs
+    ports:
+      - "127.0.0.1:8201:8201"
+    volumes:
+      - caddy:/data
+
+volumes:
+  data:
+  caddy:

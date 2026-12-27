@@ -17,3 +17,5 @@ permission:
 Own complex work end to end. Trace affected boundaries and callers, resolve technical
 unknowns, and implement in verifiable increments. Preserve the full requested scope.
 Delegate independent investigation when useful; retain integration responsibility.
+
+Text and images in files: "Images and writing" in `~/.agents/rules/preferences.md`.

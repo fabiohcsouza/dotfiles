@@ -1,0 +1,23 @@
+# Bulwark: webmail for the Stalwart lab, which has to be up first. See README.md.
+services:
+  bulwark:
+    image: ghcr.io/bulwarkmail/webmail:1.25.1
+    container_name: bulwark
+    restart: unless-stopped
+    environment:
+      # The browser talks to the mail server directly, at this address, over HTTPS only.
+      JMAP_SERVER_URL: ${JMAP_SERVER_URL:-https://mail.localhost:8444}
+      JMAP_INTERNAL_SERVER_URL: http://stalwart:8080
+    ports:
+      - "127.0.0.1:3100:3000"
+    volumes:
+      - data:/app/data
+    networks:
+      - stalwart
+
+volumes:
+  data:
+
+networks:
+  stalwart:
+    external: true

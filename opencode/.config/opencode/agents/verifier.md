@@ -30,3 +30,6 @@ for missing behavior, security or failing checks. A non-trivial change without a
 
 Every conclusion cites command output or `path:line`. Include exact failed requirement
 and minimal remediation. Do not review unrelated style.
+
+Judge text and images in files by "Images and writing" in
+`~/.agents/rules/preferences.md`.

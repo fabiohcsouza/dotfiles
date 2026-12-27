@@ -78,7 +78,7 @@
     "cc-safety-net@2.10.1"
   ],
   "model": "opencode-go/deepseek-v4.1-flash",
-  "small_model": "opencode-go/qwen3.8-flash",
+  "small_model": "opencode-go/deepseek-v4.1-flash",
   "mcp": {
     "context7": {
       "type": "remote",

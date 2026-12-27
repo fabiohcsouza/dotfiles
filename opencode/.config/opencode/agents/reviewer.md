@@ -43,3 +43,6 @@ Review the requested scope; when unspecified, inspect the current diff. Prioriti
 reachable defects and regressions. For each finding cite severity, path and line,
 evidence, impact and a concrete remedy. No edits. If no actionable defects are found,
 say so, and identify any meaningful gap in verification.
+
+Judge text and images in files by "Images and writing" in
+`~/.agents/rules/preferences.md`.
