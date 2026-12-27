@@ -24,4 +24,4 @@ if enabled codex; then ids=$(jq -r '.models[].slug' "$codex"); add codex "$ids";
 if enabled agy; then ids=$(agy models | cut -f1 | grep '^gemini'); add agy "$ids"; fi
 
 echo "unavailable:"
-yq -r '.tiers[][], .tasks[][]' "$config" | sort -u | grep -vxF -f <(grep . <<<"$found") | sed 's/^/  /' || true
+yq -r '.tiers[][], .roles[][]' "$config" | sort -u | grep -vxF -f <(grep . <<<"$found") | sed 's/^/  /' || true

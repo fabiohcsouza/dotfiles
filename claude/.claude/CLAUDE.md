@@ -12,11 +12,12 @@ definition. `Explore` and `Plan` are built in — do not duplicate them.
 ### Model routing
 
 **Big models plan, cheap models execute.** The expensive one plans, splits the work and
-checks what comes back; it edits only a few lines itself.
+checks what comes back; it edits only a few lines itself. Code, tests and text go to a
+subagent, and every brief says so. Spread the work over providers, not only Codex.
 
 Before the first dispatch of a session, read `~/dotfiles/agents/.agents/models/models.yaml`:
 providers and how to call them (Codex and agy over ACP, used when enabled), tiers, the
-ranking per task, the modes (economy, balanced, quality, speed, manual) and the rules.
+ranking per role, the modes (economy, balanced, quality, speed, manual) and the rules.
 `discover.sh` beside it shows what each provider offers now. Short briefs. A fallback
 taken → say so in one line.
 

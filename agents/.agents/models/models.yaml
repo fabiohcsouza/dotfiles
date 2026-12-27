@@ -6,12 +6,13 @@ updated: 2026-12-27
 default_mode: balanced
 
 providers:
-  claude: # Agent tool, `model:`
-    enabled: true
+  claude: # Agent tool, `model:`; off for subagents while the limit is nearly spent
+    enabled: false # off for now
     models: [fable, opus, sonnet, haiku]
-  gateway: # Agent tool, `subagent_type:` = the id with dots as hyphens
+  gateway: # Agent tool, subagent_type: id with dots as hyphens (qwen3-8-max)
     enabled: true
-  codex: # acpx --format quiet --agent codex-acp exec '<brief>' </dev/null
+  codex: # Agent tool, subagent_type: id + -codex (gpt-6-3-astra-codex); or over ACP:
+    # acpx --format quiet --agent codex-acp exec '<brief>' </dev/null
     enabled: true
   agy: # acpx --format quiet --agent 'agy acp' exec '<brief>' </dev/null
     enabled: false # off for now
@@ -22,23 +23,34 @@ tiers:
   advanced: [qwen3.8-max, qwen4-max, sonnet, gemini-carbon]
   frontier: [opus, gpt-6.3-astra, fable]
 
-tasks:
-  code: [deepseek-v4.1-flash, gpt-6.2-sol, sonnet, glm-5.4]
+# Who does which job. sol = gpt-6.x-sol, astra = gpt-6.x-astra (Codex via ACP).
+# Every kind of model is paired with its peers: Flash and Haiku with Luna, Sol with
+# the balanced tier, Opus with the frontier tier.
+default: deepseek-v4.1-flash
+agents: [codex-acp, agy-acp] # the second is off while agy is disabled above
+roles:
+  orchestrator: [sonnet, gpt-6.2-sol, glm-5.4, deepseek-v4-pro]
+  planner: [opus, gpt-6.3-astra, fable, deepseek-v4-pro]
+  executor: [sonnet, deepseek-v4.1-flash, gpt-6.2-sol, glm-5.4, qwen3.8-flash, gpt-6-luna]
+  explorer: [haiku, qwen3.8-flash, gpt-6-luna, deepseek-v4.1-flash]
+  reviewer: [opus, gpt-6.3-astra, fable, glm-5.4, deepseek-v4-pro]
+  writer: [sonnet, qwen4-max, qwen3.8-max, gemini-carbon]
+  classifier: [qwen3.8-flash, deepseek-v4.1-flash, haiku, gpt-6-luna, decision-model]
+  architect: [opus, gpt-6.3-astra, fable, gpt-6.2-sol, deepseek-v4-pro]
+  critical: [fable, gpt-6.3-astra, opus]
   frontend: [gpt-6.2-sol, gemini-carbon, gpt-6.3-astra]
-  architecture: [opus, gpt-6.3-astra, deepseek-v4-pro]
-  writing: [sonnet, fable, gpt-6.3-astra, gemini-carbon]
   docs: [gpt-6.2-sol, sonnet, gpt-6.3-astra]
   multimodal: [gemini-carbon, gemini-neon, gpt-6.2-sol]
-  planning: [fable, opus, sonnet]
-  extraction: [qwen3.8-flash, deepseek-v4.1-flash, haiku] # summary, classification
   image: [qwen-image-3.0-pro]
-  transcription: [qwen-audio-3.0-asr-flash]
-  decision: [decision-model]
+  video: [wan3.0-video]
+  tts: [qwen-audio-3.0-tts-plus]
+  asr: [qwen-audio-3.0-asr-flash]
+  realtime: [qwen-audio-3.0-realtime-plus]
 
 # How a mode picks. `manual`: the user names the model; nothing else applies.
 modes:
   economy: {start: fast, max: advanced, effort: low}
-  balanced: {start: "first of the task list", max: frontier, effort: medium}
+  balanced: {start: "first of the role list", max: frontier, effort: medium}
   quality: {start: frontier, max: frontier, effort: high}
   speed: {start: fast, max: balanced, effort: low}
 
