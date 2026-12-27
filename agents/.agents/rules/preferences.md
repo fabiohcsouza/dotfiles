@@ -29,11 +29,11 @@ Prompts, skills, rules and agents are written the same way: terse, no filler.
 | Project                                                                    | Gets                                                                                           |
 | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Script, config, small tool                                                 | The change, checked the way it is used. No plan, no obligatory test file                       |
-| App with users, several modules, CI                                        | Test per new behavior, diff review, security checklist where the surface exists, `docs/log.md` |
+| App with users, several modules, CI                                        | Test per new behavior, diff review, security checklist where the surface exists, `CHANGELOG.md` |
 | Large or complex: many contributors, money, auth, data that cannot be lost | Tests first, 80% coverage, written plan, RFC before a change of direction                      |
 
 Move a project up when it grows into the next row; say so. I can ask for any of
-it at any size, and that wins. Log and RFC format: `record` skill. Pending
+it at any size, and that wins. RFC format: `record` skill. Pending
 items of a started project with a GitHub repo go to issues and a board (`record`
 skill); an idea that is only a `TODO.md` stays that.
 
@@ -102,6 +102,23 @@ Docker: Dockerfiles in `docker/`; `compose.yml`, `.dockerignore` and the Docker
 - Jinja: Basecoat UI, shadcn's look without React.
 - Patterns: <https://component.gallery/components/>. basicmachines-co/basic-components:
   reference only, unmaintained, never a dependency.
+
+## README, site and docs
+
+- Every public package README has badges (version, downloads, CI, license, where
+  it is published) and the link to where it lives. The repo's About has the
+  link too: description and website.
+- A published site or app has its link in the README and in the About of each
+  repo it belongs to. The site's About page links its repo and the author's
+  other work.
+- README, site copy and docs are written and reviewed with the `voice` skill
+  (and `no-ai-slop`) before calling the text done.
+- Docs are the content that goes to the site: same facts and examples, updated
+  together. Write them to be read on the site: diagrams, examples, real
+  terminal output, images or screenshots where they help, and links between
+  pages.
+- Review these on every change that touches README, site or docs. List what is
+  missing and fix it.
 
 ## No local models
 

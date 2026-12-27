@@ -19,8 +19,8 @@ providers:
 
 tiers:
   fast: [deepseek-v4.1-flash, qwen3.8-flash, haiku, gpt-6-luna]
-  balanced: [deepseek-v4-pro, glm-5.4, gpt-6.2-sol, gemini-neon]
-  advanced: [qwen3.8-max, qwen4-max, sonnet, gemini-carbon]
+  balanced: [glm-5.4, gpt-6.2-sol, gemini-neon]
+  advanced: [sonnet, gemini-carbon, qwen4-max]
   frontier: [opus, gpt-6.3-astra, fable]
 
 # Who does which job. sol = gpt-6.x-sol, astra = gpt-6.x-astra (Codex via ACP).
@@ -29,14 +29,14 @@ tiers:
 default: deepseek-v4.1-flash
 agents: [codex-acp, agy-acp] # the second is off while agy is disabled above
 roles:
-  orchestrator: [sonnet, gpt-6.2-sol, glm-5.4, deepseek-v4-pro]
-  planner: [opus, gpt-6.3-astra, fable, deepseek-v4-pro]
+  orchestrator: [sonnet, gpt-6.2-sol, glm-5.4]
+  planner: [opus, gpt-6.3-astra, fable, glm-5.4, qwen4-max]
   executor: [sonnet, deepseek-v4.1-flash, gpt-6.2-sol, glm-5.4, qwen3.8-flash, gpt-6-luna]
   explorer: [haiku, qwen3.8-flash, gpt-6-luna, deepseek-v4.1-flash]
-  reviewer: [opus, gpt-6.3-astra, fable, glm-5.4, deepseek-v4-pro]
-  writer: [sonnet, qwen4-max, qwen3.8-max, gemini-carbon]
+  reviewer: [opus, gpt-6.3-astra, fable, glm-5.4, qwen4-max]
+  writer: [sonnet, gpt-6.2-sol, glm-5.4, gemini-carbon]
   classifier: [qwen3.8-flash, deepseek-v4.1-flash, haiku, gpt-6-luna, decision-model]
-  architect: [opus, gpt-6.3-astra, fable, gpt-6.2-sol, deepseek-v4-pro]
+  architect: [opus, gpt-6.3-astra, fable, gpt-6.2-sol, glm-5.4, qwen4-max]
   critical: [fable, gpt-6.3-astra, opus]
   frontend: [gpt-6.2-sol, gemini-carbon, gpt-6.3-astra]
   docs: [gpt-6.2-sol, sonnet, gpt-6.3-astra]
@@ -56,6 +56,8 @@ modes:
 
 rules:
   - Mechanical work never goes to a frontier model.
+  - A "max" model (qwen4-max and the like) only plans, checks or analyzes one
+    specific thing. Never executes, writes or serves as a default or fallback for that.
   - Escalate one tier after a failed check or a second attempt, never past the mode's max.
   - Quota, rate limit or account error, next in the list; no retry, no way around a block.
   - At most 2 agents at once.

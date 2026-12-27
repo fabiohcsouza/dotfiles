@@ -29,6 +29,8 @@ icons      auto: the icons of apps and files: Papirus, Cosmic...
 interface  shape square  font FiraCode  labels full  background transparent
 ```
 
+![The theme picker: the themes with their colors in circles, and a terminal painted with the one under the cursor](assets/images/04-theme.webp)
+
 In Alacritty the colors picker shows each theme on the whole terminal as you
 move to it; Esc puts the colors back. (Not in Zellij, nor in Windows Terminal,
 whose colors `theme` does not change.) The themes are Omarchy's 24:

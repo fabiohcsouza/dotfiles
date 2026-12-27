@@ -1,7 +1,7 @@
 # Terminal
 
 Alacritty is the terminal, Zellij the multiplexer, yazi the file manager and
-lazygit the git screen. They all take their colors from `theme`.
+lazygit the git screen. They all take their colors from [`theme`](05-themes.md).
 
 ## Alacritty
 

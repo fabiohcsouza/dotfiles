@@ -1,7 +1,7 @@
 ---
 description: UI design and implementation using Impeccable.
 mode: all
-model: qwen-token-plan/qwen3.8-max
+model: opencode-go/glm-5.3
 reasoningEffort: medium
 permission:
   task:
