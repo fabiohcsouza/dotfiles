@@ -1,7 +1,7 @@
 ---
 description: Root-cause diagnosis and requested fixes for difficult bugs.
 mode: all
-model: qwen-token-plan/qwen3.8-max
+model: opencode-go/glm-5.3
 reasoningEffort: high
 permission:
   task:

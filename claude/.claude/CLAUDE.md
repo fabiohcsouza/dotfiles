@@ -21,6 +21,13 @@ ranking per role, the modes (economy, balanced, quality, speed, manual) and the 
 `discover.sh` beside it shows what each provider offers now. Short briefs. A fallback
 taken → say so in one line.
 
+## README, site and docs
+
+Package README carries badges and the link; every repo About has the link of
+its published site. README, site copy and docs go through `/voice`. Docs are
+the site's content: diagrams, examples, images, terminal output. Check these
+before calling a change done.
+
 ## Efficiency stack
 
 - **rtk** rewrites shell commands to their token-compressed form through a PreToolUse

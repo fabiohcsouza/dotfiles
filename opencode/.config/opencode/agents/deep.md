@@ -1,7 +1,7 @@
 ---
 description: Difficult implementation, cross-cutting changes, and complex migrations.
 mode: primary
-model: qwen-token-plan/qwen3.8-max
+model: opencode-go/glm-5.3
 reasoningEffort: high
 permission:
   task:
