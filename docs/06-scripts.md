@@ -234,8 +234,7 @@ goes with it: `theme nord` takes a wallpaper from there.
 
 ## keyboard-layout
 
-Puts every keyboard on the other layout (US ↔ ABNT2) of the one you are typing
-on, and names it in a
+Switches every keyboard to its next layout (US ↔ ABNT2) and names it in a
 notification. `Super+Space` and a click on the layout in the bar run it.
 
 ## window-move

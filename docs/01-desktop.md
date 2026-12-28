@@ -203,9 +203,8 @@ two keyboards differ. The times are in `hypridle.conf`.
 Every keyboard types US (the USB one); the laptop's own keyboard types ABNT2.
 `input.lua` sets that per device, by name. If the laptop keyboard types US,
 `hyprctl devices` shows its real name: put it in `input.lua`. `Super+Space`
-puts every keyboard on the other layout (US ↔ ABNT2) of the one you are typing on, and a notification
-names it (`keyboard-layout`); the bar shows which one is on. Through lan-mouse
-the keyboard stays US: lan-mouse resets it on every modifier key.
+switches every keyboard to its other layout (US ↔ ABNT2) and a notification
+names it (`keyboard-layout`); the bar shows which one is on.
 
 COSMIC cannot do this: there the layout is the same for every keyboard. Add
 Portuguese (Brazil, ABNT2) in Settings → Input Devices → Keyboard → Input

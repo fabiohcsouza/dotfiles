@@ -1,35 +1,16 @@
 #!/usr/bin/env bash
-# keyboard-layout: put every keyboard on the same layout, the next one of the
-# keyboard you type on (input.lua lists US and ABNT2, in either order), and say
-# which one is on in a notification. Super+Space and a click on the layout in
-# the bar run it.
+# keyboard-layout: switch every keyboard to its next layout (input.lua: US and
+# ABNT2) and say which one is on in a notification. Super+Space and a click on
+# the layout in the bar run it.
 set -euo pipefail
 # shellcheck source=/dev/null
 . "${DOTS_LIB:-$HOME/.local/lib/dots}/core.sh"
 dots_load ui
 
-# The reference: the keyboard typed on, if it is a real one, else the notebook's.
-# shortcut: lan-mouse's virtual keyboard goes back to US on every modifier key,
-# so it cannot stay on ABNT2; fix that in lan-mouse if ABNT2 is ever needed there.
-reference='def real: .name | startswith("hl-virtual") | not;
-    (map(select(.main and real))
-     + map(select(.name == "at-translated-set-2-keyboard"))
-     + map(select(real)))[0]'
-devices=$(hyprctl devices -j)
+hyprctl switchxkblayout all next >/dev/null
 
-# One line per keyboard: its name and where the target layout is in its list.
-jq -r ".keyboards
-    | $reference"' as $ref
-    | ($ref.layout / ",") as $codes
-    | $codes[($ref.active_layout_index + 1) % ($codes | length)] as $target
-    | .[]
-    | (.layout / "," | index($target)) as $index
-    | select($index != null)
-    | "\(.name) \($index)"' <<<"$devices" |
-    while read -r keyboard index; do
-        hyprctl switchxkblayout "$keyboard" "$index" >/dev/null
-    done
-
-name=$(hyprctl devices -j | jq -r ".keyboards | $reference.active_keymap // \"?\"")
+# The layout of the main keyboard, as "Portuguese (Brazil, ABNT2)".
+name=$(hyprctl devices -j | jq -r '
+    [.keyboards[] | select(.main)] + .keyboards | .[0].active_keymap // "?"')
 
 ui_notify --replace keyboard-layout --time 1500 --icon input-keyboard Keyboard "Keyboard layout" "$name"
