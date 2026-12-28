@@ -33,7 +33,7 @@
 # ECONOMY
 # Use Flash for simple tasks; GLM when complexity justifies it.
 # Prioritize cache, relevant context, local lint/tests and concise outputs.
-# Avoid using several agents for the same task; start with 2–4 in parallel.
+# Avoid using several agents for the same task; 2 in parallel by default, more only when the user allows it.
 # Escalate to Astra/Opus/Fable only if difficulty justifies it.
 # Avoid Codex premium fast mode if the goal is quota duration.
 # 'fast' below is a routing tier, not Codex premium mode.

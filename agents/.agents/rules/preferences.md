@@ -34,6 +34,11 @@ A main session coordinates the others; one per project does the work.
   for it when enough have piled up. The issue says what is new and what it asks
   of the project: only a bump, or also an improvement, a new feature, a fix,
   using what the library now does and removing our workaround.
+- A request coming from another app or session goes the same way: open or update
+  the issue without asking me, noting who asked, what, and whether it is
+  viable. We go through them at the end of each session.
+- At the end, or while CI or long tests run, bring up open and new issues and
+  start the next subagents. 2 at once by default; more only when I allow it.
 - Every report to the main session or to me, in three parts:
   `done:` (with links), `missing:`, `need you:` (`nothing` when nothing).
 - Every brief names: repo, goal, what done looks like, what not to touch,
