@@ -1,8 +1,9 @@
 # Test labs
 
 Machines and servers for tests, in Docker. One folder each, with its `compose.yml`.
-Not linked into `$HOME`: run them from here. Each folder's README says what the lab needs
-and how to start, use, check and stop it; agents get here through the `labs` skill.
+Not linked into `$HOME`: run them from here. Each folder's README says what the
+lab needs and how to start, use, check and stop it; agents get here through the
+`labs` skill.
 
 | Folder                      | What it is                                              |
 | --------------------------- | ------------------------------------------------------- |
@@ -23,19 +24,21 @@ Services I try here before they go to a server:
 | [`stalwart`](stalwart/)       | Mail server                                      | <https://mail.localhost:8444/admin> |
 | [`bulwark`](bulwark/)         | Webmail for Stalwart                             | <http://localhost:3100>    |
 | [`vaultwarden`](vaultwarden/) | Password manager for the Bitwarden apps          | <https://localhost:8201>   |
+| [`openwa`](openwa/)           | WhatsApp HTTP API, with a dashboard              | <http://localhost:2785>    |
 
 All of them are containers. The SIP and RTP ones use the host network
 (`network_mode: host`), so they answer on this machine's own address, as if installed
-on it: SIP and SDP carry addresses inside the message, which Docker's port mapping breaks.
+on it: SIP and SDP carry addresses inside the message, which Docker's port mapping
+breaks.
 
-This repo is public. Only definitions live here; disks, keys, `.env` files, logs and
-captures stay in `~/vms/<lab>/`. A password is a variable in `compose.yml`
+This repo is public. Only definitions live here; disks, keys, `.env` files, logs
+and captures stay in `~/vms/<lab>/`. A password is a variable in `compose.yml`
 (`${LAB_PASSWORD:?}`), never a value, and addresses are local or from the
-documentation ranges (`192.0.2.0/24`). Ports open on `127.0.0.1` only, unless the lab
-needs the host network.
+documentation ranges (`192.0.2.0/24`). Ports open on `127.0.0.1` only, unless the
+lab needs the host network.
 
-The services keep their data in Docker volumes. `docker compose down` leaves it; `down -v`
-deletes it. They start again with Docker until stopped.
+The services keep their data in Docker volumes. `docker compose down` leaves it;
+`down -v` deletes it. They start again with Docker until stopped.
 
 ## Taking a lab to a server
 
@@ -57,8 +60,8 @@ open to the internet and gets the certificates:
 
 4. Read "On a server" in the lab's README: each one has something to change.
 
-A panel only I use needs no public name: `ssh -L 1852:127.0.0.1:1852 user@server` brings
-it to this machine.
+A panel only I use needs no public name:
+`ssh -L 1852:127.0.0.1:1852 user@server` brings it to this machine.
 
 To take the data too, stop the lab and copy each of its volumes. From here:
 
@@ -72,4 +75,5 @@ On the server, before the first start, with the file already there:
 docker run --rm -i -v vaultwarden_data:/v caddy:2 tar xz -C /v < ~/vms/vaultwarden/data.tgz
 ```
 
-The file holds everything the lab knows, passwords included: it never goes in the repo.
+The file holds everything the lab knows, passwords included: it never goes in
+the repo.
