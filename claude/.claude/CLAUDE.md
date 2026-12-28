@@ -17,7 +17,8 @@ subagent, and every brief says so. Spread the work over providers, not only Code
 
 Before the first dispatch of a session, read `~/dotfiles/agents/.agents/models/models.yaml`:
 providers and how to call them (Codex and agy over ACP, used when enabled), tiers, the
-ranking per role, the modes (economy, balanced, quality, speed, manual) and the rules.
+ranking per role and the modes (economy, balanced, quality, speed; balanced by default).
+A model the user names wins over the list.
 `discover.sh` beside it shows what each provider offers now. Short briefs. A fallback
 taken → say so in one line.
 

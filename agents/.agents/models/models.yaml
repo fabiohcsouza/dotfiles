@@ -1,63 +1,129 @@
-# Which model does which task. Read by the agent that plans; checked by discover.sh.
-# The order of a list is the ranking: first available wins, the next is the fallback.
-# Reorder from real results first, benchmarks second (SWE-bench, Terminal-Bench,
-# LiveCodeBench, WebDev and Creative Writing Arena, Artificial Analysis).
-updated: 2026-12-27
-default_mode: balanced
+# Roteamento: custo x eficiência x qualidade.
+# Ordem das listas = preferência, respeitando modalidade, tier e disponibilidade.
+# IDs sem data são preferidos, mas a versão servida depende do provedor.
+#
+# PROVEDORES
+# claude: assinatura Anthropic (desabilitar se usar apenas Claude Code como harness).
+# gateway: Alibaba Token Plan Pro + modelos OpenAI expostos pelo proxy Codex.
+# codex: acesso nativo ao Codex, como CLI/ACP.
+# agy: Antigravity via ACP, preservado e desativado conforme configuração original.
+# Os modelos GPT repetidos no gateway e codex são duas rotas para os mesmos
+# modelos; se autenticados na mesma conta, compartilham a mesma franquia.
+# Em caso de duplicidade, preferir gateway dentro do Claude Code e codex
+# para tarefas que dependam de ferramentas/execução nativas. Não tratar
+# as duas rotas como cotas independentes nem repetir por limite de uso.
+#
+# COMO CHAMAR
+# claude: ferramenta Agent, `model:`.
+# gateway: ferramenta Agent, subagent_type = id com pontos como hífens (qwen3-8-max).
+# codex: ferramenta Agent, id + -codex (gpt-6-3-astra-codex), ou por ACP:
+#   acpx --format quiet --agent codex-acp exec '<brief>' </dev/null
+# agy: acpx --format quiet --agent 'agy acp' exec '<brief>' </dev/null
+#
+# DESCONTOS (America/Sao_Paulo, UTC-3)
+# Qwen 3.8 Flash e Max: 11:00–21:00, todos os dias, 40% no painel.
+# auto: painel indica 40%; confirmar a janela e o custo efetivo.
+# DeepSeek V4.1 Flash: 50% fora do pico; o painel também marca V4 Pro.
+# Pico em dias úteis NA CHINA: Brasília 22:00–01:00 e 03:00–07:00.
+# Fora do pico: 01:00–03:00 e 07:00–22:00; fins de semana/feriados
+# chineses: desconto integral. O fim de semana chinês corresponde a
+# sexta 13:00 até domingo 13:00 em Brasília.
+# Janela comum ideal: 11:00–21:00. Preferir Qwen Flash/Max e DeepSeek
+# conforme a complexidade e os Credits efetivamente consumidos.
+# O painel prevalece se houver divergência com a documentação.
+# Horários são comentários para o agente, não regras executáveis do router.
+#
+# ECONOMIA
+# Usar Flash para tarefas simples; GLM/Max quando a complexidade justificar.
+# Priorizar cache, contexto relevante, lint/testes locais e saídas concisas.
+# Evitar usar vários agentes para a mesma tarefa; começar com 2–4 em paralelo.
+# Escalar para Astra/Opus/Fable apenas se a dificuldade justificar.
+# Evitar fast mode premium do Codex se o objetivo for duração da franquia.
+# 'fast' abaixo é tier de roteamento, não o modo premium do Codex.
+# Vídeo: prévia curta/480p-720p, renderizar 1080p ao aprovar; evitar lotes.
 
 providers:
-  claude: # Agent tool, `model:`; off for subagents while the limit is nearly spent
-    enabled: false # off for now
-    models: [fable, opus, sonnet, haiku]
-  gateway: # Agent tool, subagent_type: id with dots as hyphens (qwen3-8-max)
+  claude: {enabled: true, models: [fable, opus, sonnet, haiku]}
+  gateway:
     enabled: true
-  codex: # Agent tool, subagent_type: id + -codex (gpt-6-3-astra-codex); or over ACP:
-    # acpx --format quiet --agent codex-acp exec '<brief>' </dev/null
-    enabled: true
-  agy: # acpx --format quiet --agent 'agy acp' exec '<brief>' </dev/null
-    enabled: false # off for now
+    models:
+      # Alibaba: texto e visão
+      - deepseek-v4.1-flash
+      - deepseek-v4-pro
+      - qwen3.8-flash
+      - qwen3.8-max
+      - qwen4-max
+      - glm-5.4
+      # OpenAI via gateway Codex (mesma franquia da conta Codex)
+      - gpt-6-luna
+      - gpt-6.2-sol
+      - gpt-6.3-astra
+      # Alibaba: mídia (requer adaptador/skill para endpoint específico)
+      - qwen-image-3.0-pro
+      - wan3.0-video
+      - happywan
+      - qwen-audio-3.0-tts-plus
+      - qwen-audio-3.0-asr-flash
+      - qwen-audio-3.0-realtime-plus
+  codex: {enabled: true, models: [gpt-6-luna, gpt-6.2-sol, gpt-6.3-astra]}
+  agy: {enabled: false, models: [gemini-neon, gemini-carbon]}
 
 tiers:
-  fast: [deepseek-v4.1-flash, qwen3.8-flash, haiku, gpt-6-luna]
-  balanced: [glm-5.4, gpt-6.2-sol, gemini-neon]
-  advanced: [sonnet, gemini-carbon, qwen4-max]
-  frontier: [opus, gpt-6.3-astra, fable]
+  fast:     [deepseek-v4.1-flash, qwen3.8-flash, gpt-6-luna, haiku]
+  balanced: [glm-5.4, qwen3.8-max, gpt-6.2-sol, gemini-neon]
+  advanced: [deepseek-v4-pro, qwen4-max, sonnet, gemini-carbon]
+  frontier: [gpt-6.3-astra, opus, fable]
 
-# Who does which job. sol = gpt-6.x-sol, astra = gpt-6.x-astra (Codex via ACP).
-# Every kind of model is paired with its peers: Flash and Haiku with Luna, Sol with
-# the balanced tier, Opus with the frontier tier.
 default: deepseek-v4.1-flash
-agents: [codex-acp, agy-acp] # the second is off while agy is disabled above
+
 roles:
-  orchestrator: [sonnet, gpt-6.2-sol, glm-5.4]
-  planner: [opus, gpt-6.3-astra, fable, glm-5.4, qwen4-max]
-  executor: [sonnet, deepseek-v4.1-flash, gpt-6.2-sol, glm-5.4, qwen3.8-flash, gpt-6-luna]
-  explorer: [haiku, qwen3.8-flash, gpt-6-luna, deepseek-v4.1-flash]
-  reviewer: [opus, gpt-6.3-astra, fable, glm-5.4, qwen4-max]
-  writer: [sonnet, gpt-6.2-sol, glm-5.4, gemini-carbon]
-  classifier: [qwen3.8-flash, deepseek-v4.1-flash, haiku, gpt-6-luna, decision-model]
-  architect: [opus, gpt-6.3-astra, fable, gpt-6.2-sol, glm-5.4, qwen4-max]
-  critical: [fable, gpt-6.3-astra, opus]
-  frontend: [gpt-6.2-sol, gemini-carbon, gpt-6.3-astra]
-  docs: [gpt-6.2-sol, sonnet, gpt-6.3-astra]
-  multimodal: [gemini-carbon, gemini-neon, gpt-6.2-sol]
-  image: [qwen-image-3.0-pro]
-  video: [wan3.0-video]
-  tts: [qwen-audio-3.0-tts-plus]
-  asr: [qwen-audio-3.0-asr-flash]
-  realtime: [qwen-audio-3.0-realtime-plus]
+  orchestrator: [glm-5.4, qwen3.8-max, gpt-6.2-sol, sonnet]
+  planner:      [glm-5.4, deepseek-v4-pro, qwen4-max, gpt-6.2-sol, gpt-6.3-astra, opus, fable]
+  executor:     [deepseek-v4.1-flash, qwen3.8-flash, glm-5.4, gpt-6.2-sol, deepseek-v4-pro, sonnet, gpt-6.3-astra]
+  explorer:     [qwen3.8-flash, deepseek-v4.1-flash, gpt-6-luna, haiku]
+  reviewer:     [glm-5.4, deepseek-v4-pro, gpt-6.2-sol, qwen4-max, gpt-6.3-astra, opus]
+  writer:       [qwen3.8-max, glm-5.4, gpt-6.2-sol, sonnet, qwen4-max, gemini-carbon]
+  classifier:   [qwen3.8-flash, deepseek-v4.1-flash, gpt-6-luna, haiku]
+  architect:    [glm-5.4, deepseek-v4-pro, qwen4-max, gpt-6.2-sol, gpt-6.3-astra, opus, fable]
+  critical:     [deepseek-v4-pro, qwen4-max, gpt-6.3-astra, opus, fable]
+  frontend:     [qwen3.8-max, glm-5.4, gpt-6.2-sol, qwen4-max, sonnet, gpt-6.3-astra, gemini-carbon]
+  docs:         [qwen3.8-flash, qwen3.8-max, deepseek-v4.1-flash, glm-5.4, gpt-6.2-sol, sonnet]
+  multimodal:   [qwen3.8-flash, deepseek-v4.1-flash, qwen3.8-max, glm-5.4, qwen4-max, gpt-6.2-sol, gemini-neon, gemini-carbon]
 
-# How a mode picks. `manual`: the user names the model; nothing else applies.
+  # MÍDIA: não usar endpoint de chat /v1/messages para estes modelos.
+  # Image: Qwen é o modelo Alibaba; alternativa Codex via sua ferramenta
+  # nativa de imagem (GPT Image 2.6), se disponível na sessão.
+  # Não inserir ID GPT Image em lista de chat: API de imagem é separada.
+  image:        [qwen-image-3.0-pro]
+  # Wan cobre texto/imagem/referências; HappyWan para edição/extensão.
+  video:        [wan3.0-video, happywan]
+  tts:          [qwen-audio-3.0-tts-plus]
+  asr:          [qwen-audio-3.0-asr-flash]
+  realtime:     [qwen-audio-3.0-realtime-plus]
+
 modes:
-  economy: {start: fast, max: advanced, effort: low}
-  balanced: {start: "first of the role list", max: frontier, effort: medium}
-  quality: {start: frontier, max: frontier, effort: high}
-  speed: {start: fast, max: balanced, effort: low}
+  economy:  {start: fast, max: balanced, effort: low}
+  balanced: {start: "first of the role list", max: advanced, effort: medium}
+  quality:  {start: frontier, max: frontier, effort: high}
+  speed:    {start: fast, max: fast, effort: low}
 
-rules:
-  - Mechanical work never goes to a frontier model.
-  - A "max" model (qwen4-max and the like) only plans, checks or analyzes one
-    specific thing. Never executes, writes or serves as a default or fallback for that.
-  - Escalate one tier after a failed check or a second attempt, never past the mode's max.
-  - Quota, rate limit or account error, next in the list; no retry, no way around a block.
-  - At most 2 agents at once.
+# FERRAMENTAS: preferir execução e leitura locais quando bastarem.
+# Alibaba nativas (Responses API; descontam Credits por chamada):
+#   web_search       = busca na web
+#   web_extractor    = leitura/extração de URL
+#   code_interpreter = Python em sandbox (preferir Python local se possível)
+#   web_search_image = busca de imagens por texto, NÃO geração
+#   image_search     = busca reversa de imagens
+# No Claude Code via Anthropic, integrar por skill/slash command/agente
+# com API adequada, em vez de presumir suporte pelo gateway.
+# No Codex, usar ferramentas nativas de imagem e som quando disponíveis
+# (narrativa/efeitos/ambiência/música); não inventar nomes de modelos.
+# A disponibilidade na interface/conta não garante suporte no proxy.
+# Alibaba Token Plan: apenas uso interativo autorizado no agente,
+# sem backend de aplicação, automação não interativa ou chamadas em lote.
+#
+# EXCLUÍDOS DO ROTEAMENTO DIÁRIO
+# qwen4-35b-a3b; qwen3.6-flash; qwen3.7-plus/max; glm-5.2/5.3;
+# snapshots datados DeepSeek; decision-model (integração especializada);
+# auto (roteamento opaco e limitações de parâmetros; uso manual);
+# wan2.7-image/pro; HappyHorse t2v/i2v/r2v (redundância para uso geral).
