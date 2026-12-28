@@ -18,8 +18,8 @@
 # agy: acpx --format quiet --agent 'agy acp' exec '<brief>' </dev/null
 #
 # DISCOUNTS (America/Sao_Paulo, UTC-3)
-# Qwen 3.8 Flash: 11:00–21:00, every day, 40% on the dashboard.
-# auto: dashboard shows 40%; confirm the window and effective cost.
+# Qwen 3.8 Flash and Max: 11:00–21:00, every day, 60% off (Token Plan docs, 2026-12-25).
+# qwen4-max: no discount. auto: dashboard shows 40%; confirm the window and effective cost.
 # DeepSeek V4.1 Flash: 50% off-peak.
 # Peak on weekdays IN CHINA: Brasília 22:00–01:00 and 03:00–07:00.
 # Off-peak: 01:00–03:00 and 07:00–22:00; Chinese weekends/holidays:
