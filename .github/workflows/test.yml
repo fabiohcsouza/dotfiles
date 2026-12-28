@@ -17,7 +17,7 @@ jobs:
       - name: The tools the checks use
         run: >
           pacman -Syu --noconfirm --needed
-          git stow shellcheck zsh python python-yaml lua luau nodejs
+          git stow shellcheck zsh python python-yaml lua luau nodejs jq
           zellij noctalia actionlint
       - uses: actions/checkout@v7
       - name: The checks
