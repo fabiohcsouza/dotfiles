@@ -31,7 +31,9 @@ A main session coordinates the others; one per project does the work.
   session is not mine.
 - A change announced by another agent (a new version of a dependency, say)
   becomes a new issue or updates an existing one; do not do it right away. I ask
-  for it when enough have piled up.
+  for it when enough have piled up. The issue says what is new and what it asks
+  of the project: only a bump, or also an improvement, a new feature, a fix,
+  using what the library now does and removing our workaround.
 - Every report to the main session or to me, in three parts:
   `done:` (with links), `missing:`, `need you:` (`nothing` when nothing).
 - Every brief names: repo, goal, what done looks like, what not to touch,
