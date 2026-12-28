@@ -82,6 +82,11 @@ skill); an idea that is only a `TODO.md` stays that.
 
 - Private repo: usually none of the above, unless I ask.
 
+- A repo's `AGENTS.md` describes the project, including the environment the
+  project needs (linters, packages, tasks). Not my personal setup: my paths,
+  my agent tools. `TODO.md`, `ROADMAP.md`, both or neither: depends on the
+  project.
+
 ## Stack
 
 | Job                            | Tool                                                          | Not                                              |
