@@ -62,7 +62,7 @@ Hyprland keys, `Super+Shift+/` for the snippets.
 | [Editors](docs/04-editors.md) | Helix, Neovim, Vim |
 | [Themes](docs/05-themes.md) | Switching, shape, font and icons, adding one, how it works |
 | [Scripts](docs/06-scripts.md) | `install.sh`, the scripts, `dots`, `panel`, `launcher` |
-| [AI](docs/07-ai.md) | Claude Code, opencode, shared skills, images and text, local models |
+| [AI](docs/07-ai.md) | Claude Code, shared skills, images and text, local models |
 | [WSL](docs/08-wsl.md) | Arch on WSL from the bare image, `windows`, PowerShell |
 | [Infra](docs/09-infra.md) | This machine, the Contabo VPS, Cloudflare, the vault |
 | [Noctalia](docs/10-noctalia.md) | The desktop shell: bar, notifications, pop-ups, launcher, `panel` |
@@ -89,8 +89,7 @@ What is still to do: [TODO.md](TODO.md).
 | `bin` | `~/.local/bin/`, `~/.local/lib/dots/` | `dots`, `theme`, `update`, `docs`, `keys`, `claude-mcp`, `claude-pending`; the lib they share (one file per `dots` command, the pickers, the parts of `theme`) |
 | `wsl` | `~/.local/bin/` | only on WSL: `browser`, `windows` |
 | `claude` | `~/.claude/` | CLAUDE.md, settings, hooks, agents, skills, rules, MCP servers |
-| `opencode` | `~/.config/opencode/` | |
-| `agents` | `~/.agents/` | the contract, rules and skills shared by Claude and opencode; `models/models.yaml` for which model does what |
+| `agents` | `~/.agents/` | the contract, rules and skills of Claude; `models/models.yaml` for which model does what |
 | `systemd` | `~/.config/systemd/user/` | `claude-codex.service`, the Codex proxy at `localhost:18765` |
 | others | `atuin`, `bat`, `ccusage`, `fastfetch`, `glow`, `herdr`, `lazygit`, `mise`, `pet`, `yazi` | |
 

@@ -146,8 +146,7 @@ A model is called through an API, never run on this machine. Exception: Ollama
 stays installed for my own tests; nothing else depends on it. Same idea, hosted:
 text → the cheap chat model of the session (today DeepSeek Flash); classify or
 route → a decision model (Jev); search by meaning → an embedding model
-(`qwen3-embedding-8b`). Ids and prices: <https://opencode.ai/docs/console/go.md>,
-read at the time.
+(`qwen3-embedding-8b`).
 
 ## Images and writing
 

@@ -1,7 +1,7 @@
 # agents
 
-How I work, written once. Claude and opencode both read it; `claude/` and
-`opencode/` hold only each tool's own configuration. Linked into `~/.agents/`.
+How I work, written once. Claude reads it; `claude/` holds the tool's own
+configuration. Linked into `~/.agents/`.
 
 ## Structure
 
@@ -15,16 +15,15 @@ agents/.agents/
 └── skills/              one folder each, one SKILL.md
 
 claude/.claude/          CLAUDE.md, settings, hooks, agents/, links to the above
-opencode/.config/opencode/   opencode.jsonc, cli.json, agents/, commands/
 ```
 
 ## Who reads what
 
-| Piece         | Claude                                 | opencode                        |
-| ------------- | -------------------------------------- | ------------------------------- |
-| `CONTRACT.md` | imported by `CLAUDE.md`                | `instructions`, opencode.jsonc  |
-| `rules/`      | links in `~/.claude/rules/`            | `instructions`, opencode.jsonc  |
-| `skills/`     | links in `~/.claude/skills/`           | through `~/.claude/skills/`     |
+| Piece         | Claude                      |
+| ------------- | --------------------------- |
+| `CONTRACT.md` | imported by `CLAUDE.md`     |
+| `rules/`      | links in `~/.claude/rules/` |
+| `skills/`     | links in `~/.claude/skills/` |
 
 ## Skills
 
@@ -50,8 +49,7 @@ knowledge.
 
 ## Agents
 
-Defined per tool (`claude/.claude/agents/`, `opencode/.config/opencode/agents/`),
-because the model is the tool's. Same names and roles in both:
+Defined in `claude/.claude/agents/`. Same names and roles:
 
 | Agent      | For                                             | Edits |
 | ---------- | ----------------------------------------------- | ----- |
@@ -64,9 +62,8 @@ because the model is the tool's. Same names and roles in both:
 | `security` | Reachable attack paths                          | no    |
 | `verifier` | PASS, FAIL or BLOCKED, with evidence            | no    |
 
-opencode adds `build` (daily work), `plan` and `explore`. The strongest model
-plans and checks; the cheapest that does the piece well does it
-(`rules/preferences.md`).
+The strongest model plans and checks; the cheapest that does the piece well
+does it (`rules/preferences.md`).
 
 ## Adding
 

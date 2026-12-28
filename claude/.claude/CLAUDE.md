@@ -17,7 +17,8 @@ subagent, and every brief says so. Spread the work over providers, not only Code
 
 Before the first dispatch of a session, read `~/dotfiles/agents/.agents/models/models.yaml`:
 providers and how to call them (Codex and agy over ACP, used when enabled), tiers, the
-ranking per role and the modes (economy, balanced, quality, speed; balanced by default).
+ranking per role, the modes (economy, balanced, quality, speed; balanced by default) and
+the rules.
 A model the user names wins over the list.
 `discover.sh` beside it shows what each provider offers now. Short briefs. A fallback
 taken → say so in one line.
@@ -39,8 +40,8 @@ before calling a change done.
   did; `ai-memory doctor` shows what it captured.
 - **caveman** compresses prose. `/caveman` for one session, or the `Caveman` output
   style in `/config` to make it the default. Code, commits and error text stay verbatim.
-- **ccusage** (mise) reports the tokens used from the local logs of Claude Code, Codex
-  and opencode: `cu`, `cu blocks --live` for the 5-hour window, `dots usage`.
+- **ccusage** (mise) reports the tokens used from the local logs of Claude Code and
+  Codex: `cu`, `cu blocks --live` for the 5-hour window, `dots usage`.
 - **ponytail** (plugin) cuts unnecessary *code*: YAGNI, reuse, stdlib first.
 - **impeccable** is the UI design and critique playbook set.
 - **emil-design-eng** (on trial) covers interaction and animation polish.

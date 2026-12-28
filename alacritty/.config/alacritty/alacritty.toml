@@ -23,6 +23,6 @@ save_to_clipboard = true
 
 [keyboard]
 bindings = [
-    # Shift-Enter: a new line in Claude Code and opencode, instead of sending
+    # Shift-Enter: a new line in Claude Code, instead of sending
     { key = "Return", mods = "Shift", chars = "\u001b\r" },
 ]

@@ -8,7 +8,7 @@ lazygit the git screen. They all take their colors from [`theme`](05-themes.md).
 FiraCode Nerd Font 11, no window decorations, colors imported from
 `~/.local/state/theme/alacritty.toml`. Selecting text copies it.
 `Shift+Enter` sends a newline without running the line (for multi-line
-prompts in claude and opencode). The config reloads by itself.
+prompts in claude). The config reloads by itself.
 
 ## Zellij
 
@@ -66,7 +66,7 @@ of the panel you are in. The most used: `Space` stage, `c` commit, `P` push,
 
 ## herdr
 
-A multiplexer for coding agents: tmux, made for claude and opencode. The
+A multiplexer for coding agents: tmux, made for claude. The
 plugin keys added here (install the plugins with the "herdr plugins" pet
 snippet):
 
