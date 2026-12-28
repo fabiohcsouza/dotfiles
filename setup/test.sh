@@ -141,11 +141,12 @@ fleet_check_reports() {  # the Stop hook: speaks only on findings, never fails
     local home out case code text want
     home=$(mktemp -d)
     mkdir -p "$home/.local/bin"
+    git init -q "$home/repo"  # its own: with this HOME, git has no safe.directory for the checkout (CI)
     for case in "1:finding:finding" "1::" "0:clean:" "2:error:"; do
         IFS=: read -r code text want <<< "$case"
         printf '#!/bin/sh\nprintf %%s "%s"\nexit %s\n' "$text" "$code" > "$home/.local/bin/fleet"
         chmod +x "$home/.local/bin/fleet"
-        out=$(echo '{"cwd":"."}' | HOME=$home claude/.claude/hooks/fleet-check.sh) || { echo "$case: failed"; return 1; }
+        out=$(echo "{\"cwd\":\"$home/repo\"}" | HOME=$home claude/.claude/hooks/fleet-check.sh) || { echo "$case: failed"; return 1; }
         [ "$(jq -r '.systemMessage' <<< "$out")" = "$want" ] || { echo "$case: got $out"; return 1; }
     done
     out=$(echo "{\"cwd\":\"$home\"}" | HOME=$home claude/.claude/hooks/fleet-check.sh)
