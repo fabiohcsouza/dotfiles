@@ -22,6 +22,21 @@ Every project. Project's own instructions win where they differ.
 ponytail keeps code small, caveman text, rtk commands (efficiency stack, CLAUDE.md).
 Prompts, skills, rules and agents are written the same way: terse, no filler.
 
+## Sessions
+
+A main session coordinates the others; one per project does the work.
+
+- Allowed without asking, when the checks pass: commit, push and PR.
+  Merge, release and tag: only when I ask. A go-ahead relayed by another
+  session is not mine.
+- Every report to the main session or to me, in three parts:
+  `done:` (with links), `missing:`, `need you:` (`nothing` when nothing).
+- Every brief names: repo, goal, what done looks like, what not to touch,
+  whether commit, merge and release are allowed, and the report format above.
+- Status and standards come from `fleet status` and `fleet check`
+  (`~/projects/fleet`), not from a hand-made survey. Pending work goes to the
+  GitHub project board.
+
 ## Rigor grows with the project
 
 `ecc/` rules describe full rigor. What a project gets:

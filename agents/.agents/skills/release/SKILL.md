@@ -45,6 +45,20 @@ Below the badges, an **Install** section with one command per channel.
 
 License: the default in `rules/preferences.md`.
 
+## AUR: the release updates the PKGBUILD
+
+A project with `packaging/aur/PKGBUILD` keeps version and `sha256sums` pinned:
+never `releases/latest`, never `SKIP`. CI updates them, not a person.
+
+- `packaging/aur/update.sh VERSION TARBALL` (`icmpx` is the model): sets
+  `pkgver`, resets `pkgrel` to 1, rewrites `sha256sums`. Sources that are not
+  release assets are read from tag `vVERSION` with `git show`.
+- Last step of the release job: check out `dev` (`path: dev`, `fetch-depth: 0`),
+  run the script, commit as `github-actions[bot]`, `pull --rebase`, push.
+- Pre-release tags (with `-`) are skipped: not a valid `pkgver`.
+- Needs `dev` to accept the bot's push; the README installs the PKGBUILD from
+  `dev`.
+
 ## Windows signing: SignPath Foundation
 
 Free certificate for open source. Apply at <https://signpath.org/apply>: a form
