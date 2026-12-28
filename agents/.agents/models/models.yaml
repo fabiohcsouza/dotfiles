@@ -1,55 +1,55 @@
-# Roteamento: custo x eficiência x qualidade.
-# Ordem das listas = preferência, respeitando modalidade, tier e disponibilidade.
-# IDs sem data são preferidos, mas a versão servida depende do provedor.
+# Routing: cost x efficiency x quality.
+# List order = preference, respecting modality, tier and availability.
+# IDs without a date are preferred, but the served version depends on the provider.
 #
-# PROVEDORES
-# claude: assinatura Anthropic (desabilitar se usar apenas Claude Code como harness).
+# PROVIDERS
+# claude: Anthropic subscription (disable if using Claude Code only as the harness).
 # gateway: Alibaba Token Plan Pro.
-# codex: GPT pelo provedor local do app (127.0.0.1:18765) ou pelo CLI/ACP.
-# agy: Antigravity via ACP, preservado e desativado conforme configuração original.
-# As duas rotas do codex usam a mesma franquia: não tratá-las como cotas
-# independentes nem repetir por limite de uso.
+# codex: GPT through the app's local provider (127.0.0.1:18765) or through CLI/ACP.
+# agy: Antigravity via ACP, preserved and disabled per original configuration.
+# Both codex routes use the same quota: do not treat them as independent
+# quotas nor repeat for usage limits.
 #
-# COMO CHAMAR
-# claude: ferramenta Agent, `model:`.
-# gateway: ferramenta Agent, subagent_type = id com pontos como hífens (glm-5-4).
-# codex: ferramenta Agent, id + -codex (gpt-6-3-astra-codex), ou por ACP:
+# HOW TO CALL
+# claude: Agent tool, `model:`.
+# gateway: Agent tool, subagent_type = id with dots as hyphens (glm-5-4).
+# codex: Agent tool, id + -codex (gpt-6-3-astra-codex), or via ACP:
 #   acpx --format quiet --agent codex-acp exec '<brief>' </dev/null
 # agy: acpx --format quiet --agent 'agy acp' exec '<brief>' </dev/null
 #
-# DESCONTOS (America/Sao_Paulo, UTC-3)
-# Qwen 3.8 Flash: 11:00–21:00, todos os dias, 40% no painel.
-# auto: painel indica 40%; confirmar a janela e o custo efetivo.
-# DeepSeek V4.1 Flash: 50% fora do pico.
-# Pico em dias úteis NA CHINA: Brasília 22:00–01:00 e 03:00–07:00.
-# Fora do pico: 01:00–03:00 e 07:00–22:00; fins de semana/feriados
-# chineses: desconto integral. O fim de semana chinês corresponde a
-# sexta 13:00 até domingo 13:00 em Brasília.
-# Janela comum ideal: 11:00–21:00. Preferir Qwen Flash e DeepSeek
-# conforme a complexidade e os Credits efetivamente consumidos.
-# O painel prevalece se houver divergência com a documentação.
-# Horários são comentários para o agente, não regras executáveis do router.
+# DISCOUNTS (America/Sao_Paulo, UTC-3)
+# Qwen 3.8 Flash: 11:00–21:00, every day, 40% on the dashboard.
+# auto: dashboard shows 40%; confirm the window and effective cost.
+# DeepSeek V4.1 Flash: 50% off-peak.
+# Peak on weekdays IN CHINA: Brasília 22:00–01:00 and 03:00–07:00.
+# Off-peak: 01:00–03:00 and 07:00–22:00; Chinese weekends/holidays:
+# full discount. The Chinese weekend corresponds to
+# Friday 13:00 to Sunday 13:00 in Brasília.
+# Ideal common window: 11:00–21:00. Prefer Qwen Flash and DeepSeek
+# according to complexity and Credits actually consumed.
+# The dashboard prevails if it differs from the documentation.
+# Times are comments for the agent, not executable router rules.
 #
-# ECONOMIA
-# Usar Flash para tarefas simples; GLM quando a complexidade justificar.
-# Priorizar cache, contexto relevante, lint/testes locais e saídas concisas.
-# Evitar usar vários agentes para a mesma tarefa; começar com 2–4 em paralelo.
-# Escalar para Astra/Opus/Fable apenas se a dificuldade justificar.
-# Evitar fast mode premium do Codex se o objetivo for duração da franquia.
-# 'fast' abaixo é tier de roteamento, não o modo premium do Codex.
-# Vídeo: prévia curta/480p-720p, renderizar 1080p ao aprovar; evitar lotes.
+# ECONOMY
+# Use Flash for simple tasks; GLM when complexity justifies it.
+# Prioritize cache, relevant context, local lint/tests and concise outputs.
+# Avoid using several agents for the same task; start with 2–4 in parallel.
+# Escalate to Astra/Opus/Fable only if difficulty justifies it.
+# Avoid Codex premium fast mode if the goal is quota duration.
+# 'fast' below is a routing tier, not Codex premium mode.
+# Video: short preview/480p-720p, render 1080p on approval; avoid batches.
 
 providers:
   claude: {enabled: true, models: [fable, opus, sonnet, haiku]}
   gateway:
     enabled: true
     models:
-      # Alibaba: texto e visão
+      # Alibaba: text and vision
       - deepseek-v4.1-flash
       - qwen3.8-flash
       - qwen4-max
       - glm-5.4
-      # Alibaba: mídia (requer adaptador/skill para endpoint específico)
+      # Alibaba: media (requires adapter/skill for the specific endpoint)
       - qwen-image-3.0-pro
       - wan3.0-video
       - happywan
@@ -81,12 +81,12 @@ roles:
   docs:         [qwen3.8-flash, deepseek-v4.1-flash, glm-5.4, gpt-6.2-sol, sonnet]
   multimodal:   [qwen3.8-flash, deepseek-v4.1-flash, glm-5.4, gpt-6.2-sol, gemini-neon, gemini-carbon]
 
-  # MÍDIA: não usar endpoint de chat /v1/messages para estes modelos.
-  # Image: Qwen é o modelo Alibaba; alternativa Codex via sua ferramenta
-  # nativa de imagem (GPT Image 2.6), se disponível na sessão.
-  # Não inserir ID GPT Image em lista de chat: API de imagem é separada.
+  # MEDIA: do not use the chat endpoint /v1/messages for these models.
+  # Image: Qwen is the Alibaba model; Codex alternative via its native
+  # image tool (GPT Image 2.6), if available in the session.
+  # Do not insert a GPT Image ID into a chat list: the image API is separate.
   image:        [qwen-image-3.0-pro]
-  # Wan cobre texto/imagem/referências; HappyWan para edição/extensão.
+  # Wan covers text/image/references; HappyWan for editing/extension.
   video:        [wan3.0-video, happywan]
   tts:          [qwen-audio-3.0-tts-plus]
   asr:          [qwen-audio-3.0-asr-flash]
@@ -103,24 +103,24 @@ rules:
     specific thing. Never executes, writes, reads widely or serves as a
     fallback for that.
 
-# FERRAMENTAS: preferir execução e leitura locais quando bastarem.
-# Alibaba nativas (Responses API; descontam Credits por chamada):
-#   web_search       = busca na web
-#   web_extractor    = leitura/extração de URL
-#   code_interpreter = Python em sandbox (preferir Python local se possível)
-#   web_search_image = busca de imagens por texto, NÃO geração
-#   image_search     = busca reversa de imagens
-# No Claude Code via Anthropic, integrar por skill/slash command/agente
-# com API adequada, em vez de presumir suporte pelo gateway.
-# No Codex, usar ferramentas nativas de imagem e som quando disponíveis
-# (narrativa/efeitos/ambiência/música); não inventar nomes de modelos.
-# A disponibilidade na interface/conta não garante suporte no proxy.
-# Alibaba Token Plan: apenas uso interativo autorizado no agente,
-# sem backend de aplicação, automação não interativa ou chamadas em lote.
+# TOOLS: prefer local execution and reading when enough.
+# Alibaba native (Responses API; deduct Credits per call):
+#   web_search       = web search
+#   web_extractor    = read/extract URL
+#   code_interpreter = Python in sandbox (prefer local Python if possible)
+#   web_search_image = text image search, NOT generation
+#   image_search     = reverse image search
+# In Claude Code via Anthropic, integrate via skill/slash command/agent
+# with a suitable API, instead of assuming gateway support.
+# In Codex, use native image and sound tools when available
+# (narration/effects/ambience/music); do not invent model names.
+# Availability in the UI/account does not guarantee proxy support.
+# Alibaba Token Plan: only authorized interactive use in the agent,
+# no application backend, non-interactive automation or batch calls.
 #
-# EXCLUÍDOS DO ROTEAMENTO DIÁRIO
+# EXCLUDED FROM DAILY ROUTING
 # qwen4-35b-a3b; qwen3.6-flash; qwen3.7-plus/max; qwen3.8-max; glm-5.2/5.3;
-# deepseek-v4-pro e snapshots datados DeepSeek;
-# decision-model (não roda como subagente: HTTP 400 "url error" em 2026-12-28);
-# auto (roteamento opaco e limitações de parâmetros; uso manual);
-# wan2.7-image/pro; HappyHorse t2v/i2v/r2v (redundância para uso geral).
+# deepseek-v4-pro and dated DeepSeek snapshots;
+# decision-model (does not run as a subagent: HTTP 400 "url error" on 2026-12-28);
+# auto (opaque routing and parameter limitations; manual use);
+# wan2.7-image/pro; HappyHorse t2v/i2v/r2v (redundancy for general use).

@@ -29,6 +29,9 @@ A main session coordinates the others; one per project does the work.
 - Allowed without asking, when the checks pass: commit, push and PR.
   Merge, release and tag: only when I ask. A go-ahead relayed by another
   session is not mine.
+- A change announced by another agent (a new version of a dependency, say)
+  becomes a new issue or updates an existing one; do not do it right away. I ask
+  for it when enough have piled up.
 - Every report to the main session or to me, in three parts:
   `done:` (with links), `missing:`, `need you:` (`nothing` when nothing).
 - Every brief names: repo, goal, what done looks like, what not to touch,
