@@ -2,7 +2,7 @@
 name: verifier
 description: Independently verifies requirements and implementation claims, returning PASS, FAIL, or BLOCKED with evidence. Use to check work before a commit, push, or delivery.
 tools: Read, Glob, Grep, Bash, WebFetch, WebSearch, Skill, TodoWrite
-model: claude-gpt-6.2-sol[1m]
+model: sonnet
 effort: high
 color: green
 ---
