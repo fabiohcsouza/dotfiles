@@ -208,6 +208,44 @@ STUB
     pp unplugged && now power-saver 20 "cable out, dim already"
 }
 
+keyboard_layout_all() {  # Super+Space: every keyboard ends on the other layout of the one typed on
+    local d
+    d=$(mktemp -d)
+    cat > "$d/hyprctl" <<'STUB'
+#!/bin/sh
+# devices -j from $STUBS/keyboards (name layout main index); switchxkblayout changes the index.
+f=$STUBS/keyboards
+case "$1" in
+    devices)
+        jq -R -s 'split("\n") | map(select(length > 0) | split(" "))
+            | {keyboards: map({name: .[0], layout: .[1], main: (.[2] == "1"),
+                active_layout_index: (.[3] | tonumber),
+                active_keymap: ((.[1] | split(","))[(.[3] | tonumber)])})}' "$f" ;;
+    switchxkblayout)
+        awk -v k="$2" -v i="$3" '$1 == k { $4 = i } { print }' "$f" > "$f.tmp" && mv "$f.tmp" "$f" ;;
+esac
+STUB
+    printf '#!/bin/sh\n' > "$d/notify-send"
+    chmod +x "$d"/*
+    run() {  # <want layout> <name layout main index>...: runs the script, all keyboards on <want>
+        local want=$1 name layout index code
+        shift
+        printf '%s\n' "$@" > "$d/keyboards"
+        STUBS=$d PATH="$d:$PATH" XDG_RUNTIME_DIR=$d DOTS_LIB=$PWD/bin/.local/lib/dots \
+            hyprland/.local/bin/keyboard-layout || return
+        while read -r name layout _ index; do
+            code=$(cut -d, -f $((index + 1)) <<<"$layout")
+            [ "$code" = "$want" ] || { echo "want $want on all, $name is on $code"; return 1; }
+        done < "$d/keyboards"
+    }
+    run br "at-translated-set-2-keyboard br,us 0 1" "usb-keyboard us,br 1 0" \
+        "hl-virtual-keyboard-lan-mouse us,br 0 0" || return
+    run us "at-translated-set-2-keyboard br,us 1 0" "usb-keyboard us,br 0 1" \
+        "hl-virtual-keyboard-lan-mouse us,br 0 1" || return
+    run us "at-translated-set-2-keyboard br,us 0 0" "usb-keyboard us,br 0 0" \
+        "hl-virtual-keyboard-lan-mouse us,br 1 0"
+}
+
 plugin_requires() {  # every require("./x.luau") in a Noctalia plugin names a file beside it
     local f r bad=0
     for f in hyprland/.local/share/noctalia/plugins/*/*.luau; do
@@ -419,6 +457,7 @@ quick() {
     if has jq; then check "the git safety hook stops what it should" git_gate_blocks; fi
     if has jq; then check "the fleet hook speaks only on findings" fleet_check_reports; fi
     check "power-profile: the cable out and back" power_profile_returns
+    if has jq; then check "keyboard-layout: every keyboard on one layout" keyboard_layout_all; else skip "keyboard-layout: no jq"; fi
     check "the Noctalia plugin's requires are files" plugin_requires
     if has luau-compile; then
         check "the Noctalia plugin's Luau compiles" luau-compile --null hyprland/.local/share/noctalia/plugins/*/*.luau

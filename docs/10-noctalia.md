@@ -256,7 +256,7 @@ where there is a sensor). It asks again every half minute, and at once when
 | Bluetooth | the Bluetooth tab: switch, devices, pairing | right: Bluetooth on/off |
 | Volume | the Audio tab: output and input, devices, each app | right: mute; scroll: volume |
 | Brightness | the Monitor tab: its slider | scroll: brightness |
-| Layout | the next layout (`keyboard-layout`) | |
+| Layout | the same layout on every keyboard, the other one (`keyboard-layout`) | |
 | Power profile | the next profile | right: the one before |
 | Battery | the Power tab: charge, health, profiles | |
 | Bell | the notification history, with do not disturb | right: do not disturb |

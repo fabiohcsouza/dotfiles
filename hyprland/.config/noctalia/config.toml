@@ -331,7 +331,7 @@ left = "panel-open control-center notifications"
 right = "notification-dnd-toggle"
 
 [widget.keyboard_layout.actions]
-left = "exec keyboard-layout"       # the next layout, with its notification
+left = "exec keyboard-layout"       # the same layout on every keyboard, the other one, with its notification
 
 # --- The cable -----------------------------------------------------------------
 # Out: power saver, dimmer, the video wallpaper frozen. Back: as before (at 100%
