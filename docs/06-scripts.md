@@ -144,7 +144,7 @@ shows on the right, rendered by glow in the terminal's colors (the style is
 
 `keys` (`Alt+?`) lists every key in one place: Hyprland's while it runs, live
 from `hyprctl binds`, then the rows of every "Keys" table in these docs (shell,
-Zellij, yazi, herdr, Helix, Neovim, opencode). A new table in the docs shows up
+Zellij, yazi, herdr, Helix, Neovim). A new table in the docs shows up
 there by itself. `Enter` copies the keys.
 
 ## theme

@@ -13,8 +13,7 @@ tuis() {  # the installed ones
         bluetui    bluetooth \
         nmtui      'wi-fi and network' \
         herdr      'coding agents side by side' \
-        claude     'Claude Code' \
-        opencode   opencode |
+        claude     'Claude Code' |
     while IFS=$'\t' read -r app what; do
         if has "$app"; then printf '%s\t%s\n' "$app" "$what"; fi
     done
