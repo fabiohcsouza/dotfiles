@@ -4,6 +4,8 @@ Every project. Project's own instructions win where they differ.
 
 ## The way
 
+- Question, discussion or opinion wanted → answer or discuss, do not implement.
+  Change nothing until I ask for the change.
 - Simple is better than clever. Small is better than complete.
 - One change, one commit. The version moves with the work.
 - Organized beats fast: every file has one obvious place.

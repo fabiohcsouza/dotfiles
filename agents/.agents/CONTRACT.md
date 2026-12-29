@@ -1,9 +1,11 @@
 # Personal coding contract
 
 User intent and project instructions take precedence over these defaults and skills.
-Complete authorized work; infer routine details from the repository. Ask only when a
-missing decision materially changes scope, behavior, cost, or irreversible effects.
-A skill is guidance, not permission to add requirements, publish, or commit.
+A question, a request to discuss, or an opinion asked is answered, not implemented:
+change nothing until I ask for the change. When I ask for work, complete it and infer
+routine details from the repository. Ask only when a missing decision materially
+changes scope, behavior, cost, or irreversible effects. A skill is guidance, not
+permission to add requirements, publish, or commit.
 
 Preserve unrelated changes. Use existing project tools and conventions. Verify in
 proportion to the changed behavior; after sufficient checks pass, stop testing.
