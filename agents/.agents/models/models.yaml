@@ -15,7 +15,12 @@
 # gateway: Agent tool, subagent_type = id with dots as hyphens (glm-5-4).
 # codex: Agent tool, id + -codex (gpt-6-3-astra-codex), or via ACP:
 #   acpx --format quiet --agent codex-acp exec '<brief>' </dev/null
-# agy: acpx --format quiet --agent 'agy acp' exec '<brief>' </dev/null
+# agy: acpx --format quiet --agent 'agy acp' --model gemini-4-neon exec --config-option thought_level=high '<brief>' </dev/null
+#   --model: base id only (gemini-4-neon, gemini-4-carbon, gemini-helium, gemini-4-hydrogen,
+#     gemini-pro-orchestrator-neon, gemini-pro-orchestrator, claude-opus-5-5, claude-sonnet-5-5);
+#     agy models' -low/-medium/-high/-xhigh suffix is rejected.
+#   thought_level: low|medium|high(default)|xhigh, after exec (or `acpx --agent 'agy acp' set thought_level <level>`
+#   on a session from `sessions new`, then `prompt`).
 #
 # DISCOUNTS (America/Sao_Paulo, UTC-3)
 # Qwen 3.8 Flash and Max: 11:00–21:00, every day, 60% off (Token Plan docs, 2026-12-25).

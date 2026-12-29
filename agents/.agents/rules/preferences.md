@@ -183,8 +183,23 @@ goes.
 
 ```bash
 acpx --timeout 300 --format quiet --agent codex-acp exec 'Generate <image>. Copy the generated file to <name>.png in the current folder; never write it by hand.' </dev/null
-acpx --timeout 300 --format quiet --agent 'agy acp' exec '<brief>' </dev/null
+acpx --timeout 300 --format quiet --agent 'agy acp' --model gemini-4-neon exec --config-option thought_level=high '<brief>' </dev/null
 ```
+
+agy via `acpx`:
+
+- `--model` takes only the base id the ACP agent advertises: `gemini-4-neon`,
+  `gemini-4-carbon`, `gemini-helium`, `gemini-4-hydrogen`,
+  `gemini-pro-orchestrator-neon`, `gemini-pro-orchestrator`, `claude-opus-5-5`,
+  `claude-sonnet-5-5`. The `-low`/`-medium`/`-high`/`-xhigh` suffix of
+  `agy models` is rejected.
+- Effort is the config option `thought_level`: `low`, `medium`, `high` (default),
+  `xhigh`. Pass it to `exec` as `--config-option thought_level=<level>` after
+  `exec` (repeatable; `mode=<default|accept-edits|auto|plan>` works the same).
+  `agy` CLI itself takes `--effort`, not `acpx`.
+- Persistent session: `acpx --agent 'agy acp' sessions new` once per folder, then
+  `acpx --agent 'agy acp' set thought_level <level>`, and `prompt` instead of
+  `exec`. `exec` is one-shot and does not reuse that session.
 
 ## Shell
 
