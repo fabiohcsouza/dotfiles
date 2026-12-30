@@ -1,8 +1,115 @@
 # LiteLLM: the model list behind the proxy. See README.md.
 model_list:
-  # Neon is paid on the Gemini API: on the subscription it goes through agy acp
-  # (gemini-4-neon), not here.
+  # Gemini API (paid key)
   - model_name: gemini-4-hydrogen
     litellm_params:
       model: gemini/gemini-4-hydrogen
       api_key: os.environ/GEMINI_API_KEY
+  - model_name: gemini-4-neon
+    litellm_params:
+      model: gemini/gemini-4-neon
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: gemini-4-carbon
+    litellm_params:
+      model: gemini/gemini-4-carbon
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: gemini-helium
+    litellm_params:
+      model: gemini/gemini-helium
+      api_key: os.environ/GEMINI_API_KEY
+  - model_name: gemini-pro-latest
+    litellm_params:
+      model: gemini/gemini-pro-latest
+      api_key: os.environ/GEMINI_API_KEY
+
+  # Anthropic API
+  - model_name: claude-fable-5-2
+    litellm_params:
+      model: anthropic/claude-fable-5-2
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: claude-opus-5-6
+    litellm_params:
+      model: anthropic/claude-opus-5-6
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: claude-sonnet-5-6
+    litellm_params:
+      model: anthropic/claude-sonnet-5-6
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: claude-haiku-5-5
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  # Alibaba Token Plan Pro (OpenAI-compatible; media models stay out of chat)
+  - model_name: qwen3.8-flash
+    litellm_params:
+      model: openai/qwen3.8-flash
+      api_base: https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+      api_key: os.environ/ALIBABA_API_KEY
+  - model_name: qwen3.8-max
+    litellm_params:
+      model: openai/qwen3.8-max
+      api_base: https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+      api_key: os.environ/ALIBABA_API_KEY
+  - model_name: qwen4-max
+    litellm_params:
+      model: openai/qwen4-max
+      api_base: https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+      api_key: os.environ/ALIBABA_API_KEY
+  - model_name: glm-5.4
+    litellm_params:
+      model: openai/glm-5.4
+      api_base: https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+      api_key: os.environ/ALIBABA_API_KEY
+  - model_name: deepseek-v4.1-flash
+    litellm_params:
+      model: openai/deepseek-v4.1-flash
+      api_base: https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+      api_key: os.environ/ALIBABA_API_KEY
+  - model_name: deepseek-v4-pro
+    litellm_params:
+      model: openai/deepseek-v4-pro
+      api_base: https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+      api_key: os.environ/ALIBABA_API_KEY
+
+  # OpenRouter: curated models that are not direct providers here
+  - model_name: openrouter-auto
+    litellm_params:
+      model: openrouter/openrouter/auto
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: openrouter-auto-code
+    litellm_params:
+      model: openrouter/openrouter/auto-code
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: grok-4.20
+    litellm_params:
+      model: openrouter/x-ai/grok-4.20
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: kimi-k3.2-flash
+    litellm_params:
+      model: openrouter/moonshotai/kimi-k3.2-flash
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: kimi-k3.1-pro
+    litellm_params:
+      model: openrouter/moonshotai/kimi-k3.1-pro
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: minimax-m4
+    litellm_params:
+      model: openrouter/minimax/minimax-m4
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: mistral-5-flash
+    litellm_params:
+      model: openrouter/mistralai/mistral-5-flash
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: gpt-6-luna
+    litellm_params:
+      model: openrouter/openai/gpt-6-luna
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: gpt-6.2-sol
+    litellm_params:
+      model: openrouter/openai/gpt-6.2-sol
+      api_key: os.environ/OPENROUTER_API_KEY
+  - model_name: gpt-6.3-astra
+    litellm_params:
+      model: openrouter/openai/gpt-6.3-astra
+      api_key: os.environ/OPENROUTER_API_KEY

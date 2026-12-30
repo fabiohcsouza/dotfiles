@@ -4,8 +4,10 @@
 #
 # PROVIDERS
 # claude: Anthropic subscription (disable if using Claude Code only as the harness).
-# litellm: local LiteLLM proxy in front of Gemini API (http://127.0.0.1:4000, see vms/litellm/README.md).
-#          Not validated yet with an API key.
+# litellm: local LiteLLM proxy in front of Gemini, Anthropic, Alibaba and OpenRouter
+#          (http://127.0.0.1:4000, see vms/litellm/README.md).
+#          Validated with Gemini, Alibaba and OpenRouter keys in ~/vms/litellm/.env (2026-12-30);
+#          Anthropic models need ANTHROPIC_API_KEY.
 # gateway: Alibaba Token Plan Pro.
 # codex: GPT through the app's local provider (127.0.0.1:18765) or through CLI/ACP.
 # agy: Antigravity via ACP.
