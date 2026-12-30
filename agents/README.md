@@ -63,9 +63,20 @@ cd ~/dotfiles/agents && npx -y skills@1.13.1 install --frozen-lockfile
 
 Managed skills: `caveman`, `caveman-commit`, `caveman-compress`,
 `caveman-help`, `caveman-review`, `emil-design-eng`, `web-design-guidelines`,
-`accessibility-engineering`, `shadcn`, `remotion-best-practices`.
+`accessibility-engineering`, `shadcn`, `remotion-best-practices`, `grill-me`,
+`grilling`, `user-qa`, `cro`, `copywriting`, `seo-audit`, `security-audit`.
 
-All 10 are symlinked from `claude/.claude/skills/`. `content-outliers` and
+| Skill            | Holds                                                                                          |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| `grill-me`       | Design/plan interview command; delegates to `grilling`                                         |
+| `grilling`       | Relentless design-tree interview in rounds to sharpen a plan, decision, or idea                |
+| `user-qa`        | Manual QA of a PR or branch as a real user, with repeatable JSON scenarios and a shareable guide |
+| `cro`            | Conversion rate optimization analysis for pages and forms                                      |
+| `copywriting`    | Writing or rewriting landing, homepage, pricing, or feature page copy                          |
+| `seo-audit`      | Technical, on-page, title, international, and local SEO diagnosis                              |
+| `security-audit` | Source-first vulnerability review and security audits for codebases, APIs, services, and diffs |
+
+All 17 are symlinked from `claude/.claude/skills/`. `content-outliers` and
 `slide-video` have no upstream source and stay local in `claude/.claude/skills/`.
 
 ## Agents
