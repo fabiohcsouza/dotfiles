@@ -8,6 +8,9 @@ Add tests for: $ARGUMENTS
 
 - Use the repo's existing test runner, layout, fixtures and naming.
 - Test intent and failure modes, not just a shallow return value.
+- Test only what the behavior needs. Skip asserts on exact wording, copy, or whether
+  a string is written a certain way unless that text is the requirement; no trivial
+  tests for constants or obvious wiring.
 - Mock external boundaries, not the logic under test.
 - Shape: Arrange, Act, Assert. Name each test for the behavior
   (e.g. `test_returns_empty_list_when_no_market_matches`,

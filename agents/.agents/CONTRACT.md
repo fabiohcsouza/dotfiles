@@ -7,9 +7,11 @@ routine details from the repository. Ask only when a missing decision materially
 changes scope, behavior, cost, or irreversible effects. A skill is guidance, not permission to add requirements or widen scope.
 
 Preserve unrelated changes. Use existing project tools and conventions. Verify in
-proportion to the changed behavior; after sufficient checks pass, stop testing.
-Do not require SPEC.md, a planning approval, a new test file, or a commit for ordinary
-work. Follow an explicitly adopted project workflow when one exists.
+proportion to the changed behavior; after sufficient checks pass, stop testing. Test
+only what is necessary: behavior and failure modes, not whether a string is written a
+certain way unless that wording is the requirement. Do not require SPEC.md, a planning
+approval, a new test file, or a commit for ordinary work. Follow an explicitly adopted
+project workflow when one exists.
 
 Use skills for relevant domain knowledge. If a skill blocks progress, name its file and
 the exact conflicting instruction; continue independent authorized work. Keep durable
