@@ -1,5 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "RTK_SUPPRESS_HOOK_WARNING": "1"
+  },
   "includeCoAuthoredBy": false,
   "permissions": {
     "allow": [
@@ -132,21 +135,29 @@
             "command": "command -v rtk >/dev/null && rtk hook claude || true"
           }
         ]
-      }
-    ],
-    "PermissionRequest": [
+      },
       {
         "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "[ -x ~/.local/bin/claude-pending ] && ~/.local/bin/claude-pending hook || true",
-            "timeout": 600
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
           }
         ]
       }
     ],
-    "PostToolUse": [
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
+          }
+        ]
+      },
       {
         "matcher": "",
         "hooks": [
@@ -158,19 +169,17 @@
         ]
       }
     ],
-    "PostToolUseFailure": [
+    "SessionEnd": [
       {
         "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "[ -x ~/.local/bin/claude-pending ] && ~/.local/bin/claude-pending hook || true",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
             "timeout": 5
           }
         ]
-      }
-    ],
-    "UserPromptSubmit": [
+      },
       {
         "matcher": "",
         "hooks": [
@@ -188,6 +197,16 @@
         "hooks": [
           {
             "type": "command",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
             "command": "[ -x ~/.local/bin/claude-pending ] && ~/.local/bin/claude-pending hook || true",
             "timeout": 5
           },
@@ -199,7 +218,51 @@
         ]
       }
     ],
-    "SessionEnd": [
+    "PermissionRequest": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x ~/.local/bin/claude-pending ] && ~/.local/bin/claude-pending hook || true",
+            "timeout": 600
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
+          }
+        ]
+      },
       {
         "matcher": "",
         "hooks": [
@@ -211,7 +274,77 @@
         ]
       }
     ],
-    "SessionStart": [
+    "PostToolUseFailure": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x ~/.local/bin/claude-pending ] && ~/.local/bin/claude-pending hook || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "TeammateIdle": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-hook.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
       {
         "matcher": "",
         "hooks": [
@@ -224,7 +357,12 @@
       }
     ]
   },
+  "statusLine": {
+    "type": "command",
+    "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-statusline.js\""
+  },
   "enabledPlugins": {
+    "ck@cavekit-marketplace": false,
     "ponytail@ponytail": true,
     "pyright-lsp@claude-plugins-official": true,
     "codex@openai-codex": true,
@@ -239,6 +377,12 @@
     "ai-memory@ai-memory": true
   },
   "extraKnownMarketplaces": {
+    "cavekit-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "JuliusBrussee/cavekit"
+      }
+    },
     "ponytail": {
       "source": {
         "source": "github",
@@ -340,8 +484,5 @@
   },
   "autoCompactWindow": 300000,
   "theme": "dark",
-  "env": {
-    "RTK_SUPPRESS_HOOK_WARNING": "1"
-  },
   "agentPushNotifEnabled": true
 }
