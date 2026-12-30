@@ -1,0 +1,11 @@
+# Outside skills installed by `npx skills` (versioned in skills-lock.json).
+.agents/skills/accessibility-engineering/
+.agents/skills/caveman/
+.agents/skills/caveman-commit/
+.agents/skills/caveman-compress/
+.agents/skills/caveman-help/
+.agents/skills/caveman-review/
+.agents/skills/emil-design-eng/
+.agents/skills/remotion-best-practices/
+.agents/skills/shadcn/
+.agents/skills/web-design-guidelines/

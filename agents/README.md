@@ -51,6 +51,23 @@ knowledge.
 | `docs`              | Documentation from verified code                                                       |
 | `project-bootstrap` | A project foundation from a brief                                                      |
 
+## Outside skills (`npx skills`)
+
+Third-party skills live in `agents/.agents/skills/` (gitignored via
+`agents/.gitignore`), pinned in `agents/skills-lock.json` (excluded from Stow
+by `agents/.stow-local-ignore`). Restore them on a new machine:
+
+```bash
+cd ~/dotfiles/agents && npx -y skills@1.13.1 install --frozen-lockfile
+```
+
+Managed skills: `caveman`, `caveman-commit`, `caveman-compress`,
+`caveman-help`, `caveman-review`, `emil-design-eng`, `web-design-guidelines`,
+`accessibility-engineering`, `shadcn`, `remotion-best-practices`.
+
+All 10 are symlinked from `claude/.claude/skills/`. `content-outliers` and
+`slide-video` have no upstream source and stay local in `claude/.claude/skills/`.
+
 ## Agents
 
 Defined in `claude/.claude/agents/`. Same names and roles:
