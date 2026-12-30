@@ -48,6 +48,8 @@ A main session coordinates the others; one per project does the work.
 - Status and standards come from `fleet status` and `fleet check`
   (`~/projects/fleet`), not from a hand-made survey. Pending work goes to the
   GitHub project board.
+- Main session runs `fleet status` and `fleet next` at the start and at the end
+  of every round, and reports what waits (unreleased, unpushed, old folio, dirty).
 
 ## Rigor grows with the project
 
