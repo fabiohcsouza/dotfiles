@@ -21,6 +21,7 @@ Services I try here before they go to a server:
 | [`windmill`](windmill/)       | Scripts and flows, with schedules and webhooks   | <http://localhost:8100>    |
 | [`sencho`](sencho/)           | A web panel for Docker Compose                   | <http://localhost:1852>    |
 | [`9router`](9router/)         | One API address in front of several AI providers | <http://localhost:20128>   |
+| [`litellm`](litellm/)         | Anthropic and OpenAI formats in front of Gemini  | <http://localhost:4000>    |
 | [`stalwart`](stalwart/)       | Mail server                                      | <https://mail.localhost:8444/admin> |
 | [`bulwark`](bulwark/)         | Webmail for Stalwart                             | <http://localhost:3100>    |
 | [`vaultwarden`](vaultwarden/) | Password manager for the Bitwarden apps          | <https://localhost:8201>   |

@@ -1,0 +1,8 @@
+# LiteLLM: the model list behind the proxy. See README.md.
+model_list:
+  # Neon is paid on the Gemini API: on the subscription it goes through agy acp
+  # (gemini-4-neon), not here.
+  - model_name: gemini-4-hydrogen
+    litellm_params:
+      model: gemini/gemini-4-hydrogen
+      api_key: os.environ/GEMINI_API_KEY
