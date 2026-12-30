@@ -114,6 +114,14 @@ when there is no fact for it.
 A cross-link to a related project may close the page. English mirrors the
 titles: What it delivers, Architecture, Challenges.
 
+## UI copy
+
+- Keep screens light on text; cut helper paragraphs next to or under buttons.
+- Common actions (edit, delete, settings, sort) are icon-only buttons, always
+  with a tooltip. No text label when the icon already says it.
+- When an explanation is really needed, put it behind an `(i)` info icon
+  instead of inline prose.
+
 ## What they reject
 
 Each came from a correction.
@@ -126,6 +134,10 @@ Each came from a correction.
 - **A sales pitch.** "Aceito trabalhos como freelancer" → a question and a link.
 - **Reassurance and promises.** "Para assistir, não precisa de conta", "sem
   anúncios", or anything about what the product will have later.
+- **Untested or unfinished caveats in public text.** Do not write "still to
+  test", "only tested on Linux", "not built yet", "unverified" or "nothing is
+  released" in READMEs, docs, sites or UI. State what exists and works now;
+  track gaps in issues or internal notes.
 - **Redundancy.** The same fact in two sections, or a page repeating home, About
   and Contact. Delete the page before trimming it.
 - **A section that holds more than its title.** "Onde trabalho" must not list
@@ -133,7 +145,7 @@ Each came from a correction.
 - **The same connector in a row.** "pela gestão, pela resposta, pela ativação":
   restructure the sentence.
 - **Exaggeration.** Extra adjectives, long names, big buttons with text where an
-  icon works. Titles stay short: the name alone, not a greeting.
+  icon works. Titles stay short: the name alone.
 - **Documentation on a showcase page.** A project page is not the project's
   docs: no version number, no "still to test", no list of limits, no command
   reference, no implementation rationale. "Tem muita informação, aqui não é a
@@ -165,6 +177,9 @@ In answers and edits for them:
 - Show the text before treating it as final. They edit by reaction: "feio",
   "exagerado", "não faz sentido", "bem melhor".
 - One change per reaction. Do not rewrite neighbors not mentioned.
+- Scope copy cleanups to public text (README, docs, site, UI); leave internal
+  specs, code comments and TODOs alone unless asked. List all matches before a
+  bulk removal.
 
 ## Language
 
