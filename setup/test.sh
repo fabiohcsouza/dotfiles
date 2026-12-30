@@ -172,6 +172,28 @@ git_gate_blocks() {  # the Claude hook: what it stops and what it lets pass; %n 
 2	git commit 2>&1 --amend
 2	echo don't%ngit add .%necho don't
 2	rm -rf ~
+2	git push --force origin dev
+2	git push origin dev -f
+2	git push -uf origin dev
+2	git push origin dev --force-with-lease
+2	git push origin master
+2	git push origin main
+2	git push origin HEAD:master
+2	git push -u origin main
+2	git push origin HEAD:refs/heads/main
+2	git reset --hard
+2	git reset --hard HEAD~1
+2	git clean -fd
+2	git clean -f -d
+2	git clean -fdx
+0	git push origin dev
+0	git push -u origin feat/login
+0	git push origin feat/main
+0	git push origin main-fix
+0	git push origin main:dev
+0	git push origin dev --follow-tags
+0	git clean -n
+0	git clean -nd
 0	git commit -m "title%n%nnever --amend" && git log
 0	git add a.py && git commit -m "never --amend"
 0	git commit -m x; git log --grep amend

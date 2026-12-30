@@ -1,4 +1,5 @@
 ---
+name: docs
 description: Update documentation from verified code and configuration, never from assumptions.
 argument-hint: [doc or area]
 ---

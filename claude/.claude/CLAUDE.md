@@ -11,24 +11,10 @@ definition. `Explore` and `Plan` are built in — do not duplicate them.
 
 ### Model routing
 
-**Big models plan, cheap models execute.** The expensive one plans, splits the work and
-checks what comes back; it edits only a few lines itself. Code, tests and text go to a
-subagent, and every brief says so. Spread the work over providers, not only Codex.
-
-Before the first dispatch of a session, read `~/dotfiles/agents/.agents/models/models.yaml`:
-providers and how to call them (Codex and agy over ACP, used when enabled), tiers, the
-ranking per role, the modes (economy, balanced, quality, speed; balanced by default) and
-the rules.
-A model the user names wins over the list.
-`discover.sh` beside it shows what each provider offers now. Short briefs. A fallback
-taken → say so in one line.
-
-## README, site and docs
-
-Package README carries badges and the link; every repo About has the link of
-its published site. README, site copy and docs go through `/voice`. Docs are
-the site's content: diagrams, examples, images, terminal output. Check these
-before calling a change done.
+**Big models plan, cheap models execute.** Routing (providers, tiers, roles, modes,
+how to call) lives only in `~/.agents/models/models.yaml`; read it before dispatching
+subagents or models. A model the user names wins over the list. `discover.sh` beside
+it shows what each provider offers now. Every brief says which model does the work.
 
 ## Efficiency stack
 

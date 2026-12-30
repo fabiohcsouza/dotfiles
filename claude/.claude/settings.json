@@ -6,6 +6,7 @@
   "includeCoAuthoredBy": false,
   "permissions": {
     "allow": [
+      "Bash(acpx:*)",
       "Bash(.venv/bin/ruff format *)",
       "Bash(basename *)",
       "Bash(cargo:*)",
@@ -23,8 +24,12 @@
       "Bash(echo *)",
       "Bash(fd:*)",
       "Bash(file:*)",
+      "Bash(fleet check*)",
+      "Bash(fleet next*)",
+      "Bash(fleet status*)",
       "Bash(gh issue view:*)",
       "Bash(gh pr checks:*)",
+      "Bash(gh pr create:*)",
       "Bash(gh pr view:*)",
       "Bash(gh run:*)",
       "Bash(git add *)",
@@ -39,6 +44,7 @@
       "Bash(git log:*)",
       "Bash(git ls-files:*)",
       "Bash(git merge-base *)",
+      "Bash(git push:*)",
       "Bash(git rev-parse *)",
       "Bash(git show:*)",
       "Bash(git stash list:*)",
@@ -116,7 +122,6 @@
       "Bash(uv run ruff check --unsafe-fixes:*)"
     ],
     "ask": [
-      "Bash(git push:*)",
       "Bash(kubectl:*)",
       "Bash(sudo:*)"
     ]
@@ -362,7 +367,6 @@
     "command": "node \"/home/oornnery/.pixel-agents/hooks/claude-statusline.js\""
   },
   "enabledPlugins": {
-    "ck@cavekit-marketplace": false,
     "ponytail@ponytail": true,
     "pyright-lsp@claude-plugins-official": true,
     "codex@openai-codex": true,
@@ -377,12 +381,6 @@
     "ai-memory@ai-memory": true
   },
   "extraKnownMarketplaces": {
-    "cavekit-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/cavekit"
-      }
-    },
     "ponytail": {
       "source": {
         "source": "github",

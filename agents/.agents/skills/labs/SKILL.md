@@ -1,6 +1,6 @@
 ---
 name: labs
-description: My test labs in ~/dotfiles/vms - Windows 11 and macOS VMs, servers to test against (SIP, RTP, mail) and services I run (Windmill, Sencho, 9Router, Stalwart, Bulwark, Vaultwarden), in Docker. Use when something must be checked on Windows, macOS or against a real server, instead of reporting that it cannot be tested here, or when one of these services comes up.
+description: My test labs in ~/dotfiles/vms - Windows 11 and macOS VMs, servers to test against (SIP, RTP, mail) and services I run (Windmill, Sencho, 9Router, LiteLLM, Stalwart, Bulwark, Vaultwarden), in Docker. Use when something must be checked on Windows, macOS or against a real server, instead of reporting that it cannot be tested here, or when one of these services comes up.
 ---
 
 `~/dotfiles/vms/README.md` lists the labs. Each has a `README.md`: what it needs, start,

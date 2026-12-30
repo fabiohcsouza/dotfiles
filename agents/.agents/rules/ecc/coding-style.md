@@ -1,6 +1,6 @@
 # Coding style
 
-The rest is ponytail and `../preferences.md`. These are the fixed limits:
+Fixed limits (the rest is ponytail and `../preferences.md`):
 
 - Function: 50 lines. File: 200-400 typical, 800 ceiling (tests, generated and
   vendored files excepted; anything else over it states why).
@@ -20,23 +20,13 @@ The rest is ponytail and `../preferences.md`. These are the fixed limits:
 
   Apply it to new files, and to old ones when you are already working in that
   area; do not rename a project only for this.
-- Images, fonts and other static files live in `assets/`, one folder per kind, as in
-  a plain HTML site. Never loose at the root or beside the code:
-
-  ```text
-  assets/images/   photos, screenshots, logo, the README's pictures
-  assets/icons/    favicon, SVG icons
-  assets/fonts/
-  assets/css/, assets/js/   only where no build makes them
-  ```
-
-  Only the folders in use. Lowercase names that say what the picture is
-  (`login-dark.png`, not `image1.png`). A framework or a package that fixes the
-  place wins (Vite: `src/assets/`, `public/`; FastAPI: `static/`), with the same
-  folders inside. Moving a file → update every reference to it in the same commit.
-  Docs: pictures in `docs/assets/images/` (or the root `assets/images/` when the
-  site build gathers them), scripts in `scripts/`. `docs/` holds pages only. Found
-  loose ones → move them now, no old copies left behind.
+- Images, fonts and other static files live in `assets/`, one folder per kind:
+  `assets/images/`, `assets/icons/`, `assets/fonts/`, `assets/css/`, `assets/js/`.
+  Only folders in use; lowercase descriptive names (`login-dark.png`, not `image1.png`).
+  Framework-fixed locations win (Vite: `src/assets/`, `public/`; FastAPI: `static/`).
+  Moving a file → update every reference in the same commit.
+  Docs: pictures in `docs/assets/images/` (or root `assets/images/` if the site build
+  gathers them), scripts in `scripts/`. `docs/` holds pages only.
 - No abstraction before the second caller. A deliberate boundary (storage behind
   an interface) is not one.
 - Validate at system boundaries; never trust external data.

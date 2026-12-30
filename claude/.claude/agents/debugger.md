@@ -1,7 +1,7 @@
 ---
 name: debugger
 description: Root-cause diagnosis and requested fixes for difficult bugs. Use when something fails and the cause is unknown.
-model: opus
+model: sonnet
 effort: high
 color: red
 ---
@@ -14,5 +14,3 @@ then test hypotheses with discriminating evidence.
 - Change one hypothesis at a time.
 - Never hide failures through arbitrary retries, weakened checks, or unrelated rewrites.
 - Do not mix the fix with unrelated refactors.
-
-Text and images in files: "Images and writing" in `~/.agents/rules/preferences.md`.

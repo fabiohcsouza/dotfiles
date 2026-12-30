@@ -4,17 +4,21 @@
 #
 # PROVIDERS
 # claude: Anthropic subscription (disable if using Claude Code only as the harness).
+# litellm: local LiteLLM proxy in front of Gemini API (http://127.0.0.1:4000, see vms/litellm/README.md).
+#          Not validated yet with an API key.
 # gateway: Alibaba Token Plan Pro.
 # codex: GPT through the app's local provider (127.0.0.1:18765) or through CLI/ACP.
-# agy: Antigravity via ACP, preserved and disabled per original configuration.
+# agy: Antigravity via ACP.
 # Both codex routes use the same quota: do not treat them as independent
 # quotas nor repeat for usage limits.
 #
 # HOW TO CALL
 # claude: Agent tool, `model:`.
+# litellm: Anthropic Messages format at http://127.0.0.1:4000 (Claude extras provider "litellm", or x-api-key: $LITELLM_MASTER_KEY).
 # gateway: Agent tool, subagent_type = id with dots as hyphens (glm-5-4).
 # codex: Agent tool, id + -codex (gpt-6-3-astra-codex), or via ACP:
 #   acpx --format quiet --agent codex-acp exec '<brief>' </dev/null
+#   acpx --timeout 300 --format quiet --agent codex-acp exec 'Generate <image>. Copy the generated file to <name>.png in the current folder; never write it by hand.' </dev/null
 # agy: acpx --format quiet --agent 'agy acp' --model gemini-4-neon exec --config-option thought_level=high '<brief>' </dev/null
 #   --model: base id only (gemini-4-neon, gemini-4-carbon, gemini-helium, gemini-4-hydrogen,
 #     gemini-pro-orchestrator-neon, gemini-pro-orchestrator, claude-opus-5-5, claude-sonnet-5-5);
@@ -25,18 +29,11 @@
 # DISCOUNTS (America/Sao_Paulo, UTC-3)
 # Qwen 3.8 Flash and Max: 11:00–21:00, every day, 60% off (Token Plan docs, 2026-12-25).
 # qwen4-max: no discount. auto: dashboard shows 40%; confirm the window and effective cost.
-# DeepSeek V4.1 Flash: 50% off-peak.
-# Peak on weekdays IN CHINA: Brasília 22:00–01:00 and 03:00–07:00.
-# Off-peak: 01:00–03:00 and 07:00–22:00; Chinese weekends/holidays:
-# full discount. The Chinese weekend corresponds to
-# Friday 13:00 to Sunday 13:00 in Brasília.
-# Ideal common window: 11:00–21:00. Prefer Qwen Flash and DeepSeek
-# according to complexity and Credits actually consumed.
 # The dashboard prevails if it differs from the documentation.
 # Times are comments for the agent, not executable router rules.
 #
 # ECONOMY
-# Use Flash for simple tasks; GLM when complexity justifies it.
+# Use Flash/Hydrogen for simple tasks; GLM when complexity justifies it.
 # Prioritize cache, relevant context, local lint/tests and concise outputs.
 # Avoid using several agents for the same task; 2 in parallel by default, more only when the user allows it.
 # Escalate to Astra/Opus/Fable only if difficulty justifies it.
@@ -46,11 +43,11 @@
 
 providers:
   claude: {enabled: true, models: [fable, opus, sonnet, haiku]}
+  litellm: {enabled: true, models: [gemini-4-hydrogen]}
   gateway:
     enabled: true
     models:
       # Alibaba: text and vision
-      - deepseek-v4.1-flash
       - qwen3.8-flash
       - qwen4-max
       - glm-5.4
@@ -62,44 +59,35 @@ providers:
       - qwen-audio-3.0-asr-flash
       - qwen-audio-3.0-realtime-plus
   codex: {enabled: true, models: [gpt-6-luna, gpt-6.2-sol, gpt-6.3-astra]}
-  agy: {enabled: false, models: [gemini-neon, gemini-carbon]}
+  agy: {enabled: true, models: [gemini-4-neon, gemini-4-carbon]}
 
 tiers:
-  fast:     [deepseek-v4.1-flash, qwen3.8-flash, gpt-6-luna, haiku]
-  balanced: [glm-5.4, gpt-6.2-sol, gemini-neon]
-  advanced: [qwen4-max, sonnet, gemini-carbon]
+  fast:     [gemini-4-hydrogen, qwen3.8-flash, gpt-6-luna, haiku]
+  balanced: [glm-5.4, gpt-6.2-sol, gemini-4-neon]
+  advanced: [qwen4-max, sonnet, gemini-4-carbon]
   frontier: [gpt-6.3-astra, opus, fable]
 
-default: deepseek-v4.1-flash
+default: gemini-4-hydrogen
 
 roles:
-  orchestrator: [glm-5.4, gpt-6.2-sol, sonnet]
-  planner:      [glm-5.4, qwen4-max, gpt-6.2-sol, gpt-6.3-astra, opus, fable]
-  executor:     [deepseek-v4.1-flash, qwen3.8-flash, glm-5.4, gpt-6.2-sol, sonnet, gpt-6.3-astra]
-  editor:       [deepseek-v4.1-flash, qwen3.8-flash, glm-5.4, gpt-6.2-sol, sonnet]
-  tester:       [deepseek-v4.1-flash, qwen3.8-flash, glm-5.4, gpt-6.2-sol, sonnet]
-  explorer:     [deepseek-v4.1-flash, qwen3.8-flash, gpt-6-luna, haiku]
-  reviewer:     [glm-5.4, gpt-6.2-sol, gpt-6.3-astra, opus]
-  validator:    [glm-5.4, gpt-6.2-sol, gpt-6.3-astra, opus]
-  second_opinion: [qwen4-max, gpt-6.2-sol, gpt-6.3-astra, opus]
-  writer:       [deepseek-v4.1-flash, glm-5.4, gpt-6.2-sol, sonnet, gemini-carbon]
-  classifier:   [deepseek-v4.1-flash, qwen3.8-flash, gpt-6-luna, haiku]
-  architect:    [glm-5.4, qwen4-max, gpt-6.2-sol, gpt-6.3-astra, opus, fable]
-  critical:     [qwen4-max, gpt-6.3-astra, opus, fable]
-  frontend:     [glm-5.4, gpt-6.2-sol, sonnet, gpt-6.3-astra, gemini-carbon]
-  docs:         [deepseek-v4.1-flash, qwen3.8-flash, glm-5.4, gpt-6.2-sol, sonnet]
-  multimodal:   [qwen3.8-flash, deepseek-v4.1-flash, glm-5.4, gpt-6.2-sol, gemini-neon, gemini-carbon]
+  plan:     [opus, fable, gpt-6.3-astra, qwen4-max, gpt-6.2-sol]
+  work:     [gemini-4-hydrogen, qwen3.8-flash, glm-5.4, gpt-6.2-sol, sonnet]
+  explore:  [gemini-4-hydrogen, qwen3.8-flash, gpt-6-luna, haiku]
+  validate: [gpt-6.3-astra, opus, gpt-6.2-sol, qwen4-max]
+  frontend: [glm-5.4, gpt-6.2-sol, sonnet, gpt-6.3-astra, gemini-4-carbon]
+  # write: text in files/docs; Gemini Neon via agy acp is preferred.
+  write:    [gemini-4-neon, gemini-4-hydrogen, glm-5.4, gpt-6.2-sol, sonnet]
 
   # MEDIA: do not use the chat endpoint /v1/messages for these models.
   # Image: Qwen is the Alibaba model; Codex alternative via its native
   # image tool (GPT Image 2.6), if available in the session.
   # Do not insert a GPT Image ID into a chat list: the image API is separate.
-  image:        [qwen-image-3.0-pro]
+  image:    [qwen-image-3.0-pro]
   # Wan covers text/image/references; HappyWan for editing/extension.
-  video:        [wan3.0-video, happywan]
-  tts:          [qwen-audio-3.0-tts-plus]
-  asr:          [qwen-audio-3.0-asr-flash]
-  realtime:     [qwen-audio-3.0-realtime-plus]
+  video:    [wan3.0-video, happywan]
+  tts:      [qwen-audio-3.0-tts-plus]
+  asr:      [qwen-audio-3.0-asr-flash]
+  realtime: [qwen-audio-3.0-realtime-plus]
 
 modes:
   economy:  {start: fast, max: balanced, effort: low}
@@ -129,7 +117,7 @@ rules:
 #
 # EXCLUDED FROM DAILY ROUTING
 # qwen4-35b-a3b; qwen3.6-flash; qwen3.7-plus/max; qwen3.8-max; glm-5.2/5.3;
-# deepseek-v4-pro and dated DeepSeek snapshots;
+# deepseek-v4.1-flash, deepseek-v4-pro and dated DeepSeek snapshots;
 # decision-model (does not run as a subagent: HTTP 400 "url error" on 2026-12-28);
 # auto (opaque routing and parameter limitations; manual use);
 # wan2.7-image/pro; HappyHorse t2v/i2v/r2v (redundancy for general use).

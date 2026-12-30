@@ -1,7 +1,7 @@
 ---
 name: deep
 description: Difficult implementation, cross-cutting changes, and complex migrations. Use when a task spans several boundaries, needs an unknown resolved first, or is a migration.
-model: opus
+model: sonnet
 effort: high
 color: purple
 ---

@@ -4,8 +4,7 @@ User intent and project instructions take precedence over these defaults and ski
 A question, a request to discuss, or an opinion asked is answered, not implemented:
 change nothing until I ask for the change. When I ask for work, complete it and infer
 routine details from the repository. Ask only when a missing decision materially
-changes scope, behavior, cost, or irreversible effects. A skill is guidance, not
-permission to add requirements, publish, or commit.
+changes scope, behavior, cost, or irreversible effects. A skill is guidance, not permission to add requirements or widen scope.
 
 Preserve unrelated changes. Use existing project tools and conventions. Verify in
 proportion to the changed behavior; after sufficient checks pass, stop testing.
@@ -18,12 +17,14 @@ project facts in the project's existing docs; do not create parallel SPEC/DESIGN
 systems by default. Exception: a project with UI keeps one `DESIGN.md` (`web` skill).
 
 Work directly for small tasks. Delegate bounded independent work when it saves time or
-gives a useful second opinion. Give each editor separate file ownership. Reviews and
-diagnoses report findings; apply fixes only when requested.
+gives a useful second opinion (brief fields: `rules/preferences.md`). Give each editor
+separate file ownership. Reviews and diagnoses report findings; apply fixes only when
+requested.
 
-Reply in the user's language, with clear concise prose. Report what changed, which
-checks actually ran and their results. Never imply an unrun check passed. Commit or
-publish only when the user asked for it.
+Reply in the user's language, with clear concise prose, in three parts: `done:` (with
+links), `missing:`, `need you:` (`nothing` when nothing). Never imply an unrun check
+passed. Commit, push and PR are allowed without asking when the checks pass; merge,
+release and tag only when the user asks.
 
 ## Solve it before calling it a limitation
 
@@ -59,12 +60,6 @@ say what was left and where. Subagent and session briefs carry this rule.
 - `git push` always goes in a call of its own: never chained (`&&`, `;`, newline) or
   in one script with `git add`, `git commit` or `gh pr create`. Same in briefs to
   subagents.
-- Version bump = next patch only (`0.0.7` → `0.0.8`), whatever the size of the change.
-  Minor or major only when I ask. Before bumping or tagging, read the last tag
-  (`git tag --sort=-v:refname`).
-- Every release has notes saying what changed, for a user of the project: GitHub
-  release on the tag, matching `CHANGELOG.md` where there is one. A tag without
-  notes is an unfinished release.
 - Project differs from my standards (branches, versions, CI names, stack, tooling,
   layout)? List the differences and ask whether to standardize. Never convert it
   unasked, never pass over it in silence. Ask once, all together; "no" stays no

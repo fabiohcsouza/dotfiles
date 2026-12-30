@@ -28,6 +28,14 @@ matches "${start}git[[:space:]]+add${flags}[[:space:]]+(-A|--all)${end}" &&
     block "stage files by name, not 'git add -A'"
 matches "${start}git[[:space:]]([^;|&]*[[:space:]])?commit[[:space:]]([^;|&]*[[:space:]])?--amend${end}" &&
     block "a new commit, not 'git commit --amend'"
+matches "${start}git[[:space:]]([^;|&]*[[:space:]])?push[[:space:]]([^;|&]*[[:space:]])?(--force(-[a-z-]+(=[^[:space:];|&)]*)?)?|-[a-zA-Z]*f[a-zA-Z]*)${end}" &&
+    block "force push is blocked"
+matches "${start}git[[:space:]]([^;|&]*[[:space:]])?push[[:space:]]([^;|&]*([[:space:]]|:|refs/heads/))?(master|main)${end}" &&
+    block "push directly to master/main is blocked"
+matches "${start}git[[:space:]]([^;|&]*[[:space:]])?reset[[:space:]]([^;|&]*[[:space:]])?--hard${end}" &&
+    block "'git reset --hard' is blocked"
+matches "${start}git[[:space:]]([^;|&]*[[:space:]])?clean[[:space:]]([^;|&]*[[:space:]])?(--force|-[a-zA-Z]*f[a-zA-Z]*)${end}" &&
+    block "'git clean -f' is blocked"
 matches "${start}([^[:space:];|&]*/)?ruff[[:space:]]([^;|&]*[[:space:]])?--unsafe-fixes${end}" &&
     block "fix the code, not 'ruff --unsafe-fixes'"
 matches "${start}rm[[:space:]]+-[a-zA-Z]*r[a-zA-Z]*f?[a-zA-Z]*[[:space:]]+(/|~|\\\$HOME)/?${end}" &&

@@ -10,8 +10,7 @@ agents/.agents/
 ├── CONTRACT.md          scope, verification, reporting, git safety
 ├── rules/
 │   ├── preferences.md   the way, rigor by project size, versions, stack, tools
-│   └── ecc/             code-review, coding-style, development-workflow,
-│                        git-workflow, security, testing
+│   └── ecc/             code-review, coding-style, security
 └── skills/              one folder each, one SKILL.md
 
 claude/.claude/          CLAUDE.md, settings, hooks, agents/, links to the above
@@ -44,6 +43,7 @@ knowledge.
 | `backlog`           | `/backlog`: every pending item, one after another: commit, push, CI, next       |
 | `safe-commit`       | A reviewed commit, without pushing                                              |
 | `tests`             | Tests for a behavior, with the repository's setup                               |
+| `verify`            | Independent PASS/FAIL/BLOCKED check with evidence                               |
 | `docs`              | Documentation from verified code                                                |
 | `project-bootstrap` | A project foundation from a brief                                               |
 

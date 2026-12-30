@@ -3,7 +3,7 @@ name: python
 description: My Python baseline - the pyproject.toml a project starts from (uv, ruff, ty, bandit, pip-audit, pytest, rumdl, taskipy), the task check order, the GitHub Actions workflows (lint, test, publish), and how I build a library or an API. Use when starting or configuring a Python project, its CI, a library release, or a FastAPI service.
 ---
 
-Existing project decisions win. Tools and what they replace: `rules/preferences.md`.
+Existing project decisions win.
 
 ## Baseline
 
@@ -107,13 +107,23 @@ style = "aligned"              # table columns padded to line up
 fmt = "ruff format . && ruff check . --fix && rumdl fmt ."
 lint = "ruff format --check . && ruff check . && rumdl check ."
 type = "ty check"
-sec = "bandit -q -r src && pip-audit"
+sec = "bandit -q -r src && pip-audit --skip-editable"
 test = "pytest"
 check = "task lint && task type && task sec && task test"
 ```
 
 `task fmt` rewrites. `task check` only reports: lint (ruff, rumdl) → types (ty) →
 security (bandit, pip-audit for CVEs in dependencies) → tests (pytest). Failing check → fix the code, never loosen it.
+
+Second layer, when the project is big enough for AI-written code to rot it. One
+tool each, in `task check` after `ty`:
+
+| Job                                | Tool                           |
+| ---------------------------------- | ------------------------------ |
+| Module boundaries, import cycles   | `tach`                         |
+| Dead code                          | `vulture --min-confidence 100` |
+| Complexity                         | `xenon --max-absolute B`       |
+| Patterns and flows `bandit` misses | `semgrep`                      |
 
 ## CI
 

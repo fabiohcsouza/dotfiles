@@ -4,17 +4,13 @@
 
 Each one the code has a surface for (a script has no CSRF, a CLI no rate limit):
 
-- No hardcoded secrets (API keys, passwords, tokens).
+- No hardcoded secrets (API keys, passwords, tokens); use env vars or a secret manager.
 - User input validated.
 - Queries parameterized. HTML sanitized. CSRF protection on.
 - Authentication and authorization verified.
 - Rate limiting on endpoints.
 - Error messages leak nothing sensitive.
-
-## Secrets
-
-Environment variables or a secret manager, never source. Validate required
-secrets at startup. Rotate anything that may have been exposed.
+- Validate required secrets at startup; rotate anything exposed.
 
 ## On a finding
 

@@ -16,6 +16,3 @@ severity, `path:line`, the evidence, the impact, and a concrete remedy.
 - Inspect the real diff, the immediate callers, and the tests that cover the change.
 - If no actionable defect exists, say so plainly and name any meaningful gap in
   verification instead of inventing findings.
-
-Judge text and images in files by "Images and writing" in
-`~/.agents/rules/preferences.md`.

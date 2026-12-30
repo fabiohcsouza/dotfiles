@@ -1,6 +1,5 @@
 # Code review
 
-Dose follows the project's size: "Rigor grows with the project", `../preferences.md`.
 Small change in a small project: read it over, no agent.
 
 - **When**, in a project with users or CI: after non-trivial code, before a commit

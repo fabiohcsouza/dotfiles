@@ -1,4 +1,5 @@
 ---
+name: safe-commit
 description: Create a reviewed Conventional Commit from the intended changes, without pushing.
 argument-hint: [what the commit covers]
 disable-model-invocation: true
@@ -14,8 +15,15 @@ Create a safe commit for: $ARGUMENTS
 4. Run the relevant focused checks if the diff has no evidence they passed.
 5. Stage explicit intended paths only. Never `git add .`, `git add -A`, or force.
 6. Review the staged diff.
-7. Commit in the repository's style; otherwise Conventional Commits:
-   `type(scope): imperative description`.
+7. Commit in the repository's style; otherwise `<type>: <description>` (optional body).
+   Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `perf`, `ci`.
+   No `Co-Authored-By`.
 8. Show the final status and the commit hash.
+
+## Pull request (when opening one)
+
+1. Read the whole commit history, not the last commit: `git diff <base>...HEAD`.
+2. Summary of what changed and why; test plan.
+3. `git push -u` on a new branch (alone in its call).
 
 Never amend, bypass hooks, reset unrelated work, or push.

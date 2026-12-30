@@ -48,6 +48,6 @@ irreversible step) is parked: comment on the issue what is needed, then go on.
 - the work branch itself is broken and every item depends on it, or
 - a permission was denied that every item needs.
 
-End with: done (commit per item), parked (what I must decide), not verified.
+End with `done:` (commit per item), `missing:`, `need you:` (parked items).
 
 After a context compaction, do Start again and go on.

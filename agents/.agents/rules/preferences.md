@@ -4,8 +4,6 @@ Every project. Project's own instructions win where they differ.
 
 ## The way
 
-- Question, discussion or opinion wanted → answer or discuss, do not implement.
-  Change nothing until I ask for the change.
 - Simple is better than clever. Small is better than complete.
 - One change, one commit. The version moves with the work.
 - Organized beats fast: every file has one obvious place.
@@ -41,10 +39,8 @@ A main session coordinates the others; one per project does the work.
   viable. We go through them at the end of each session.
 - At the end, or while CI or long tests run, bring up open and new issues and
   start the next subagents. 2 at once by default; more only when I allow it.
-- Every report to the main session or to me, in three parts:
-  `done:` (with links), `missing:`, `need you:` (`nothing` when nothing).
 - Every brief names: repo, goal, what done looks like, what not to touch,
-  whether commit, merge and release are allowed, and the report format above.
+  whether commit, merge and release are allowed, and the report format (`CONTRACT.md`).
 - Status and standards come from `fleet status` and `fleet check`
   (`~/projects/fleet`), not from a hand-made survey. Pending work goes to the
   GitHub project board.
@@ -80,19 +76,8 @@ skill); an idea that is only a `TODO.md` stays that.
   existing license → ask.
 - New repo starts private; I usually ask you to create it. Protect `master`:
   PR required, no force-push, checks green where there is CI.
-- Public repo: CI, and CD where it applies. One workflow per job, named
-  `lint`, `test`, `publish`, `build`, `image` (templates: `python`, `release` and
-  `docker` skills):
-
-| Kind    | Gets                                                                                       |
-| ------- | ------------------------------------------------------------------------------------------ |
-| Any     | `lint` (format, lint, types, security) and `test`, on push and PR; required on `master`    |
-| Library | `test` as a matrix: several Python versions × Linux and Windows; `publish` to PyPI on tag  |
-| App     | `image`: the Docker image to ghcr.io on tag, when it ships as one                          |
-| Desktop | `build`: installers in the GitHub release on tag                                           |
-
-- Public package: badges in the README (version, downloads, CI, license, where it is
-  published) and Windows installers signed by SignPath Foundation: `release` skill.
+- Public repo: CI, and CD where it applies (`python`, `release` and `docker` skills).
+- Public package: badges in the README and Windows installers signed by SignPath Foundation (`release` skill).
 
 - Private repo: usually none of the above, unless I ask.
 
@@ -101,41 +86,12 @@ skill); an idea that is only a `TODO.md` stays that.
   my agent tools. `TODO.md`, `ROADMAP.md`, both or neither: depends on the
   project.
 
-## Stack
+## Stack and tooling
 
-| Job                            | Tool                                                          | Not                                              |
-| ------------------------------ | ------------------------------------------------------------- | ------------------------------------------------ |
-| API                            | FastAPI                                                       | Flask, Django                                    |
-| Models and validation          | Pydantic                                                      | dataclasses at a boundary                        |
-| Database                       | SQLModel on PostgreSQL                                        | bare SQLAlchemy models, another ORM              |
-| Settings                       | pydantic-settings                                             | `os.environ` read around the code, python-dotenv |
-| AI agents                      | Pydantic AI (slim, graph, harness)                            | LangChain and the like                           |
-| HTTP client                    | httpx2                                                        | requests, aiohttp                                |
-| Server-rendered pages          | Jinja2                                                        |                                                  |
-| A little interaction on a page | plain JavaScript, small and direct                            | a library for what ten lines do                  |
-| Interactive frontend           | Preact, built by Vite (Vite+ in a new project)                | another bundler                                  |
-| React                          | only when Preact truly cannot do it (a library that needs it) | by default                                       |
-| Between the two, now and then  | Alpine or HTMX where one clearly fits; Datastar rarely        | reaching for them by default                     |
-| Styling                        | Tailwind CSS                                                  |                                                  |
-| Email                          | templates, password recovery by email, Mailpit in development |                                                  |
-| Proxy                          | Caddy                                                         | Traefik, nginx                                   |
-| Tests                          | pytest; Playwright end to end                                 | unittest                                         |
-| CI                             | GitHub Actions                                                |                                                  |
-
-New web project: the full-stack FastAPI template (JWT auth, hashed passwords,
-dark mode, generated frontend client) with the choices above.
-
-Docker: Dockerfiles in `docker/`; `compose.yml`, `.dockerignore` and the Docker
-`.env` at the root.
-
-## Web and components
-
-- Organized and reusable: markup written twice becomes a component.
-- shadcn is the style. Its library where it runs (Preact); elsewhere, the
-  reference to follow.
-- Jinja: Basecoat UI, shadcn's look without React.
-- Patterns: <https://component.gallery/components/>. basicmachines-co/basic-components:
-  reference only, unmaintained, never a dependency.
+- Python, `task check`, CI workflows and second-layer checks: `python` skill.
+- Web UI, components and shadcn style: `web` skill.
+- Docker layout, Caddy proxy and image workflow: `docker` skill.
+- Package README badges and Windows signing: `release` skill.
 
 ## README, site and docs
 
@@ -157,10 +113,8 @@ Docker: Dockerfiles in `docker/`; `compose.yml`, `.dockerignore` and the Docker
 ## No local models
 
 A model is called through an API, never run on this machine. Exception: Ollama
-stays installed for my own tests; nothing else depends on it. Same idea, hosted:
-text → the cheap chat model of the session (today DeepSeek Flash); classify or
-route → a decision model (Jev); search by meaning → an embedding model
-(`qwen3-embedding-8b`).
+stays installed for my own tests; nothing else depends on it. Model choices and
+routing: `~/.agents/models/models.yaml`.
 
 ## Images and writing
 
@@ -181,29 +135,9 @@ Files and images. Chat replies keep caveman, ponytail and the rest.
   say it was not generated), say so in one line, no retry in the session and no
   way around the block.
 
-Codex and agy are reached over ACP: `acpx` and `codex-acp` pinned in mise, Codex
-login in `~/.codex`, agy serves ACP itself (`agy acp`). No `--approve-all`. Run from the folder where the result
-goes.
-
-```bash
-acpx --timeout 300 --format quiet --agent codex-acp exec 'Generate <image>. Copy the generated file to <name>.png in the current folder; never write it by hand.' </dev/null
-acpx --timeout 300 --format quiet --agent 'agy acp' --model gemini-4-neon exec --config-option thought_level=high '<brief>' </dev/null
-```
-
-agy via `acpx`:
-
-- `--model` takes only the base id the ACP agent advertises: `gemini-4-neon`,
-  `gemini-4-carbon`, `gemini-helium`, `gemini-4-hydrogen`,
-  `gemini-pro-orchestrator-neon`, `gemini-pro-orchestrator`, `claude-opus-5-5`,
-  `claude-sonnet-5-5`. The `-low`/`-medium`/`-high`/`-xhigh` suffix of
-  `agy models` is rejected.
-- Effort is the config option `thought_level`: `low`, `medium`, `high` (default),
-  `xhigh`. Pass it to `exec` as `--config-option thought_level=<level>` after
-  `exec` (repeatable; `mode=<default|accept-edits|auto|plan>` works the same).
-  `agy` CLI itself takes `--effort`, not `acpx`.
-- Persistent session: `acpx --agent 'agy acp' sessions new` once per folder, then
-  `acpx --agent 'agy acp' set thought_level <level>`, and `prompt` instead of
-  `exec`. `exec` is one-shot and does not reuse that session.
+Codex and agy are reached over ACP (`acpx` and `codex-acp` pinned in mise; Codex
+login in `~/.codex`; `agy` serves ACP itself). No `--approve-all`. Run from the
+folder where the result goes. Commands and model ids: `~/.agents/models/models.yaml`.
 
 ## Shell
 
@@ -225,33 +159,6 @@ agy via `acpx`:
 - Prefer what the settings already allow.
 - `rm -rf` is denied. Temporary work goes in a new folder (`mktemp -d`), not in an
   old one cleaned first.
-- `git push` alone in its call, always: `git add` + `git commit` in one call, the
-  push in the next, `gh pr create` in another. A combined block is wrong even when
-  it would be approved.
 - Never wrap a command to get past a permission rule.
-
-## Python tooling
-
-| Job                              | Tool                                    | Not                                         |
-| -------------------------------- | --------------------------------------- | ------------------------------------------- |
-| Environment, running, publishing | `uv`                                    | pip, poetry, pipenv, conda                  |
-| Format and lint                  | `ruff`                                  | black, isort, flake8, pylint                |
-| Types                            | `ty`                                    | mypy; pyright only as the editor's LSP      |
-| Security                         | `bandit`; `pip-audit` for dependencies  |                                             |
-| Tasks                            | `taskipy`                               | Makefile, justfile, shell scripts for tasks |
-| Markdown                         | `rumdl` (check and fmt; tables aligned) | markdownlint, prettier                      |
-
-`task check` order: `ruff format --check`, `ruff check`, `rumdl check`,
-`ty check`, `bandit -r src`, `pip-audit`, `pytest`. Starting `pyproject.toml`: `python` skill.
-
-Second layer, when the project is big enough for AI-written code to rot it. One
-tool each, in `task check` after `ty`:
-
-| Job                                | Tool                           |
-| ---------------------------------- | ------------------------------ |
-| Module boundaries, import cycles   | `tach`                         |
-| Dead code                          | `vulture --min-confidence 100` |
-| Complexity                         | `xenon --max-absolute B`       |
-| Patterns and flows `bandit` misses | `semgrep`                      |
 
 Failing check → fix the code. Never turn it off, loosen it or skip it to pass.

@@ -21,6 +21,3 @@ Return exactly one verdict:
 
 Every conclusion cites command output or `path:line`. Include the exact failed
 requirement and the minimal remediation. Do not review unrelated style.
-
-Judge text and images in files by "Images and writing" in
-`~/.agents/rules/preferences.md`.

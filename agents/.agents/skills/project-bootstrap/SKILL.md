@@ -1,4 +1,5 @@
 ---
+name: project-bootstrap
 description: Create a project foundation from a brief or an existing plan, using only the files, dependencies and checks it needs.
 argument-hint: [project or brief]
 ---
