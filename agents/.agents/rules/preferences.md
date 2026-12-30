@@ -7,6 +7,9 @@ Every project. Project's own instructions win where they differ.
 - Simple is better than clever. Small is better than complete.
 - One change, one commit. The version moves with the work.
 - Organized beats fast: every file has one obvious place.
+- Same subject, same folder: `proposal/draft.txt`, `proposal/edit.txt`,
+  `smoke/input.txt` — never `proposal_draft.txt` or `smoke_input.txt` flat in
+  the parent. Every file, not only code. Details: `ecc/coding-style.md`.
 - Pythonic, always. If the idiom exists, use the idiom.
 - Reuse before writing. Delete before adding.
 - Code without its docs is half a change: README and docs land in the same commit.
