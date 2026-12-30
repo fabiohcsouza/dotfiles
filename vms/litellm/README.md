@@ -6,26 +6,31 @@ Gemini key. [Docs](https://docs.litellm.ai/docs/anthropic_unified/)
 
 | What   | Where                                                       |
 | ------ | ----------------------------------------------------------- |
-| API    | <http://localhost:4000>: Anthropic and OpenAI formats       |
-| Models | `gemini-4-hydrogen`; `GET /v1/models` lists them            |
-| Config | [`config.yaml`](config.yaml), mounted at `/app/config.yaml` |
-| Env    | `~/vms/litellm/.env`: master key and `GEMINI_API_KEY`       |
-
-No volume: no database, and the spend is not tracked.
+| API      | <http://localhost:4000>: Anthropic and OpenAI formats             |
+| UI       | <http://localhost:4000/ui>: login `admin` + `LITELLM_MASTER_KEY`  |
+| Models   | `gemini-4-hydrogen`; `GET /v1/models` lists them                  |
+| Config   | [`config.yaml`](config.yaml), mounted at `/app/config.yaml`       |
+| Env      | `~/vms/litellm/.env`: master key, `GEMINI_API_KEY`, `DATABASE_URL` |
+| Postgres | [`postgres`](../postgres/) lab, database `litellm`                |
 
 ## Start
 
-First time only, it makes the `.env` with a random master key and an empty
-`GEMINI_API_KEY`:
+Start the [`postgres`](../postgres/) lab first.
+
+First time only, create the `litellm` database and make `~/vms/litellm/.env`:
 
 ```bash
+docker exec postgres createdb -U postgres litellm
 mkdir -p ~/vms/litellm
-(umask 077; printf 'LITELLM_MASTER_KEY=sk-%s\nGEMINI_API_KEY=\n' "$(openssl rand -hex 32)" > ~/vms/litellm/.env)
+(umask 077; printf 'LITELLM_MASTER_KEY=sk-%s\nGEMINI_API_KEY=\nDATABASE_URL=\n' "$(openssl rand -hex 32)" > ~/vms/litellm/.env)
 ```
 
-Put the Gemini API key after `GEMINI_API_KEY=` in `~/vms/litellm/.env`: the paid
-Tier 1 key, on the billing that has the credits. Without it every call answers
-"Missing Gemini API key".
+In `~/vms/litellm/.env`, set:
+
+- `GEMINI_API_KEY`: the paid Tier 1 key, on the billing that has the credits. Without it
+  every call answers "Missing Gemini API key".
+- `DATABASE_URL`: `postgresql://postgres:<password>@postgres:5432/litellm`, with the
+  password from `~/vms/postgres/.env`.
 
 ```bash
 docker compose --env-file ~/vms/litellm/.env -f ~/dotfiles/vms/litellm/compose.yml up -d
@@ -61,13 +66,18 @@ through `agy acp` (`gemini-4-neon`).
 
 ```bash
 curl -s http://127.0.0.1:4000/health/liveliness   # "I'm alive!"
+curl -s http://127.0.0.1:4000/health/readiness    # database connected
 docker logs -f litellm
-docker compose -p litellm down                    # stop; it keeps no data
+docker compose -p litellm down                    # stop; the data stays in postgres
 ```
+
+UI: open <http://localhost:4000/ui> and log in with `admin` and `LITELLM_MASTER_KEY`.
 
 ## On a server
 
 Steps for every lab: [Taking a lab to a server](../README.md#taking-a-lab-to-a-server).
-Here also: a new master key in the server's `.env`, the same `GEMINI_API_KEY`, and
-the name in Caddy. The proxy holds the Google key and has no rate limit of its own:
-a strong master key, or only an SSH tunnel.
+Here also: the [`postgres`](../postgres/) lab and its `postgres` network go on the same
+server, started first with the `litellm` database created. Use a new master key and a
+`DATABASE_URL` with the server's Postgres password, the same `GEMINI_API_KEY`, and the name
+in Caddy. The proxy holds the Google key and has no rate limit of its own: a strong master
+key, or only an SSH tunnel.

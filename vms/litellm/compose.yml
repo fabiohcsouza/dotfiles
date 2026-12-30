@@ -7,8 +7,15 @@ services:
     environment:
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      DATABASE_URL: ${DATABASE_URL:?}
     ports:
       - "127.0.0.1:4000:4000"
     volumes:
       - ./config.yaml:/app/config.yaml:ro
     command: --config /app/config.yaml
+    networks:
+      - postgres
+
+networks:
+  postgres:
+    external: true
