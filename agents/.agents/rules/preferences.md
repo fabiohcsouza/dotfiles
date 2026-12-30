@@ -89,7 +89,7 @@ skill); an idea that is only a `TODO.md` stays that.
 
 ## Stack and tooling
 
-- Python, `task check`, CI workflows and second-layer checks: `python` skill.
+- Python, `task check`, CI workflows: `python` skill.
 - Web UI, components and shadcn style: `web` skill.
 - Docker layout, Caddy proxy and image workflow: `docker` skill.
 - Package README badges and Windows signing: `release` skill.

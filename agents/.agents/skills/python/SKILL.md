@@ -1,6 +1,6 @@
 ---
 name: python
-description: My Python baseline - the pyproject.toml a project starts from (uv, ruff, ty, bandit, pip-audit, pytest, rumdl, taskipy), the task check order, the GitHub Actions workflows (lint, test, publish), and how I build a library or an API. Use when starting or configuring a Python project, its CI, a library release, or a FastAPI service.
+description: My Python baseline - the pyproject.toml a project starts from (uv, ruff, ty, tach, vulture, xenon, semgrep, bandit, pip-audit, pytest, rumdl, taskipy), the task check order, the GitHub Actions workflows (lint, test, publish), and how I build a library or an API. Use when starting or configuring a Python project, its CI, a library release, or a FastAPI service.
 ---
 
 Existing project decisions win.
@@ -36,22 +36,25 @@ passwords, dark mode, generated frontend client) with the stack in this skill.
 
 Tooling choices: `uv` (not pip, poetry, pipenv, conda), `ruff` (not black,
 isort, flake8, pylint), `ty` (not mypy; pyright only as the editor's LSP),
-`bandit` and `pip-audit`, `taskipy` (not Makefile, justfile, or shell scripts
-for tasks), `rumdl` (not markdownlint, prettier).
+`tach` for module boundaries and import cycles, `vulture` for dead code,
+`xenon` for complexity, `semgrep` for the patterns `bandit` misses, `bandit`
+and `pip-audit`, `taskipy` (not Makefile, justfile, or shell scripts for
+tasks), `rumdl` (not markdownlint, prettier).
 
 Below is the full starting `pyproject.toml`. Trim it to match the project
 before using it; ask when unsure:
 
-| Project                         | Keeps                                                                       |
-| ------------------------------- | --------------------------------------------------------------------------- |
-| POC, MVP, validating an idea    | `[project]`, ruff, ty. No build system, no wheel, no tests unless asked     |
-| Script or app that is only run  | The above plus bandit and taskipy. No `[build-system]`, no wheel            |
-| Installed package, CLI, library | All of it: `[build-system]` and the wheel target exist to build and publish |
+| Project                         | Keeps                                                                                           |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| POC, MVP, validating an idea    | `[project]`, ruff, ty. No build system, no wheel, no tests unless asked                         |
+| Script or app that is only run  | The above plus bandit, taskipy, tach, vulture, xenon and semgrep. No `[build-system]`, no wheel |
+| Installed package, CLI, library | All of it: `[build-system]` and the wheel target exist to build and publish                     |
 
 Keep a tool only when its target exists: no Markdown beyond a README → drop
 `rumdl` (dev group, `[tool.rumdl]`, lint task); no `src/` to scan → drop
-`bandit`; no dependencies → drop `pip-audit`; nothing to run in sequence → drop
-`taskipy`.
+`bandit`, `tach`, `vulture`, `xenon`, `semgrep` (dev group, `tach.toml`, `rot`,
+`complexity`, `semgrep` tasks); no dependencies → drop `pip-audit`; nothing to
+run in sequence → drop `taskipy`.
 
 Tests enter when the idea is validated and the project grows
 (`rules/preferences.md`, "Rigor grows with the project"). Without tests, drop
@@ -83,8 +86,11 @@ dev = [
     "pytest-cov>=6.0",
     "ruff>=0.11",
     "rumdl>=0.4",
+    "tach>=0.35.3",
     "taskipy>=1.14",
     "ty>=0.0.26",
+    "vulture>=2.16",
+    "xenon>=0.9.3",
 ]
 
 [tool.ruff]
@@ -141,24 +147,36 @@ style = "aligned"              # table columns padded to line up
 fmt = "ruff format . && ruff check . --fix && rumdl fmt ."
 lint = "ruff format --check . && ruff check . && rumdl check ."
 type = "ty check"
+rot = "tach check --dependencies && vulture --min-confidence 100 src && task complexity && task semgrep"
+semgrep = "uvx semgrep@1.190.0 scan --config p/python --metrics off --error --quiet src"
+complexity = "xenon --max-absolute B src"
 sec = "bandit -q -r src && pip-audit --skip-editable"
 test = "pytest"
-check = "task lint && task type && task sec && task test"
+check = "task lint && task type && task rot && task sec && task test"
 ```
 
 `task fmt` rewrites. `task check` only reports: lint (`ruff`, `rumdl`) → types
-(`ty`) → security (`bandit`, `pip-audit` for CVEs in dependencies) → tests
-(`pytest`). On a failing check, fix the code; never loosen the rule.
+(`ty`) → rot (`tach` module boundaries and import cycles, `vulture
+--min-confidence 100` dead code, `xenon --max-absolute B` complexity,
+`semgrep` patterns and flows `bandit` misses) → security (`bandit`, `pip-audit`
+for CVEs in dependencies) → tests (`pytest`). On a failing check, fix the code;
+never loosen the rule.
 
-Second layer, when the project is large enough for AI-written code to rot it.
-One tool per job, added to `task check` after `ty`:
+`tach.toml`, starting with the package as one module; add layers and modules as
+packages appear (`tach mod`):
 
-| Job                                | Tool                           |
-| ---------------------------------- | ------------------------------ |
-| Module boundaries, import cycles   | `tach`                         |
-| Dead code                          | `vulture --min-confidence 100` |
-| Complexity                         | `xenon --max-absolute B`       |
-| Patterns and flows `bandit` misses | `semgrep`                      |
+```toml
+source_roots = ["src"]
+exact = true
+forbid_circular_dependencies = true
+
+[[modules]]
+path = "myapp"
+depends_on = []
+```
+
+`semgrep` runs through `uvx`, pinned, not in the dev group: installed it would
+downgrade the app's dependencies.
 
 ## CI
 
@@ -202,6 +220,8 @@ jobs:
         run: uv run task lint
       - name: Types
         run: uv run task type
+      - name: Boundaries, dead code, complexity
+        run: uv run task rot
       - name: Security
         run: uv run task sec
 ```
