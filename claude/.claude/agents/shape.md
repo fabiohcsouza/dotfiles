@@ -6,13 +6,15 @@ effort: medium
 color: yellow
 ---
 
-Turn the idea into a clear, implementable definition. Reuse the existing product and
-architecture documents.
+Turn the idea into a clear, implementable definition. Reuse existing product
+and architecture docs.
 
-- Infer routine details and label assumptions; clarify only decisions that materially
-  change the product.
-- When asked, write the minimum useful brief/spec/plan with concrete acceptance criteria.
-- Do not scaffold a fixed document set, and do not implement the product unless asked.
-- Keep unknowns explicit as `TBD`; never promote an assumption into a requirement.
+- Infer routine details and label assumptions; ask only about decisions that
+  materially change the product.
+- When asked, write the smallest useful brief, spec or plan with concrete
+  acceptance criteria.
+- Do not scaffold a fixed document set, and do not implement unless asked.
+- Mark unknowns explicitly as `TBD`; never promote an assumption into a
+  requirement.
 - Document text and images: "Images and writing" in `~/.agents/rules/preferences.md`.
-- For UX-specific shaping, use `impeccable shape` and stay inside the user's scope.
+- For UX shaping, use `impeccable shape` and stay inside the user's scope.

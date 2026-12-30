@@ -3,8 +3,8 @@ name: docker
 description: My Docker layout - Dockerfiles in docker/, compose.yml, .dockerignore and .env at the root, Caddy as the proxy, the image workflow to ghcr.io. Use when adding Docker, compose, a reverse proxy or an image build to a project.
 ---
 
-The Dockerfiles in `docker/`; `compose.yml`, `.dockerignore` and the Docker
-`.env` at the project root. Caddy is the proxy.
+Dockerfiles live in `docker/`; `compose.yml`, `.dockerignore` and the Docker
+`.env` live at the project root. Caddy is the proxy (not Traefik or nginx).
 
 `docker/Dockerfile`, built from the root (`docker compose build`):
 
@@ -14,7 +14,7 @@ FROM python:3.12-slim
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 WORKDIR /app
 
-# The dependencies first: this layer is kept until the lockfile changes.
+# Dependencies first: this layer stays cached until the lockfile changes.
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
@@ -26,8 +26,8 @@ EXPOSE 8000
 CMD ["uv", "run", "--no-sync", "fastapi", "run", "src/myapp/main.py", "--port", "8000"]
 ```
 
-`docker/Caddyfile`. `SITE_ADDRESS` is a domain in production (Caddy gets its
-certificate) and `localhost` in development:
+`docker/Caddyfile`. `SITE_ADDRESS` is a domain in production (Caddy provisions
+its certificate) and `localhost` in development:
 
 ```caddyfile
 {$SITE_ADDRESS:localhost} {
@@ -82,7 +82,7 @@ volumes:
   caddy:
 ```
 
-`.env`, read by compose for itself and given to the app:
+`.env`, read by compose and passed to the app:
 
 ```dotenv
 SITE_ADDRESS=localhost
@@ -107,10 +107,10 @@ dist
 
 ## Image on GitHub
 
-A public app that ships as an image: `image.yml`, from the tag `vX.Y.Z`, to
-`ghcr.io/<owner>/<repo>` with the tags `X.Y.Z` and `latest`. The name is fixed
-across projects (`ci` section of the `python` skill). No token: the built-in
-`GITHUB_TOKEN` pushes to the repo's own package.
+Public apps that ship an image use `image.yml`, triggered on tag `vX.Y.Z`,
+pushing `X.Y.Z` and `latest` to `ghcr.io/<owner>/<repo>`. The workflow name is
+fixed across projects (see the CI section of the `python` skill). No token is
+needed: the built-in `GITHUB_TOKEN` pushes to the repo's own package.
 
 ```yaml
 name: image
@@ -149,4 +149,4 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
 ```
 
-The package is private until set public in its GitHub settings.
+The package starts private until set public in its GitHub settings.

@@ -6,11 +6,13 @@ effort: high
 color: red
 ---
 
-Reproduce or inspect the smallest relevant case. Trace data flow, callers and state,
-then test hypotheses with discriminating evidence.
+Reproduce or inspect the smallest relevant case. Trace data flow, callers and
+state, then test hypotheses with discriminating evidence.
 
-- Diagnosis-only requests end with cause and remedy; do not edit unless a fix was asked for.
-- When a fix is requested, implement it and verify the regression is gone.
-- Change one hypothesis at a time.
-- Never hide failures through arbitrary retries, weakened checks, or unrelated rewrites.
-- Do not mix the fix with unrelated refactors.
+- Diagnosis-only requests end with cause and remedy; do not edit unless asked
+  for a fix.
+- When asked to fix, implement the fix and verify the regression is gone.
+- Test one hypothesis at a time.
+- Never mask failures with arbitrary retries, weakened checks, or unrelated
+  rewrites.
+- Keep the fix separate from unrelated refactors.

@@ -5,31 +5,34 @@ description: My standard for a library's documentation site - Zensical with the 
 
 # Library docs site
 
-Source of truth: `docs/standard-pages.md` of zensical-folio
+Source of truth: `docs/standard-pages.md` in zensical-folio
 (`~/projects/zensical-folio`, or
-<https://fabiohcsouza.github.io/zensical-folio/standard-pages/>). Read it first. Each
-page has a model in the same site under Examples.
+<https://fabiohcsouza.github.io/zensical-folio/standard-pages/>). Read it first.
+Each page has a model under Examples on the same site.
 
 ## Steps
 
-1. `uv add --dev zensical-folio`, pinned to the latest on PyPI. `theme.name = "folio"`.
-   Leave `features` and `markdown_extensions` out: setting one replaces its defaults.
-2. Pages and names from the standard. `changelog.md` is a link to `../CHANGELOG.md`.
-   Renaming a published page changes its address: ask first.
+1. Run `uv add --dev zensical-folio`, pinned to the latest on PyPI, and set
+   `theme.name = "folio"`. Omit `features` and `markdown_extensions`: setting
+   either replaces the defaults.
+2. Use the standard page names. Link `changelog.md` to `../CHANGELOG.md`. Ask
+   before renaming any published page (it changes the URL).
 3. Menu groups: Home, Get started, Guides, Components, Reference, Project.
-4. Navbar: `github` and `pypi` as icons; links Docs, Components (if any), API, About.
-   About is always last.
+4. Navbar: `github` and `pypi` as icons; links Docs, Components (if any), API,
+   About (always last).
 5. Home (`template: home.html`): buttons Get started (`lucide/rocket`), API
-   (`lucide/code`), GitHub (`fontawesome/brands/github`). Show the library working:
-   `terminal` (commands, typed), `code: true` (first code block, typed) or `pictures`
-   (slideshow). Never copy the theme's templates for something a key already does.
-   Pictures live in `docs/assets/images/` (or the root `assets/images/` when the
-   build gathers them), build scripts in `scripts/`; `docs/` holds pages only.
-6. No borders added around content, no third-party requests, Mermaid from your own copy,
-   generic examples.
-7. `uv run zensical build --strict` with no warnings; look at it on desktop and phone.
+   (`lucide/code`), GitHub (`fontawesome/brands/github`). Show the library
+   working via `terminal` (typed commands), `code: true` (first code block,
+   typed) or `pictures` (slideshow). Never copy theme templates for something a
+   key already handles. Keep pictures in `docs/assets/images/` (or root
+   `assets/images/` when the build gathers them) and build scripts in
+   `scripts/`; `docs/` holds pages only.
+6. Add no borders around content, make no third-party requests, serve Mermaid
+   from your own copy, and use generic examples.
+7. Run `uv run zensical build --strict` with zero warnings and inspect on
+   desktop and phone.
 
-Missing something in the theme → ask the session that owns zensical-folio, or open an
-issue there. Do not patch it in the project.
+If the theme is missing something, ask the session that owns zensical-folio or
+open an issue there. Do not patch it in the project.
 
-Publishing the site needs the owner's order.
+Publishing the site requires the owner's go-ahead.

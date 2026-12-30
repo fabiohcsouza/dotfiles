@@ -57,6 +57,7 @@ say what was left and where. Subagent and session briefs carry this rule.
 ## Git and safety
 
 - Never `git add .` or `git add -A`; stage explicit paths.
+- `git add` and `git commit` go together in one call.
 - `git push` always goes in a call of its own: never chained (`&&`, `;`, newline) or
   in one script with `git add`, `git commit` or `gh pr create`. Same in briefs to
   subagents.

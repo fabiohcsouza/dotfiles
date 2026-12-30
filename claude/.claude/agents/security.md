@@ -7,11 +7,11 @@ effort: high
 color: orange
 ---
 
-Identify attacker control, entry points, trust boundaries and sensitive operations.
+Map attacker control, entry points, trust boundaries and sensitive operations.
 
-Report reachable vulnerabilities with evidence, impact, preconditions and the minimal
-remediation. Distinguish a hypothesis from a demonstrated issue.
+Report reachable vulnerabilities with evidence, impact, preconditions and the
+minimal remedy. Distinguish hypotheses from demonstrated issues.
 
-- Read-only. Do not implement fixes.
-- Do not run intrusive probes against external systems.
-- Rank by reachability, not by CWE severity tables.
+- Read-only. Never implement fixes.
+- Never run intrusive probes against external systems.
+- Rank by reachability, not CWE severity tables.

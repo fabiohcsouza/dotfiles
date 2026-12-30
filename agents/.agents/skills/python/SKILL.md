@@ -5,25 +5,59 @@ description: My Python baseline - the pyproject.toml a project starts from (uv, 
 
 Existing project decisions win.
 
+## Stack
+
+| Job                   | Tool                                                          | Not                                      |
+| --------------------- | ------------------------------------------------------------- | ---------------------------------------- |
+| API                   | FastAPI                                                       | Flask, Django                            |
+| Models and validation | Pydantic                                                      | dataclasses at a boundary                |
+| Database              | SQLModel on PostgreSQL                                        | bare SQLAlchemy models, another ORM      |
+| Settings              | pydantic-settings                                             | `os.environ` scattered in code, dotenv   |
+| AI agents             | Pydantic AI (slim, graph, harness)                            | LangChain and the like                   |
+| HTTP client           | httpx2                                                        | requests, aiohttp                        |
+| Email                 | templates, password recovery by email, Mailpit in development |                                          |
+| Tests                 | pytest; Playwright end to end                                 | unittest                                 |
+
+New web project: start from the full-stack FastAPI template (JWT auth, hashed
+passwords, dark mode, generated frontend client) with the stack in this skill.
+
+## Workflow and testing
+
+- **Reuse first:** codebase, stdlib, installed dependencies, then a maintained
+  package. For something new and non-trivial, read the library's docs.
+- **As the project grows:** a change spanning several files gets a short plan
+  in the conversation; test new behavior; review the diff; commit when asked.
+- **Testing types:** unit (functions, components), integration (API endpoints,
+  database), end to end (critical user flows).
+- **Large projects (or when asked):** tests first (write, see it fail, least
+  code that passes, refactor) and an 80% coverage floor.
+
 ## Baseline
 
-The full version. Cut it to the project before using it; ask when unsure:
+Tooling choices: `uv` (not pip, poetry, pipenv, conda), `ruff` (not black,
+isort, flake8, pylint), `ty` (not mypy; pyright only as the editor's LSP),
+`bandit` and `pip-audit`, `taskipy` (not Makefile, justfile, or shell scripts
+for tasks), `rumdl` (not markdownlint, prettier).
 
-| Project                         | Keeps                                                                           |
-| ------------------------------- | ------------------------------------------------------------------------------- |
-| POC, MVP, validating an idea    | `[project]`, ruff, ty. No build system, no wheel, no tests unless I ask         |
-| Script or app that is only run  | The above plus bandit and taskipy. No `[build-system]`, no wheel                |
-| Installed package, CLI, library | All of it: `[build-system]` and the wheel target exist to build and publish     |
+Below is the full starting `pyproject.toml`. Trim it to match the project
+before using it; ask when unsure:
 
-A tool stays only when its target exists: no Markdown beyond a README → no
-rumdl (dev group, `[tool.rumdl]`, the lint task); no `src/` to scan → no bandit; no dependencies → no pip-audit;
-nothing to run in sequence → no taskipy.
+| Project                         | Keeps                                                                       |
+| ------------------------------- | --------------------------------------------------------------------------- |
+| POC, MVP, validating an idea    | `[project]`, ruff, ty. No build system, no wheel, no tests unless asked     |
+| Script or app that is only run  | The above plus bandit and taskipy. No `[build-system]`, no wheel            |
+| Installed package, CLI, library | All of it: `[build-system]` and the wheel target exist to build and publish |
 
-Tests come in when the idea is validated and the project grows
+Keep a tool only when its target exists: no Markdown beyond a README → drop
+`rumdl` (dev group, `[tool.rumdl]`, lint task); no `src/` to scan → drop
+`bandit`; no dependencies → drop `pip-audit`; nothing to run in sequence → drop
+`taskipy`.
+
+Tests enter when the idea is validated and the project grows
 (`rules/preferences.md`, "Rigor grows with the project"). Without tests, drop
-pytest, `[tool.pytest.ini_options]`, `PT` and the `test` task from `check`.
+`pytest`, `[tool.pytest.ini_options]`, `PT`, and the `test` task from `check`.
 
-Set the name, then `uv sync` and `uv run task check`.
+Set the package name, then run `uv sync` and `uv run task check`.
 
 ```toml
 [project]
@@ -112,11 +146,12 @@ test = "pytest"
 check = "task lint && task type && task sec && task test"
 ```
 
-`task fmt` rewrites. `task check` only reports: lint (ruff, rumdl) → types (ty) →
-security (bandit, pip-audit for CVEs in dependencies) → tests (pytest). Failing check → fix the code, never loosen it.
+`task fmt` rewrites. `task check` only reports: lint (`ruff`, `rumdl`) → types
+(`ty`) → security (`bandit`, `pip-audit` for CVEs in dependencies) → tests
+(`pytest`). On a failing check, fix the code; never loosen the rule.
 
-Second layer, when the project is big enough for AI-written code to rot it. One
-tool each, in `task check` after `ty`:
+Second layer, when the project is large enough for AI-written code to rot it.
+One tool per job, added to `task check` after `ty`:
 
 | Job                                | Tool                           |
 | ---------------------------------- | ------------------------------ |
@@ -127,21 +162,22 @@ tool each, in `task check` after `ty`:
 
 ## CI
 
-GitHub Actions, public repos. One file per job; the file name, the workflow
-`name:` and the check the PR shows are the same word, fixed across projects:
+GitHub Actions, for public repos. One file per job; the file name, workflow
+`name:`, and PR check name match and stay fixed across projects:
 
 | File          | Runs on  | Does                                                        |
 | ------------- | -------- | ----------------------------------------------------------- |
 | `lint.yml`    | push, PR | `task lint`, `task type`, `task sec`. Linux only            |
 | `test.yml`    | push, PR | `task test`. A library: Python versions × Linux and Windows |
 | `publish.yml` | tag `v*` | `uv build`, then PyPI (library only)                        |
-| `image.yml`   | tag `v*` | The Docker image to ghcr.io (app only: `docker` skill)      |
+| `image.yml`   | tag `v*` | Docker image to ghcr.io (app only: `docker` skill)          |
 
-`lint` and `test` are the required checks on `master`. (`task check` locally
-runs all of them, tests included.) Triggers: `push` to
-`master` and `dev`, `pull_request` to `master`. Third-party actions by major tag
-(`@v7`), or the full one where there is no major (`setup-uv`); `permissions: contents: read` on top, wider only on the job that needs it.
-A private repo gets none of this unless asked.
+`lint` and `test` are required checks on `master` (locally, `task check` runs
+all of them, tests included). Triggers: `push` to `master` and `dev`,
+`pull_request` to `master`. Pin third-party actions to a major tag (`@v7`), or
+a full tag when no major exists (`setup-uv`). Keep `permissions: contents: read`
+at the top and widen only on the job that needs it. Private repos get none of
+this unless asked.
 
 `.github/workflows/lint.yml`:
 
@@ -170,7 +206,8 @@ jobs:
         run: uv run task sec
 ```
 
-`.github/workflows/test.yml` (an app: drop the matrix, keep `ubuntu-latest`):
+`.github/workflows/test.yml` (for an app, drop the matrix and keep
+`ubuntu-latest`):
 
 ```yaml
 name: test
@@ -197,9 +234,9 @@ jobs:
       - run: uv run task test
 ```
 
-`.github/workflows/publish.yml`: trusted publishing, no token stored. Register the
-project at pypi.org (Publishing → GitHub, workflow `publish.yml`, environment
-`pypi`) once.
+`.github/workflows/publish.yml`: trusted publishing, no stored token. Register
+the project once at pypi.org (Publishing → GitHub, workflow `publish.yml`,
+environment `pypi`).
 
 ```yaml
 name: publish
@@ -221,23 +258,27 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@release/v1
 ```
 
-The tag must equal `version` in `pyproject.toml` (`vX.Y.Z`): bump, commit, then tag.
+The tag must match `version` in `pyproject.toml` (`vX.Y.Z`): bump, commit, then
+tag.
 
 ## Library
 
-- Public API small and explicit: what `__init__.py` exports is the contract; the
-  rest is private (`_module`).
-- Version and tag: `rules/preferences.md` (from `0.0.1`, tag `vX.Y.Z`).
-- Public repo: CI as above, with the matrix and `publish.yml` from the tag.
-- `py.typed`, a README that shows the first use, a changelog entry per release.
+- Keep the public API small and explicit: `__init__.py` exports are the
+  contract; everything else is private (`_module`).
+- Versions and tags: `rules/preferences.md` (from `0.0.1`, tag `vX.Y.Z`).
+- Public repo: CI above, with the test matrix and `publish.yml` on tags.
+- Ship `py.typed`, a README showing the first use, and a changelog entry per
+  release.
 - README badges and signing: `release` skill.
 
 ## API
 
-- FastAPI, SQLModel on PostgreSQL, pydantic-settings.
-- Validate at the edge: request and response models at the route, nothing
-  unvalidated past it.
-- Logic out of the routes: route → service → storage. Routes parse, call, answer.
-- Settings in one `Settings` class, read once; no `os.environ` around the code.
-- Explicit transactions; schema changes by Alembic migration, never by hand.
-- Server owns authorization; check it in the service, not only in the route.
+- Validate at the edge: request and response models at the route; nothing
+  unvalidated passes past it.
+- Keep logic out of routes: route → service → storage. Routes parse, call, and
+  respond.
+- Hold settings in one `Settings` class, read once; never read `os.environ`
+  around the code.
+- Use explicit transactions; apply schema changes through Alembic migrations,
+  never by hand.
+- Server owns authorization; enforce it in the service, not only in the route.

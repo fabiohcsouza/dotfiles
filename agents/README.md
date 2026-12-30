@@ -8,8 +8,11 @@ configuration. Linked into `~/.agents/`.
 ```text
 agents/.agents/
 ├── CONTRACT.md          scope, verification, reporting, git safety
+├── models/
+│   ├── models.yaml      single model routing file (providers, tiers, roles, modes)
+│   └── discover.sh      check live offered model ids against models.yaml
 ├── rules/
-│   ├── preferences.md   the way, rigor by project size, versions, stack, tools
+│   ├── preferences.md   the way, sessions, rigor by project size, versions, docs, shell, stack pointers
 │   └── ecc/             code-review, coding-style, security
 └── skills/              one folder each, one SKILL.md
 
@@ -18,34 +21,35 @@ claude/.claude/          CLAUDE.md, settings, hooks, agents/, links to the above
 
 ## Who reads what
 
-| Piece         | Claude                      |
-| ------------- | --------------------------- |
-| `CONTRACT.md` | imported by `CLAUDE.md`     |
-| `rules/`      | links in `~/.claude/rules/` |
-| `skills/`     | links in `~/.claude/skills/` |
+| Piece         | Claude                                           |
+| ------------- | ------------------------------------------------ |
+| `CONTRACT.md` | imported by `CLAUDE.md`                          |
+| `models/`     | referenced by `CLAUDE.md` and `preferences.md`   |
+| `rules/`      | links in `~/.claude/rules/`                      |
+| `skills/`     | links in `~/.claude/skills/`                     |
 
 ## Skills
 
 Each opens only when its subject comes up, and holds what is mine, not general
 knowledge.
 
-| Skill               | Holds                                                                           |
-| ------------------- | ------------------------------------------------------------------------------- |
-| `python`            | Starting `pyproject.toml`, `task check`, CI (lint, test, publish), library, API |
-| `web`               | What to reach for, components, shadcn style, `DESIGN.md` and tokens             |
-| `docker`            | `docker/`, `compose.yml`, `.dockerignore`, `.env`, Caddy, the image workflow    |
-| `labs`              | The test labs in `vms/`: which one, how to start, share and stop it             |
-| `record`            | `CHANGELOG.md`, `docs/rfc/`, issues and a board for the pending items           |
-| `library-docs`      | A library's docs site: Zensical with zensical-folio, pages, navbar, home page   |
-| `release`           | README badges and Windows signing of a published package                        |
-| `no-ai-slop`        | Editing a draft into plain writing                                              |
-| `voice`             | How I speak and write: phrasing, words, what I reject                           |
-| `backlog`           | `/backlog`: every pending item, one after another: commit, push, CI, next       |
-| `safe-commit`       | A reviewed commit, without pushing                                              |
-| `tests`             | Tests for a behavior, with the repository's setup                               |
-| `verify`            | Independent PASS/FAIL/BLOCKED check with evidence                               |
-| `docs`              | Documentation from verified code                                                |
-| `project-bootstrap` | A project foundation from a brief                                               |
+| Skill               | Holds                                                                                  |
+| ------------------- | -------------------------------------------------------------------------------------- |
+| `python`            | Stack, starting `pyproject.toml`, `task check`, CI (lint, test, publish), library, API |
+| `web`               | What to reach for, components, shadcn style, `DESIGN.md` and tokens                    |
+| `docker`            | `docker/`, `compose.yml`, `.dockerignore`, `.env`, Caddy, the image workflow           |
+| `labs`              | The test labs in `vms/`: which one, how to start, share and stop it                    |
+| `record`            | `CHANGELOG.md`, `docs/rfc/`, issues and a board for the pending items                  |
+| `library-docs`      | A library's docs site: Zensical with zensical-folio, pages, navbar, home page          |
+| `release`           | README badges and Windows signing of a published package                               |
+| `no-ai-slop`        | Editing a draft into plain writing                                                     |
+| `voice`             | How I speak and write: phrasing, words, what I reject                                  |
+| `backlog`           | `/backlog`: every pending item, one after another: commit, push, CI, next              |
+| `safe-commit`       | A reviewed commit without pushing; PR checklist                                        |
+| `tests`             | Tests for a behavior, with the repository's setup                                      |
+| `verify`            | Independent PASS/FAIL/BLOCKED check with evidence                                      |
+| `docs`              | Documentation from verified code                                                       |
+| `project-bootstrap` | A project foundation from a brief                                                      |
 
 ## Agents
 
@@ -63,7 +67,7 @@ Defined in `claude/.claude/agents/`. Same names and roles:
 | `verifier` | PASS, FAIL or BLOCKED, with evidence            | no    |
 
 The strongest model plans and checks; the cheapest that does the piece well
-does it (`rules/preferences.md`).
+does it (`rules/preferences.md`, routing in `models/models.yaml`).
 
 ## Adding
 
