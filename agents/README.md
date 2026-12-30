@@ -50,6 +50,7 @@ knowledge.
 | `verify`            | Independent PASS/FAIL/BLOCKED check with evidence                                      |
 | `docs`              | Documentation from verified code                                                       |
 | `project-bootstrap` | A project foundation from a brief                                                      |
+| `standardize`       | Audit against my standards; lists differences and asks whether to standardize          |
 
 ## Outside skills (`npx skills`)
 

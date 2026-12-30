@@ -62,9 +62,9 @@ say what was left and where. Subagent and session briefs carry this rule.
   in one script with `git add`, `git commit` or `gh pr create`. Same in briefs to
   subagents.
 - Project differs from my standards (branches, versions, CI names, stack, tooling,
-  layout)? List the differences and ask whether to standardize. Never convert it
-  unasked, never pass over it in silence. Ask once, all together; "no" stays no
-  (record it in the project's docs).
+  layout)? List the differences and ask whether to standardize (`standardize`
+  skill). Never convert it unasked, never pass over it in silence. Ask once, all
+  together; "no" stays no (record it in the project's docs).
 - Never amend, force-push, skip hooks, or commit to a protected branch unless asked.
 - Never discard or revert work the user did not ask to discard.
 - Warn before anything destructive, hard to reverse, or visible to other people.
