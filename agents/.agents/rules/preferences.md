@@ -78,9 +78,7 @@ skill); an idea that is only a `TODO.md` stays that.
   PR required, no force-push, checks green where there is CI.
 - Public repo: CI, and CD where it applies (`python`, `release` and `docker` skills).
 - Public package: badges in the README and Windows installers signed by SignPath Foundation (`release` skill).
-
 - Private repo: usually none of the above, unless I ask.
-
 - A repo's `AGENTS.md` describes the project, including the environment the
   project needs (linters, packages, tasks). Not my personal setup: my paths,
   my agent tools. `TODO.md`, `ROADMAP.md`, both or neither: depends on the

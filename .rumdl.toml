@@ -1,0 +1,7 @@
+# Markdown lint for this repo. Long lines and inline HTML are house style
+# (MD013, MD033 off); skills and agents open with YAML front matter (name),
+# not an H1.
+disable = ["MD013", "MD033"]
+
+[MD041]
+front-matter-title = "name"
