@@ -27,6 +27,9 @@ Services I try here before they go to a server:
 | [`bulwark`](bulwark/)         | Webmail for Stalwart                             | <http://localhost:3100>    |
 | [`vaultwarden`](vaultwarden/) | Password manager for the Bitwarden apps          | <https://localhost:8201>   |
 | [`openwa`](openwa/)           | WhatsApp HTTP API, with a dashboard              | <http://localhost:2785>    |
+| [`evolution`](evolution/)       | Evolution API v2: Baileys, Cloud API and the Evolution Channel | <http://localhost:8080/manager> |
+| [`evolution-go`](evolution-go/) | Evolution Go: WhatsApp, newsletters and communities            | <http://localhost:8081/manager> |
+| [`evo-crm`](evo-crm/)           | Evo CRM Community: multichannel inbox and AI agents            | <http://localhost:5173>         |
 
 All of them are containers. The SIP and RTP ones use the host network
 (`network_mode: host`), so they answer on this machine's own address, as if installed

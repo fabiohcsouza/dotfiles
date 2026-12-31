@@ -1,0 +1,366 @@
+# Evo CRM Community 1.1.0: multichannel inbox (WhatsApp, Instagram, Messenger,
+# Telegram, SMS, email, Web Widget, API) with AI agents. Prebuilt images;
+# settings and secrets live in ~/vms/evo-crm/.env. See README.md.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: evo-crm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DATABASE:-evo_community}
+      POSTGRES_USER: ${POSTGRES_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USERNAME:-postgres}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    container_name: evo-crm-redis
+    restart: unless-stopped
+    command: ["sh", "-c", "redis-server --requirepass '${REDIS_PASSWORD:?}' --appendonly yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a '${REDIS_PASSWORD:?}' ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: evo-crm-mailhog
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18025:8025"
+
+  rabbitmq:
+    image: rabbitmq:3-alpine
+    container_name: evo-crm-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: evo
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?}
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  evo-auth:
+    image: evoapicloud/evo-auth-service-community:1.1.0
+    container_name: evo-crm-auth
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3011:3001"
+    env_file:
+      - ${HOME}/vms/evo-crm/.env
+    environment:
+      RAILS_ENV: production
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379/1
+      POSTGRES_HOST: postgres
+    volumes:
+      - auth_storage:/rails/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+  evo-auth-sidekiq:
+    image: evoapicloud/evo-auth-service-community:1.1.0
+    container_name: evo-crm-auth-sidekiq
+    restart: unless-stopped
+    env_file:
+      - ${HOME}/vms/evo-crm/.env
+    environment:
+      RAILS_ENV: production
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379/1
+      POSTGRES_HOST: postgres
+      RUN_MIGRATIONS: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    command: ["bundle", "exec", "sidekiq"]
+
+  evo-crm:
+    image: evoapicloud/evo-ai-crm-community:1.1.0
+    container_name: evo-crm
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3010:3000"
+    env_file:
+      - ${HOME}/vms/evo-crm/.env
+    environment:
+      RAILS_ENV: production
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379/0
+      POSTGRES_HOST: postgres
+      EVO_AUTH_SERVICE_URL: http://evo-auth:3001
+      EVO_AI_CORE_SERVICE_URL: http://evo-core:5555
+      EVO_AI_ENCRYPTION_KEY: ${ENCRYPTION_KEY:?}
+      BOT_RUNTIME_URL: http://evo-bot-runtime:8080
+      BOT_RUNTIME_SECRET: ${BOT_RUNTIME_SECRET:?}
+      BOT_RUNTIME_POSTBACK_BASE_URL: http://evo-crm:3000
+    volumes:
+      - crm_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      evo-auth:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  evo-crm-sidekiq:
+    image: evoapicloud/evo-ai-crm-community:1.1.0
+    container_name: evo-crm-sidekiq
+    restart: unless-stopped
+    env_file:
+      - ${HOME}/vms/evo-crm/.env
+    environment:
+      RAILS_ENV: production
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379/0
+      POSTGRES_HOST: postgres
+      EVO_AUTH_SERVICE_URL: http://evo-auth:3001
+      EVO_AI_CORE_SERVICE_URL: http://evo-core:5555
+      EVO_AI_ENCRYPTION_KEY: ${ENCRYPTION_KEY:?}
+      BOT_RUNTIME_URL: http://evo-bot-runtime:8080
+      BOT_RUNTIME_SECRET: ${BOT_RUNTIME_SECRET:?}
+      BOT_RUNTIME_POSTBACK_BASE_URL: http://evo-crm:3000
+      RUN_MIGRATIONS: "false"
+    volumes:
+      - crm_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
+
+  evo-core:
+    image: evoapicloud/evo-ai-core-service-community:1.1.0
+    container_name: evo-crm-core
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5565:5555"
+    env_file:
+      - ${HOME}/vms/evo-crm/.env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_USER: ${POSTGRES_USERNAME:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?}
+      DB_NAME: ${POSTGRES_DATABASE:-evo_community}
+      DB_SSLMODE: disable
+      PORT: "5555"
+      EVOLUTION_BASE_URL: http://evo-crm:3000
+      EVO_AUTH_BASE_URL: http://evo-auth:3001
+      AI_PROCESSOR_URL: http://evo-processor:8000
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:5555/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  evo-processor:
+    image: evoapicloud/evo-ai-processor-community:1.1.0
+    container_name: evo-crm-processor
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8011:8000"
+    env_file:
+      - ${HOME}/vms/evo-crm/.env
+    environment:
+      POSTGRES_CONNECTION_STRING: postgresql://${POSTGRES_USERNAME:-postgres}:${POSTGRES_PASSWORD:?}@postgres:5432/${POSTGRES_DATABASE:-evo_community}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?}
+      REDIS_SSL: "false"
+      HOST: 0.0.0.0
+      PORT: "8000"
+      EVO_AI_CRM_URL: http://evo-crm:3000
+      CORE_SERVICE_URL: http://evo-core:5555/api/v1
+      EVO_AUTH_BASE_URL: http://evo-auth:3001
+    volumes:
+      - processor_logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      evo-auth:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  evo-bot-runtime:
+    image: evoapicloud/evo-bot-runtime:1.1.0
+    container_name: evo-crm-bot-runtime
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8092:8080"
+    env_file:
+      - ${HOME}/vms/evo-crm/.env
+    environment:
+      LISTEN_ADDR: 0.0.0.0:8080
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+      AI_PROCESSOR_URL: http://evo-processor:8000
+      BOT_RUNTIME_SECRET: ${BOT_RUNTIME_SECRET:?}
+      MEDIA_HOST_ALLOWLIST: ${MEDIA_HOST_ALLOWLIST:-lvh.me,localhost,127.0.0.1}
+    depends_on:
+      redis:
+        condition: service_healthy
+      evo-processor:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: evo-crm-clickhouse
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?}
+      CLICKHOUSE_DB: default
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD", "/usr/bin/clickhouse-client", "--user", "default", "--password", "${CLICKHOUSE_PASSWORD:?}", "--query", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  evo-flow:
+    image: evoapicloud/evo-flow-community:1.1.0
+    container_name: evo-crm-flow
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3334:3334"
+    command:
+      - sh
+      - -c
+      - |
+        node -e 'const{Client}=require("pg");const db=process.env.POSTGRES_DB_DATABASE;const c=new Client({host:process.env.POSTGRES_DB_HOST,port:+(process.env.POSTGRES_DB_PORT||5432),user:process.env.POSTGRES_DB_USERNAME,password:process.env.POSTGRES_DB_PASSWORD,database:"postgres"});c.connect().then(()=>c.query("CREATE DATABASE "+db)).then(()=>console.log("[init] created "+db)).catch(e=>console.log("[init] "+(e.code==="42P04"?"db already exists":e.message))).finally(()=>c.end());'
+        node_modules/.bin/typeorm migration:run -d dist/database/ormconfig.js || echo "[init] migration:run failed (continuing)"
+        exec node dist/main.js
+    environment:
+      NODE_ENV: development
+      RUN_MODE: api
+      QUEUE_MODE: direct
+      STORAGE_MODE: clickhouse
+      WRITE_MODE: ch-sync
+      PORT: "3334"
+      BROKER_TYPE: rabbitmq
+      RABBITMQ_URL: amqp://evo:${RABBITMQ_PASSWORD:?}@rabbitmq:5672
+      AUTH_APIKEY_INTEGRATION_LOCAL: ${AUTH_APIKEY_INTEGRATION_LOCAL:?}
+      EVO_AUTH_SERVICE_URL: http://evo-auth:3001
+      EVO_AUTH_VALIDATE_TOKEN_ENDPOINT: /api/v1/auth/validate
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_PORT: "8123"
+      CLICKHOUSE_DATABASE: evo_campaign
+      CLICKHOUSE_USERNAME: default
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?}
+      CLICKHOUSE_TABLE: contact_events
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?}
+      REDIS_DB: "4"
+      POSTGRES_DB_HOST: postgres
+      POSTGRES_DB_PORT: "5432"
+      POSTGRES_DB_USERNAME: ${POSTGRES_USERNAME:-postgres}
+      POSTGRES_DB_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB_DATABASE: evo_campaign
+      EVOAI_CRM_BASE_URL: http://evo-crm:3000
+      EVOAI_CRM_API_TOKEN: ${EVOAI_CRM_API_TOKEN:?}
+      LOG_LEVEL: log
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:3334/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  evo-frontend:
+    image: evoapicloud/evo-ai-frontend-community:1.1.0
+    container_name: evo-crm-frontend
+    restart: unless-stopped
+    environment:
+      VITE_APP_ENV: ${VITE_APP_ENV:-development}
+      VITE_API_URL: ${VITE_API_URL:?}
+      VITE_AUTH_API_URL: ${VITE_AUTH_API_URL:?}
+      VITE_WS_URL: ${VITE_WS_URL:?}
+      VITE_EVOAI_API_URL: ${VITE_EVOAI_API_URL:?}
+      VITE_AGENT_PROCESSOR_URL: ${VITE_AGENT_PROCESSOR_URL:?}
+      VITE_EVOFLOW_API_URL: ${VITE_EVOFLOW_API_URL:?}
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      evo-auth:
+        condition: service_healthy
+      evo-crm:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:80/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  postgres_data:
+  redis_data:
+  auth_storage:
+  crm_storage:
+  processor_logs:
+  clickhouse_data:
