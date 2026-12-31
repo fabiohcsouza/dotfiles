@@ -86,20 +86,23 @@ First time only (already done on this machine; needed on a new volume):
      -d '{"first_name":"...","last_name":"...","email":"...","password":"...","password_confirmation":"..."}'
    ```
 
-5. Activate the license (bootstrap creates the admin only). First activation
-   for a new email is a one-time browser step (headless registration returns
-   401 until the email exists in the portal):
+5. Activate the license (bootstrap creates the admin only) via a one-time
+   browser step:
 
    ```bash
    curl -s 'http://127.0.0.1:3011/setup/register?redirect_uri=http://localhost:3011/setup/activate' | jq -r .register_url
    ```
 
-   Open the URL, fill name and email (`CRM_ADMIN_EMAIL`), click "Enviar Magic
-   Link" (or use Google/GitHub), and open the email link. The portal redirects
-   to `/setup/activate?code=...` and `GET http://127.0.0.1:3011/setup/status`
-   shows `licensed: true`. Then restart `evolution` and `evolution-go`
-   (`up -d --force-recreate`) so they auto-activate with
-   `EVOLUTION_OPERATOR_EMAIL`.
+   Open the URL and sign in with GitHub OAuth (or fill name and email,
+   `CRM_ADMIN_EMAIL`, and use the magic link / Google login). The portal
+   redirects to `/setup/activate?code=...` and
+   `GET http://127.0.0.1:3011/setup/status` shows `licensed: true`.
+
+   `evolution` and `evolution-go` do not auto-activate from this registration
+   right now: `POST https://license.evolutionfoundation.com.br/v1/register/auto`
+   returns HTTP 401 (`{"code":"UNAUTHORIZED","error":"missing token"}`) even
+   for an already-registered email with `tier: community`. Activate each one
+   manually as described in its README.
 
 ## Use
 

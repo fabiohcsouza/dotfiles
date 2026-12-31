@@ -17,11 +17,22 @@ get the number banned: use a secondary number.
 
 ## Start
 
-Version 2.4 needs a free Evolution Foundation license. First activation for a new
-email is manual in the browser via the manager (`/manager/login`) or the
-`/license/register` endpoint (magic link or Google/GitHub login). Once that email
-is registered in the licensing portal, `EVOLUTION_OPERATOR_EMAIL` auto-activates
-at boot.
+Version 2.4 needs a free Evolution Foundation license. Auto-activation via
+`EVOLUTION_OPERATOR_EMAIL` is not working right now:
+`POST https://license.evolutionfoundation.com.br/v1/register/auto` returns HTTP
+401 (`{"code":"UNAUTHORIZED","error":"missing token"}`) even for an
+already-registered email with `tier: community`. Activate manually in the
+browser:
+
+1. Call `GET http://127.0.0.1:8080/license/register?redirect_uri=http://localhost:8080/manager/license/callback`
+   and open the returned `register_url`.
+2. Sign in with GitHub; the portal redirects to
+   `http://localhost:8080/manager/license/callback?code=...`.
+3. The manager callback page needs manager credentials in `localStorage`;
+   without them it shows "Credentials not found". In that case, call
+   `GET http://127.0.0.1:8080/license/activate?code=<code>` directly (same
+   browser/session or `curl`) to activate.
+4. Check `GET http://127.0.0.1:8080/license/status` (`active`).
 
 In `~/vms/evolution/.env` (mode 600), set:
 
@@ -51,7 +62,7 @@ Integrations:
 - `EVOLUTION`: universal Evolution Channel; any system posts inbound events to
   `/webhook/evolution`.
 
-Create an Evolution Channel instance:
+Create an Evolution Channel instance (`number` must match `^\d+[\.@\w-]+`):
 
 ```bash
 curl -s http://127.0.0.1:8080/instance/create \
@@ -59,12 +70,21 @@ curl -s http://127.0.0.1:8080/instance/create \
   -d '{"instanceName":"<name>","number":"<number-id>","qrcode":false,"integration":"EVOLUTION"}'
 ```
 
-Send an inbound webhook payload:
+Send an inbound webhook payload (`numberId` must match the instance's `number`,
+otherwise Evolution logs `numberId not found`):
 
 ```bash
 curl -s http://127.0.0.1:8080/webhook/evolution \
   -H 'Content-Type: application/json' \
   -d '{"numberId":"1234567","key":{"remoteJid":"557499879409","fromMe":false,"id":"ABC1234"},"pushName":"David","message":{"conversation":"Hello"},"messageType":"conversation"}'
+```
+
+A successful payload returns `{"status":"success"}` and stores the message.
+Read stored messages with:
+
+```bash
+curl -s -X POST http://127.0.0.1:8080/chat/findMessages/<name> \
+  -H "apikey: $EVOLUTION_KEY" -H 'Content-Type: application/json' -d '{}'
 ```
 
 List instances and events:
